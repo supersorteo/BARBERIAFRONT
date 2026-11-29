@@ -24,6 +24,7 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
   get tabActiva() { return this._tab; }
   set tabActiva(v: typeof this._tab) {
     this._tab = v;
+    if (v === 'perfil') this.cargarPerfil();
     setTimeout(() => gsap.from('.mpa-content', { y: 12, opacity: 0, duration: 0.25, ease: 'power2.out' }), 0);
   }
 
