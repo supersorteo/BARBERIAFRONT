@@ -548,31 +548,45 @@
       }
 
       @if (demoBarberos.length > 0) {
-        <div class="sa-demo-barb-list">
+        <div class="sa-demo-cards-grid">
           @for (b of demoBarberos; track b.id) {
-            <div class="sa-demo-barb-row" [class.sa-demo-barb-row--inactive]="!b.activo">
-              <div class="sa-demo-barb-info">
-                <span class="sa-demo-barb-nombre">{{ b.nombre }}</span>
-                <span class="sa-demo-barb-esp">{{ b.especialidad || '—' }}</span>
-                <span class="sa-demo-barb-horarios">
+            <div class="sa-demo-card" [class.sa-demo-card--inactive]="!b.activo">
+              <div class="sa-demo-card-header">
+                <div class="sa-demo-card-avatar">
+                  @if (b.foto) {
+                    <img [src]="b.foto" class="sa-demo-card-avatar-img" alt="">
+                  } @else {
+                    <span class="sa-demo-card-avatar-emoji">💈</span>
+                  }
+                </div>
+                <div class="sa-demo-card-info">
+                  <div class="sa-demo-card-name">{{ b.nombre }}</div>
+                  <div class="sa-demo-card-role">{{ b.especialidad || 'Barbero' }}</div>
+                  <span class="sa-demo-card-badge" [class.sa-demo-card-badge--on]="b.activo">
+                    {{ b.activo ? 'Activo' : 'Inactivo' }}
+                  </span>
+                </div>
+                <div class="sa-demo-card-btns">
+                  <button class="sa-edit-btn" type="button" (click)="abrirEditarBarbero(b)"
+                    [disabled]="eliminandoDemoBarberoId === b.id" title="Editar">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  </button>
+                  <button class="sa-delete-btn" type="button" (click)="eliminarDemoBarbero(b)"
+                    [disabled]="eliminandoDemoBarberoId === b.id" title="Eliminar">
+                    @if (eliminandoDemoBarberoId === b.id) { <span class="sa-spinner sa-spinner--sm"></span> }
+                    @else {
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                    }
+                  </button>
+                </div>
+              </div>
+              @if (b.horarios.length > 0) {
+                <div class="sa-demo-card-horarios">
                   @for (h of b.horarios; track h.diaSemana) {
-                    <span class="sa-demo-barb-dia">{{ labelDia(h.diaSemana) }} {{ h.horaInicio }}–{{ h.horaFin }}</span>
+                    <span class="sa-demo-card-dia">{{ labelDia(h.diaSemana) }} {{ h.horaInicio }}–{{ h.horaFin }}</span>
                   }
-                </span>
-              </div>
-              <div class="sa-demo-barb-actions">
-                <button class="sa-edit-btn" type="button" (click)="abrirEditarBarbero(b)"
-                  [disabled]="eliminandoDemoBarberoId === b.id" title="Editar">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                </button>
-                <button class="sa-delete-btn" type="button" (click)="eliminarDemoBarbero(b)"
-                  [disabled]="eliminandoDemoBarberoId === b.id" title="Eliminar">
-                  @if (eliminandoDemoBarberoId === b.id) { <span class="sa-spinner sa-spinner--sm"></span> }
-                  @else {
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-                  }
-                </button>
-              </div>
+                </div>
+              }
             </div>
           }
         </div>
@@ -606,21 +620,28 @@
       }
 
       @if (demoServicios.length > 0) {
-        <div class="sa-demo-serv-list">
+        <div class="sa-demo-cards-grid">
           @for (s of demoServicios; track s.id) {
-            <div class="sa-demo-serv-row" [class.sa-demo-barb-row--inactive]="!s.activo">
-              @if (s.imagenUrl) {
-                <img class="sa-demo-serv-foto" [src]="s.imagenUrl" [alt]="s.nombre">
-              }
-              <div class="sa-demo-serv-info">
-                <span class="sa-demo-barb-nombre">{{ s.emoji }} {{ s.nombre }}</span>
-                <span class="sa-demo-barb-esp">
-                  ${{ s.precio | number:'1.0-0' }}
-                  @if (s.duracionMinutos) { · {{ s.duracionMinutos }} min }
-                  @if (s.categoria) { · {{ s.categoria }} }
+            <div class="sa-demo-card sa-demo-card--serv" [class.sa-demo-card--inactive]="!s.activo">
+              <div class="sa-demo-card-media">
+                @if (s.imagenUrl) {
+                  <img [src]="s.imagenUrl" [alt]="s.nombre" class="sa-demo-card-media-img">
+                } @else {
+                  <span class="sa-demo-card-media-emoji">{{ s.emoji || '✂️' }}</span>
+                }
+              </div>
+              <div class="sa-demo-card-body">
+                <div class="sa-demo-card-name">{{ s.nombre }}</div>
+                <div class="sa-demo-card-price">${{ s.precio | number:'1.0-0' }}</div>
+                <div class="sa-demo-card-meta">
+                  @if (s.duracionMinutos) { <span>{{ s.duracionMinutos }} min</span> }
+                  @if (s.categoria) { <span>{{ s.categoria }}</span> }
+                </div>
+                <span class="sa-demo-card-badge" [class.sa-demo-card-badge--on]="s.activo">
+                  {{ s.activo ? 'Activo' : 'Inactivo' }}
                 </span>
               </div>
-              <div class="sa-demo-barb-actions">
+              <div class="sa-demo-card-btns sa-demo-card-btns--bottom">
                 <button class="sa-edit-btn" type="button" (click)="abrirEditarServicio(s)"
                   [disabled]="eliminandoDemoServicioId === s.id" title="Editar">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
@@ -722,13 +743,24 @@
       }
 
       @if (demoCategorias.length > 0) {
-        <div class="sa-demo-cat-list">
+        <div class="sa-demo-cards-grid sa-demo-cards-grid--sm">
           @for (c of demoCategorias; track c.id) {
-            <div class="sa-demo-cat-row" [class.sa-demo-barb-row--inactive]="!c.activo">
-              @if (c.emoji) { <span class="sa-demo-cat-emoji">{{ c.emoji }}</span> }
-              <span class="sa-demo-cat-nombre">{{ c.nombre }}</span>
-              <span class="sa-demo-cat-orden">#{{ c.orden }}</span>
-              <div class="sa-demo-barb-actions">
+            <div class="sa-demo-card sa-demo-card--cat" [class.sa-demo-card--inactive]="!c.activo">
+              <div class="sa-demo-card-cat-avatar">
+                @if (c.imagenUrl) {
+                  <img [src]="c.imagenUrl" [alt]="c.nombre" class="sa-demo-card-avatar-img">
+                } @else {
+                  <span class="sa-demo-card-cat-emoji">{{ c.emoji || '📁' }}</span>
+                }
+              </div>
+              <div class="sa-demo-card-body">
+                <div class="sa-demo-card-name">{{ c.nombre }}</div>
+                <div class="sa-demo-card-orden">Orden {{ c.orden }}</div>
+                <span class="sa-demo-card-badge" [class.sa-demo-card-badge--on]="c.activo">
+                  {{ c.activo ? 'Activa' : 'Inactiva' }}
+                </span>
+              </div>
+              <div class="sa-demo-card-btns sa-demo-card-btns--bottom">
                 <button class="sa-edit-btn" type="button" (click)="abrirEditarCategoria(c)"
                   [disabled]="eliminandoDemoCategoriaId === c.id" title="Editar">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
@@ -757,7 +789,7 @@
 
 <!-- Modal: Config demo (wizard) -->
 @if (mostrarModalDemoConfig && demoConfigForm) {
-  <div class="modal-backdrop-custom" (click)="cerrarModalDemoConfig()"></div>
+  <div class="modal-backdrop-custom"></div>
   <div class="cfg-modal-wrap">
     <div class="cfg-modal">
 
@@ -989,8 +1021,8 @@
 
 <!-- Modal: barbero demo -->
 @if (demoBarberoForm) {
-  <div class="sa-modal-backdrop" (click)="cancelarFormBarbero()">
-    <div class="sa-modal-dialog sa-modal-dialog--md" (click)="$event.stopPropagation()">
+  <div class="sa-modal-backdrop">
+    <div class="sa-modal-dialog sa-modal-dialog--md">
       <div class="sa-modal-header">
         <div class="sa-modal-header-left">
           <span class="sa-modal-icon-badge">
@@ -1060,8 +1092,8 @@
 
 <!-- Modal: servicio demo -->
 @if (demoServicioForm) {
-  <div class="sa-modal-backdrop" (click)="cancelarFormServicio()">
-    <div class="sa-modal-dialog sa-modal-dialog--md" (click)="$event.stopPropagation()">
+  <div class="sa-modal-backdrop">
+    <div class="sa-modal-dialog sa-modal-dialog--md">
       <div class="sa-modal-header">
         <div class="sa-modal-header-left">
           <span class="sa-modal-icon-badge">
@@ -1155,8 +1187,8 @@
 
 <!-- Modal: galería demo -->
 @if (demoGaleriaForm) {
-  <div class="sa-modal-backdrop" (click)="cancelarFormGaleria()">
-    <div class="sa-modal-dialog sa-modal-dialog--md" (click)="$event.stopPropagation()">
+  <div class="sa-modal-backdrop">
+    <div class="sa-modal-dialog sa-modal-dialog--md">
       <div class="sa-modal-header">
         <div class="sa-modal-header-left">
           <span class="sa-modal-icon-badge">
@@ -1228,8 +1260,8 @@
 
 <!-- Modal: categoría demo -->
 @if (demoCategoriaForm) {
-  <div class="sa-modal-backdrop" (click)="cancelarFormCategoria()">
-    <div class="sa-modal-dialog" (click)="$event.stopPropagation()">
+  <div class="sa-modal-backdrop">
+    <div class="sa-modal-dialog">
       <div class="sa-modal-header">
         <div class="sa-modal-header-left">
           <span class="sa-modal-icon-badge">
@@ -1279,8 +1311,8 @@
 
 <!-- Modal: editar precios -->
 @if (preciosModal) {
-  <div class="ppm-backdrop" (click)="cerrarPreciosModal()">
-    <div class="ppm-dialog" (click)="$event.stopPropagation()">
+  <div class="ppm-backdrop">
+    <div class="ppm-dialog">
 
       <div class="ppm-header">
         <div class="ppm-header-left">
@@ -1400,8 +1432,8 @@
 
 <!-- Modal: editar suscripción -->
 @if (editModal) {
-  <div class="sa-modal-backdrop" (click)="cerrarEditModal()">
-    <div class="sa-modal-dialog" (click)="$event.stopPropagation()">
+  <div class="sa-modal-backdrop">
+    <div class="sa-modal-dialog">
       <div class="sa-modal-header">
         <div class="sa-modal-header-left">
           <span class="sa-modal-icon-badge">
@@ -1451,8 +1483,8 @@
 
 <!-- Modal: cambiar contraseña -->
 @if (passModal) {
-  <div class="sa-modal-backdrop" (click)="cerrarPassModal()">
-    <div class="sa-modal-dialog" (click)="$event.stopPropagation()">
+  <div class="sa-modal-backdrop">
+    <div class="sa-modal-dialog">
       <div class="sa-modal-header">
         <div class="sa-modal-header-left">
           <span class="sa-modal-icon-badge">

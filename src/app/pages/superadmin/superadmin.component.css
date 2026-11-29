@@ -2373,3 +2373,122 @@
   color: #ef4444;
   opacity: 0.85;
 }
+
+/* ── Demo card grids (barberos / servicios / categorías) ─────────── */
+.sa-demo-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.sa-demo-cards-grid--sm {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+.sa-demo-card {
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.sa-demo-card:hover { border-color: var(--border-md); box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+.sa-demo-card--inactive { opacity: 0.5; }
+
+/* Barbero card header */
+.sa-demo-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+}
+.sa-demo-card-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(219,175,82,.1);
+  border: 1px solid rgba(219,175,82,.2);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+.sa-demo-card-avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sa-demo-card-avatar-emoji { font-size: 1.3rem; }
+.sa-demo-card-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sa-demo-card-name { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-demo-card-role { font-size: 0.75rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-demo-card-price { font-size: 0.88rem; font-weight: 700; color: var(--gold); margin-top: 2px; }
+.sa-demo-card-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.sa-demo-card-meta span {
+  background: rgba(255,255,255,.05);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  padding: 1px 6px;
+}
+.sa-demo-card-orden { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+.sa-demo-card-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.sa-demo-card-badge {
+  background: rgba(231,76,60,.12);
+  border-radius: 10px;
+  color: #e07070;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+.sa-demo-card-badge--on { background: rgba(92,186,138,.12); color: #5cba8a; }
+
+.sa-demo-card-btns { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+.sa-demo-card-btns--bottom {
+  flex-direction: row;
+  justify-content: flex-end;
+  padding: 0 10px 10px;
+  gap: 6px;
+}
+
+/* Servicio card media */
+.sa-demo-card-media {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: rgba(255,255,255,.04);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sa-demo-card-media-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sa-demo-card-media-emoji { font-size: 2.2rem; }
+.sa-demo-card-body { flex: 1; padding: 10px 12px 8px; display: flex; flex-direction: column; gap: 4px; }
+
+/* Categoría card avatar */
+.sa-demo-card-cat-avatar {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: rgba(219,175,82,.07);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+}
+.sa-demo-card-cat-emoji { font-size: 2.4rem; }
+
+/* Horarios strip */
+.sa-demo-card-horarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 12px 10px;
+}
+.sa-demo-card-dia {
+  background: rgba(99,102,241,.12);
+  border-radius: 4px;
+  color: #a5b4fc;
+  font-size: 0.68rem;
+  padding: 1px 6px;
+}
