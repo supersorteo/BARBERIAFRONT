@@ -1740,6 +1740,25 @@
   .sa-tab-content { padding: 16px; gap: 14px; }
   .sa-stats { padding: 16px; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .sa-modal-row-2col { flex-direction: column; gap: 0; }
+
+  /* Tablas — scroll horizontal en móvil */
+  .sa-card { padding: 1rem; }
+  .sa-table-wrap { -webkit-overflow-scrolling: touch; }
+  .sa-table { min-width: 580px; }
+  .sa-prices-table-wrap { -webkit-overflow-scrolling: touch; }
+  .sa-prices-table { min-width: 360px; }
+
+  /* Códigos — lista compacta */
+  .sa-codes-list { max-height: none; }
+  .sa-code-row { flex-wrap: wrap; gap: 4px; }
+  .sa-code-exp { margin-left: 0; }
+
+  /* Gen form — apilado */
+  .sa-gen-form { flex-direction: column; }
+  .sa-gen-field--qty { max-width: 100%; }
+
+  /* Pagination en móvil */
+  .sa-page-btn { min-width: 28px; height: 28px; font-size: 0.75rem; }
 }
 
 @media (min-width: 769px) {
@@ -1791,6 +1810,85 @@
 
 .sa-sidebar.collapsed .sa-nav-subitems { display: none; }
 .sa-sidebar.collapsed .sa-nav-chevron { display: none; }
+
+/* ── Sidebar close button (mobile only) ─────────────────────────── */
+.sa-sidebar-close-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  height: 28px;
+  width: 28px;
+  font-size: 0.85rem;
+  transition: background 0.15s, color 0.15s;
+}
+.sa-sidebar-close-btn:hover { background: rgba(255,255,255,.12); color: var(--text-primary); }
+
+@media (max-width: 768px) {
+  .sa-sidebar-close-btn { display: flex; }
+}
+
+/* ── Paginación ──────────────────────────────────────────────────── */
+.sa-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+
+.sa-page-btn {
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  transition: all 0.14s;
+}
+
+.sa-page-btn:hover:not(:disabled) {
+  background: rgba(219,175,82,.1);
+  border-color: var(--border-gold);
+  color: var(--gold);
+}
+
+.sa-page-btn.active {
+  background: rgba(219,175,82,.14);
+  border-color: var(--border-gold);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.sa-page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ── Demo placeholder ────────────────────────────────────────────── */
+.sa-demo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 48px 24px;
+  text-align: center;
+  opacity: 0.65;
+}
+
+.sa-demo-placeholder-icon { font-size: 2.4rem; }
+.sa-demo-placeholder-title { font-size: 1rem; font-weight: 600; color: var(--text-primary); }
+.sa-demo-placeholder-sub { font-size: 0.82rem; color: var(--text-muted); max-width: 300px; line-height: 1.5; }
 
 /* ── Config wizard modal ─────────────────────────────────────── */
 .cfg-modal-wrap {

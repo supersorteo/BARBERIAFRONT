@@ -8,6 +8,7 @@
     <div class="sa-sidebar-brand">
       <span class="sa-sidebar-icon">⚡</span>
       <span class="sa-sidebar-label">SuperAdmin</span>
+      <button class="sa-sidebar-close-btn" type="button" (click)="sidebarOpen=false" aria-label="Cerrar menú">✕</button>
     </div>
     <nav class="sa-sidebar-nav">
       <button class="sa-nav-btn" [class.active]="tabActiva==='resumen'"
@@ -32,7 +33,7 @@
       </button>
       <!-- Demo group -->
       <button class="sa-nav-btn sa-nav-group-btn" [class.active]="tabActiva==='demo'"
-              (click)="tabActiva='demo'; sidebarOpen=false">
+              (click)="toggleDemo()">
         <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
         <span class="sa-nav-label">Demo</span>
         <svg class="sa-nav-chevron" [class.rotated]="tabActiva==='demo'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -93,12 +94,11 @@
           @case ('codigos') { Códigos de invitación }
           @case ('precios') { Precios de planes }
           @case ('demo') {
-            @switch (demoSubTab) {
-              @case ('barberos') { Demo — Barberos }
-              @case ('servicios') { Demo — Servicios }
-              @case ('galeria') { Demo — Galería }
-              @case ('categorias') { Demo — Categorías }
-            }
+            @if (demoSubTab === null) { Demo — Barbería }
+            @else if (demoSubTab === 'barberos') { Demo — Barberos }
+            @else if (demoSubTab === 'servicios') { Demo — Servicios }
+            @else if (demoSubTab === 'galeria') { Demo — Galería }
+            @else { Demo — Categorías }
           }
         }
       </span>
@@ -182,7 +182,7 @@
       <!-- Filtro de lista + limpieza legacy -->
       @if (codigos.length > 0) {
         <div class="sa-codes-filter">
-          <select class="sa-input sa-select sa-select--filter" [(ngModel)]="filtroTipo">
+          <select class="sa-input sa-select sa-select--filter" [(ngModel)]="filtroTipo" (ngModelChange)="onFiltroChange()">
             <option value="todos">Todos los códigos</option>
             <option value="disponibles">Solo disponibles</option>
             <option value="PLAN_EMPRENDEDOR">Emprendedor</option>
@@ -201,7 +201,7 @@
       <!-- Lista de códigos -->
       @if (codigos.length > 0) {
         <div class="sa-codes-list">
-          @for (c of codigosFiltrados; track c.codigo) {
+          @for (c of codigosPagina; track c.codigo) {
             <div class="sa-code-row" [class.sa-code-row--used]="c.usado">
               <span class="sa-code-value">{{ c.codigo }}</span>
               <span class="sa-code-type sa-code-type--{{ (c.tipo ?? 'legacy').toLowerCase() }}">{{ labelTipo(c.tipo) }}</span>
@@ -218,6 +218,16 @@
             </div>
           }
         </div>
+        <!-- Paginación códigos -->
+        @if (totalPaginasCodigos > 1) {
+          <div class="sa-pagination">
+            <button class="sa-page-btn" type="button" (click)="paginaCodigos=paginaCodigos-1" [disabled]="paginaCodigos===1">‹</button>
+            @for (p of [].constructor(totalPaginasCodigos); track $index) {
+              <button class="sa-page-btn" [class.active]="paginaCodigos===$index+1" type="button" (click)="paginaCodigos=$index+1">{{ $index+1 }}</button>
+            }
+            <button class="sa-page-btn" type="button" (click)="paginaCodigos=paginaCodigos+1" [disabled]="paginaCodigos===totalPaginasCodigos">›</button>
+          </div>
+        }
       } @else {
         <div class="sa-empty-codes">No hay códigos generados aún.</div>
       }
@@ -327,7 +337,7 @@
               </tr>
             </thead>
             <tbody>
-              @for (t of tenants; track t.slug) {
+              @for (t of tenantsPagina; track t.slug) {
                 <tr [class.sa-row--inactive]="!t.activo">
                   <td class="sa-td-name">
                     {{ t.nombre }}
@@ -428,6 +438,17 @@
           </table>
         </div>
 
+        <!-- Paginación negocios -->
+        @if (totalPaginasNegocios > 1) {
+          <div class="sa-pagination">
+            <button class="sa-page-btn" type="button" (click)="paginaNegocios=paginaNegocios-1" [disabled]="paginaNegocios===1">‹</button>
+            @for (p of [].constructor(totalPaginasNegocios); track $index) {
+              <button class="sa-page-btn" [class.active]="paginaNegocios===$index+1" type="button" (click)="paginaNegocios=$index+1">{{ $index+1 }}</button>
+            }
+            <button class="sa-page-btn" type="button" (click)="paginaNegocios=paginaNegocios+1" [disabled]="paginaNegocios===totalPaginasNegocios">›</button>
+          </div>
+        }
+
         <!-- Panel credencial reseteada -->
         @if (credencialReset) {
           <div class="sa-cred-panel">
@@ -478,6 +499,15 @@
     <!-- ── Tab: Demo ── -->
     @if (tabActiva === 'demo') {
       <div class="sa-tab-content">
+
+    <!-- Sub-tab: placeholder cuando no hay subtab -->
+    @if (demoSubTab === null) {
+      <div class="sa-demo-placeholder">
+        <div class="sa-demo-placeholder-icon">🔧</div>
+        <div class="sa-demo-placeholder-title">Demo — Barbería</div>
+        <div class="sa-demo-placeholder-sub">Seleccioná una sección en el menú lateral para gestionar el contenido de la barbería demo.</div>
+      </div>
+    }
 
     <!-- Sub-tab: Barberos -->
     @if (demoSubTab === 'barberos') {

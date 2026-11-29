@@ -46,7 +46,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
 
   // ── Sidebar navigation ────────────────────────────────────────────────────
   tabActiva = 'resumen';
-  demoSubTab: 'barberos' | 'servicios' | 'galeria' | 'categorias' = 'barberos';
+  demoSubTab: 'barberos' | 'servicios' | 'galeria' | 'categorias' | null = null;
   sidebarOpen = false;
   sidebarCollapsed = false;
 
@@ -58,10 +58,43 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     }
   }
 
+  toggleDemo(): void {
+    this.tabActiva = this.tabActiva === 'demo' ? 'resumen' : 'demo';
+    this.sidebarOpen = false;
+  }
+
   activarDemo(sub: 'barberos' | 'servicios' | 'galeria' | 'categorias'): void {
     this.tabActiva = 'demo';
     this.demoSubTab = sub;
     this.sidebarOpen = false;
+  }
+
+  // ── Paginación ────────────────────────────────────────────────────────────
+  paginaNegocios = 1;
+  paginaCodigos = 1;
+  readonly PAGE_SIZE_NEGOCIOS = 8;
+  readonly PAGE_SIZE_CODIGOS = 15;
+
+  get tenantsPagina(): TenantResumen[] {
+    const start = (this.paginaNegocios - 1) * this.PAGE_SIZE_NEGOCIOS;
+    return this.tenants.slice(start, start + this.PAGE_SIZE_NEGOCIOS);
+  }
+
+  get totalPaginasNegocios(): number {
+    return Math.max(1, Math.ceil(this.tenants.length / this.PAGE_SIZE_NEGOCIOS));
+  }
+
+  get codigosPagina(): CodigoItem[] {
+    const start = (this.paginaCodigos - 1) * this.PAGE_SIZE_CODIGOS;
+    return this.codigosFiltrados.slice(start, start + this.PAGE_SIZE_CODIGOS);
+  }
+
+  get totalPaginasCodigos(): number {
+    return Math.max(1, Math.ceil(this.codigosFiltrados.length / this.PAGE_SIZE_CODIGOS));
+  }
+
+  onFiltroChange(): void {
+    this.paginaCodigos = 1;
   }
 
   // ── Config demo (wizard modal) ────────────────────────────────────────────
