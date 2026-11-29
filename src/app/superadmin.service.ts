@@ -6,10 +6,39 @@ import { environment } from '../environments/environment';
 const BASE = environment.apiBase.replace('/api/v1', '') + '/api/superadmin';
 
 export interface TenantResumen { slug: string; nombre: string; activo: boolean; adminUsername: string; fechaRegistro: string | null; fechaVencimientoSuscripcion: string | null; }
+export interface DemoBarbero { id: number; nombre: string; especialidad: string | null; foto: string | null; activo: boolean; horarios: { diaSemana: number; horaInicio: string; horaFin: string }[]; }
+export interface DemoServicio { id: number; nombre: string; descripcion: string | null; precio: number; duracionMinutos: number | null; emoji: string | null; categoria: string | null; imagenUrl: string | null; imagenUrl2: string | null; imagenUrl3: string | null; activo: boolean; }
+export interface DemoGaleria { id: number; titulo: string; descripcion: string | null; imagenUrl: string | null; categoria: string | null; servicioId: number | null; activo: boolean; }
+export interface DemoCategoria { id: number; nombre: string; emoji: string | null; imagenUrl: string | null; orden: number; activo: boolean; }
 export interface Resumen { totalTenants: number; tenantActivos: number; totalAdmins: number; codigosDisponibles: number; }
-export type TipoCodigo = 'PLAN_1M' | 'PLAN_3M' | 'PLAN_6M' | 'PLAN_12M';
+export type TipoCodigo = 'PLAN_EMPRENDEDOR' | 'PLAN_PROFESIONAL';
 export interface CodigoItem { codigo: string; tipo: TipoCodigo | null; usado: boolean; usadoPorUsername: string | null; usadoAt: string | null; fechaVencimiento: string | null; creadoAt: string; }
 export interface PlanPrecio { tipo: TipoCodigo; precioUsd: number; precioUyu: number; precioArs: number; }
+export interface DemoConfig {
+  tenantId?: string;
+  nombre: string | null;
+  tagline: string | null;
+  heroTitulo1: string | null;
+  heroTitulo2: string | null;
+  heroDesc: string | null;
+  footerDesc: string | null;
+  direccion: string | null;
+  telefono: string | null;
+  email: string | null;
+  whatsapp: string | null;
+  instagramHandle: string | null;
+  timeZone: string | null;
+  colorPrimario: string | null;
+  colorFondo: string | null;
+  colorTexto: string | null;
+  logoUrl: string | null;
+  heroBgUrl: string | null;
+  moneda: string | null;
+  paisCodigo: string | null;
+  horario1: string | null;
+  horario2: string | null;
+  horario3: string | null;
+}
 
 @Injectable({ providedIn: 'root' })
 export class SuperAdminService {
@@ -58,5 +87,89 @@ export class SuperAdminService {
 
   actualizarSuscripcion(slug: string, fechaInicio: string, tipoPlan: TipoCodigo): Observable<TenantResumen> {
     return this.http.patch<TenantResumen>(`${BASE}/tenants/${slug}/suscripcion`, { fechaInicio, tipoPlan });
+  }
+
+  resetDemo(): Observable<{ reset: boolean }> {
+    return this.http.post<{ reset: boolean }>(`${BASE}/tenants/barberia-demo/reset`, {});
+  }
+
+  getDemoBarberos(): Observable<DemoBarbero[]> {
+    return this.http.get<DemoBarbero[]>(`${BASE}/tenants/barberia-demo/barberos`);
+  }
+
+  crearDemoBarbero(nombre: string, especialidad: string, imagenUrl?: string): Observable<{ id: number; nombre: string }> {
+    const body: Record<string, unknown> = { nombre, especialidad };
+    if (imagenUrl) body['imagenUrl'] = imagenUrl;
+    return this.http.post<{ id: number; nombre: string }>(`${BASE}/tenants/barberia-demo/barberos`, body);
+  }
+
+  actualizarDemoBarbero(id: number, datos: Partial<Pick<DemoBarbero, 'nombre' | 'especialidad' | 'activo' | 'foto'>>): Observable<DemoBarbero> {
+    return this.http.put<DemoBarbero>(`${BASE}/tenants/barberia-demo/barberos/${id}`, datos);
+  }
+
+  eliminarDemoBarbero(id: number): Observable<{ eliminado: number }> {
+    return this.http.delete<{ eliminado: number }>(`${BASE}/tenants/barberia-demo/barberos/${id}`);
+  }
+
+  uploadDemoImagen(file: File): Observable<{ url: string }> {
+    const fd = new FormData();
+    fd.append('file', file);
+    return this.http.post<{ url: string }>(`${environment.apiBase}/upload/barberia-demo`, fd);
+  }
+
+  getDemoServicios(): Observable<DemoServicio[]> {
+    return this.http.get<DemoServicio[]>(`${BASE}/tenants/barberia-demo/servicios`);
+  }
+
+  crearDemoServicio(datos: Partial<DemoServicio>): Observable<DemoServicio> {
+    return this.http.post<DemoServicio>(`${BASE}/tenants/barberia-demo/servicios`, datos);
+  }
+
+  actualizarDemoServicio(id: number, datos: Partial<DemoServicio>): Observable<DemoServicio> {
+    return this.http.put<DemoServicio>(`${BASE}/tenants/barberia-demo/servicios/${id}`, datos);
+  }
+
+  eliminarDemoServicio(id: number): Observable<{ eliminado: number }> {
+    return this.http.delete<{ eliminado: number }>(`${BASE}/tenants/barberia-demo/servicios/${id}`);
+  }
+
+  getDemoGaleria(): Observable<DemoGaleria[]> {
+    return this.http.get<DemoGaleria[]>(`${BASE}/tenants/barberia-demo/galeria`);
+  }
+
+  crearDemoGaleria(datos: Partial<DemoGaleria>): Observable<DemoGaleria> {
+    return this.http.post<DemoGaleria>(`${BASE}/tenants/barberia-demo/galeria`, datos);
+  }
+
+  actualizarDemoGaleria(id: number, datos: Partial<DemoGaleria>): Observable<DemoGaleria> {
+    return this.http.put<DemoGaleria>(`${BASE}/tenants/barberia-demo/galeria/${id}`, datos);
+  }
+
+  eliminarDemoGaleria(id: number): Observable<{ eliminado: number }> {
+    return this.http.delete<{ eliminado: number }>(`${BASE}/tenants/barberia-demo/galeria/${id}`);
+  }
+
+  getdemoCategorias(): Observable<DemoCategoria[]> {
+    return this.http.get<DemoCategoria[]>(`${BASE}/tenants/barberia-demo/categorias`);
+  }
+
+  crearDemoCategoria(datos: Partial<DemoCategoria>): Observable<DemoCategoria> {
+    return this.http.post<DemoCategoria>(`${BASE}/tenants/barberia-demo/categorias`, datos);
+  }
+
+  actualizarDemoCategoria(id: number, datos: Partial<DemoCategoria>): Observable<DemoCategoria> {
+    return this.http.put<DemoCategoria>(`${BASE}/tenants/barberia-demo/categorias/${id}`, datos);
+  }
+
+  eliminarDemoCategoria(id: number): Observable<{ eliminado: number }> {
+    return this.http.delete<{ eliminado: number }>(`${BASE}/tenants/barberia-demo/categorias/${id}`);
+  }
+
+  getDemoConfig(): Observable<DemoConfig> {
+    return this.http.get<DemoConfig>(`${BASE}/tenants/barberia-demo/config`);
+  }
+
+  updateDemoConfig(datos: Partial<DemoConfig>): Observable<DemoConfig> {
+    return this.http.put<DemoConfig>(`${BASE}/tenants/barberia-demo/config`, datos);
   }
 }

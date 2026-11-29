@@ -1,46 +1,141 @@
-<div class="sa-page">
+<div class="sa-shell">
 
-  <!-- Header -->
-  <header class="sa-header">
-    <div class="sa-brand">
-      <span class="sa-brand-icon">⚙️</span>
-      <div>
-        <div class="sa-brand-title">Panel de Administración</div>
-        <div class="sa-brand-sub">Control total de la plataforma</div>
-      </div>
+  <!-- Overlay móvil -->
+  <div class="sa-overlay" [class.visible]="sidebarOpen" (click)="sidebarOpen=false"></div>
+
+  <!-- Sidebar -->
+  <aside class="sa-sidebar" [class.collapsed]="sidebarCollapsed" [class.open]="sidebarOpen">
+    <div class="sa-sidebar-brand">
+      <span class="sa-sidebar-icon">⚡</span>
+      <span class="sa-sidebar-label">SuperAdmin</span>
     </div>
-    <div class="sa-header-actions">
-      <button class="sa-landing-btn" type="button" (click)="irAlLanding()">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Ver landing
+    <nav class="sa-sidebar-nav">
+      <button class="sa-nav-btn" [class.active]="tabActiva==='resumen'"
+              (click)="tabActiva='resumen'; sidebarOpen=false">
+        <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span class="sa-nav-label">Resumen</span>
       </button>
-      <button class="sa-logout-btn" type="button" (click)="logout()">Cerrar sesión</button>
+      <button class="sa-nav-btn" [class.active]="tabActiva==='negocios'"
+              (click)="tabActiva='negocios'; sidebarOpen=false">
+        <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="sa-nav-label">Negocios</span>
+      </button>
+      <button class="sa-nav-btn" [class.active]="tabActiva==='codigos'"
+              (click)="tabActiva='codigos'; sidebarOpen=false">
+        <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M7 12h.01"/><path d="M17 12h.01"/></svg>
+        <span class="sa-nav-label">Códigos</span>
+      </button>
+      <button class="sa-nav-btn" [class.active]="tabActiva==='precios'"
+              (click)="tabActiva='precios'; sidebarOpen=false">
+        <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span class="sa-nav-label">Precios</span>
+      </button>
+      <!-- Demo group -->
+      <button class="sa-nav-btn sa-nav-group-btn" [class.active]="tabActiva==='demo'"
+              (click)="tabActiva='demo'; sidebarOpen=false">
+        <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        <span class="sa-nav-label">Demo</span>
+        <svg class="sa-nav-chevron" [class.rotated]="tabActiva==='demo'" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      @if (tabActiva === 'demo') {
+        <div class="sa-nav-subitems">
+          <button class="sa-nav-btn sa-nav-sub" (click)="abrirModalDemoConfig(); sidebarOpen=false">
+            <svg class="sa-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span class="sa-nav-label">Configuración</span>
+          </button>
+          <button class="sa-nav-btn sa-nav-sub" [class.active]="demoSubTab==='barberos'"
+                  (click)="activarDemo('barberos')">
+            <svg class="sa-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="sa-nav-label">Barberos</span>
+          </button>
+          <button class="sa-nav-btn sa-nav-sub" [class.active]="demoSubTab==='servicios'"
+                  (click)="activarDemo('servicios')">
+            <svg class="sa-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span class="sa-nav-label">Servicios</span>
+          </button>
+          <button class="sa-nav-btn sa-nav-sub" [class.active]="demoSubTab==='galeria'"
+                  (click)="activarDemo('galeria')">
+            <svg class="sa-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span class="sa-nav-label">Galería</span>
+          </button>
+          <button class="sa-nav-btn sa-nav-sub" [class.active]="demoSubTab==='categorias'"
+                  (click)="activarDemo('categorias')">
+            <svg class="sa-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span class="sa-nav-label">Categorías</span>
+          </button>
+        </div>
+      }
+    </nav>
+    <div class="sa-sidebar-footer">
+      <button class="sa-nav-btn" type="button" (click)="irAlLanding()">
+        <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="sa-nav-label">Ver landing</span>
+      </button>
+      <button class="sa-nav-btn" type="button" (click)="logout()">
+        <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span class="sa-nav-label">Cerrar sesión</span>
+      </button>
     </div>
-  </header>
+  </aside>
 
-  <!-- Stats -->
-  @if (resumen) {
-    <section class="sa-stats">
-      <div class="sa-stat-card">
-        <div class="sa-stat-value">{{ resumen.totalTenants }}</div>
-        <div class="sa-stat-label">Barberías registradas</div>
-      </div>
-      <div class="sa-stat-card sa-stat-card--active">
-        <div class="sa-stat-value">{{ resumen.tenantActivos }}</div>
-        <div class="sa-stat-label">Barberías activas</div>
-      </div>
-      <div class="sa-stat-card">
-        <div class="sa-stat-value">{{ resumen.totalAdmins }}</div>
-        <div class="sa-stat-label">Administradores</div>
-      </div>
-      <div class="sa-stat-card sa-stat-card--codigos">
-        <div class="sa-stat-value">{{ resumen.codigosDisponibles }}</div>
-        <div class="sa-stat-label">Códigos disponibles</div>
-      </div>
-    </section>
-  }
+  <!-- Main content -->
+  <main class="sa-main">
 
-  <div class="sa-grid">
+    <!-- Topbar -->
+    <header class="sa-topbar">
+      <button class="sa-menu-btn" type="button" (click)="toggleSidebar()" title="Menú">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="sa-topbar-title">
+        @switch (tabActiva) {
+          @case ('resumen') { Resumen general }
+          @case ('negocios') { Negocios registrados }
+          @case ('codigos') { Códigos de invitación }
+          @case ('precios') { Precios de planes }
+          @case ('demo') {
+            @switch (demoSubTab) {
+              @case ('barberos') { Demo — Barberos }
+              @case ('servicios') { Demo — Servicios }
+              @case ('galeria') { Demo — Galería }
+              @case ('categorias') { Demo — Categorías }
+            }
+          }
+        }
+      </span>
+      <div class="sa-topbar-actions">
+        <button class="sa-reload-topbar" type="button" (click)="cargar()" title="Recargar todo">↻</button>
+      </div>
+    </header>
+
+    <!-- ── Tab: Resumen ── -->
+    @if (tabActiva === 'resumen') {
+      @if (resumen) {
+        <div class="sa-stats">
+          <div class="sa-stat-card">
+            <div class="sa-stat-value">{{ resumen.totalTenants }}</div>
+            <div class="sa-stat-label">Barberías registradas</div>
+          </div>
+          <div class="sa-stat-card sa-stat-card--active">
+            <div class="sa-stat-value">{{ resumen.tenantActivos }}</div>
+            <div class="sa-stat-label">Barberías activas</div>
+          </div>
+          <div class="sa-stat-card">
+            <div class="sa-stat-value">{{ resumen.totalAdmins }}</div>
+            <div class="sa-stat-label">Administradores</div>
+          </div>
+          <div class="sa-stat-card sa-stat-card--codigos">
+            <div class="sa-stat-value">{{ resumen.codigosDisponibles }}</div>
+            <div class="sa-stat-label">Códigos disponibles</div>
+          </div>
+        </div>
+      } @else {
+        <div class="sa-empty">Cargando resumen...</div>
+      }
+    }
+
+    <!-- ── Tab: Códigos ── -->
+    @if (tabActiva === 'codigos') {
+      <div class="sa-tab-content">
 
     <!-- Generador de códigos -->
     <section class="sa-card">
@@ -56,10 +151,8 @@
         <div class="sa-gen-field">
           <label class="sa-gen-label">Tipo de plan</label>
           <select class="sa-input sa-select" [(ngModel)]="tipoGeneracion">
-            <option value="PLAN_1M">1 mes &nbsp;(1M-XXXXX)</option>
-            <option value="PLAN_3M">3 meses (3M-XXXXXX)</option>
-            <option value="PLAN_6M">6 meses (6M-XXXXXXX)</option>
-            <option value="PLAN_12M">12 meses (12M-XXXXXXXX)</option>
+            <option value="PLAN_EMPRENDEDOR">Emprendedor (EMP-XXXXX)</option>
+            <option value="PLAN_PROFESIONAL">Profesional &nbsp;(PRO-XXXXX)</option>
           </select>
         </div>
         <div class="sa-gen-field sa-gen-field--qty">
@@ -92,10 +185,8 @@
           <select class="sa-input sa-select sa-select--filter" [(ngModel)]="filtroTipo">
             <option value="todos">Todos los códigos</option>
             <option value="disponibles">Solo disponibles</option>
-            <option value="PLAN_1M">1 mes</option>
-            <option value="PLAN_3M">3 meses</option>
-            <option value="PLAN_6M">6 meses</option>
-            <option value="PLAN_12M">12 meses</option>
+            <option value="PLAN_EMPRENDEDOR">Emprendedor</option>
+            <option value="PLAN_PROFESIONAL">Profesional</option>
           </select>
           <span class="sa-codes-count">{{ codigosFiltrados.length }} código{{ codigosFiltrados.length !== 1 ? 's' : '' }}</span>
           @if (codigos.some(c => c.tipo === null)) {
@@ -131,6 +222,13 @@
         <div class="sa-empty-codes">No hay códigos generados aún.</div>
       }
     </section>
+
+      </div>
+    }
+
+    <!-- ── Tab: Precios ── -->
+    @if (tabActiva === 'precios') {
+      <div class="sa-tab-content">
 
     <!-- Precios de planes -->
     <section class="sa-card sa-card--prices">
@@ -191,6 +289,13 @@
         </div>
       }
     </section>
+
+      </div>
+    }
+
+    <!-- ── Tab: Negocios ── -->
+    @if (tabActiva === 'negocios') {
+      <div class="sa-tab-content">
 
     <!-- Barberías -->
     <section class="sa-card sa-card--tenants">
@@ -304,6 +409,16 @@
                         }
                       </button>
                     } @else {
+                      <button
+                        class="sa-demo-reset-btn"
+                        type="button"
+                        (click)="resetearDemo()"
+                        [disabled]="reseteandoDemo"
+                        title="Resetear turnos y contraseña de la demo"
+                      >
+                        @if (reseteandoDemo) { <span class="sa-spinner sa-spinner--sm"></span> }
+                        @else { ↺ Reset }
+                      </button>
                       <span class="sa-demo-lock" title="La barbería demo no se puede desactivar ni eliminar">🔒</span>
                     }
                   </td>
@@ -357,8 +472,768 @@
       }
     </section>
 
+      </div>
+    }
+
+    <!-- ── Tab: Demo ── -->
+    @if (tabActiva === 'demo') {
+      <div class="sa-tab-content">
+
+    <!-- Sub-tab: Barberos -->
+    @if (demoSubTab === 'barberos') {
+    <section class="sa-card sa-card--demo-barberos">
+      <div class="sa-card-header">
+        <span class="sa-card-icon">💈</span>
+        <div>
+          <div class="sa-card-title">Barberos de la demo</div>
+          <div class="sa-card-sub">Solo el superadmin puede gestionarlos. El admin demo los ve en modo lectura.</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="sa-reload-btn" type="button" (click)="cargarDemoBarberos()" title="Recargar">↻</button>
+          <button class="sa-btn sa-btn--sm" type="button" (click)="abrirFormNuevoBarbero()">+ Agregar</button>
+        </div>
+      </div>
+
+      @if (cargandoDemoBarberos) {
+        <div class="sa-empty">Cargando...</div>
+      }
+
+      @if (demoBarberos.length === 0 && !cargandoDemoBarberos) {
+        <div class="sa-empty">
+          No hay barberos cargados.
+          <button class="sa-link-btn" type="button" (click)="cargarDemoBarberos()">Cargar ahora</button>
+        </div>
+      }
+
+      @if (demoBarberos.length > 0) {
+        <div class="sa-demo-barb-list">
+          @for (b of demoBarberos; track b.id) {
+            <div class="sa-demo-barb-row" [class.sa-demo-barb-row--inactive]="!b.activo">
+              <div class="sa-demo-barb-info">
+                <span class="sa-demo-barb-nombre">{{ b.nombre }}</span>
+                <span class="sa-demo-barb-esp">{{ b.especialidad || '—' }}</span>
+                <span class="sa-demo-barb-horarios">
+                  @for (h of b.horarios; track h.diaSemana) {
+                    <span class="sa-demo-barb-dia">{{ labelDia(h.diaSemana) }} {{ h.horaInicio }}–{{ h.horaFin }}</span>
+                  }
+                </span>
+              </div>
+              <div class="sa-demo-barb-actions">
+                <button class="sa-edit-btn" type="button" (click)="abrirEditarBarbero(b)"
+                  [disabled]="eliminandoDemoBarberoId === b.id" title="Editar">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
+                <button class="sa-delete-btn" type="button" (click)="eliminarDemoBarbero(b)"
+                  [disabled]="eliminandoDemoBarberoId === b.id" title="Eliminar">
+                  @if (eliminandoDemoBarberoId === b.id) { <span class="sa-spinner sa-spinner--sm"></span> }
+                  @else {
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                  }
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+    </section>
+    }
+
+    <!-- Sub-tab: Servicios -->
+    @if (demoSubTab === 'servicios') {
+    <section class="sa-card sa-card--demo-servicios">
+      <div class="sa-card-header">
+        <span class="sa-card-icon">🛒</span>
+        <div>
+          <div class="sa-card-title">Servicios de la demo</div>
+          <div class="sa-card-sub">Catálogo de servicios que ven los visitantes de la demo</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="sa-reload-btn" type="button" (click)="cargarDemoServicios()" title="Recargar">↻</button>
+          <button class="sa-btn sa-btn--sm" type="button" (click)="abrirFormNuevoServicio()">+ Agregar</button>
+        </div>
+      </div>
+
+      @if (cargandoDemoServicios) { <div class="sa-empty">Cargando...</div> }
+
+      @if (demoServicios.length === 0 && !cargandoDemoServicios) {
+        <div class="sa-empty">
+          No hay servicios cargados.
+          <button class="sa-link-btn" type="button" (click)="cargarDemoServicios()">Cargar ahora</button>
+        </div>
+      }
+
+      @if (demoServicios.length > 0) {
+        <div class="sa-demo-serv-list">
+          @for (s of demoServicios; track s.id) {
+            <div class="sa-demo-serv-row" [class.sa-demo-barb-row--inactive]="!s.activo">
+              @if (s.imagenUrl) {
+                <img class="sa-demo-serv-foto" [src]="s.imagenUrl" [alt]="s.nombre">
+              }
+              <div class="sa-demo-serv-info">
+                <span class="sa-demo-barb-nombre">{{ s.emoji }} {{ s.nombre }}</span>
+                <span class="sa-demo-barb-esp">
+                  ${{ s.precio | number:'1.0-0' }}
+                  @if (s.duracionMinutos) { · {{ s.duracionMinutos }} min }
+                  @if (s.categoria) { · {{ s.categoria }} }
+                </span>
+              </div>
+              <div class="sa-demo-barb-actions">
+                <button class="sa-edit-btn" type="button" (click)="abrirEditarServicio(s)"
+                  [disabled]="eliminandoDemoServicioId === s.id" title="Editar">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
+                <button class="sa-delete-btn" type="button" (click)="eliminarDemoServicio(s)"
+                  [disabled]="eliminandoDemoServicioId === s.id" title="Eliminar">
+                  @if (eliminandoDemoServicioId === s.id) { <span class="sa-spinner sa-spinner--sm"></span> }
+                  @else {
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                  }
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+    </section>
+    }
+
+    <!-- Sub-tab: Galería -->
+    @if (demoSubTab === 'galeria') {
+    <section class="sa-card sa-card--demo-galeria">
+      <div class="sa-card-header">
+        <span class="sa-card-icon">🖼️</span>
+        <div>
+          <div class="sa-card-title">Galería de la demo</div>
+          <div class="sa-card-sub">Imágenes que se muestran en el landing de la demo</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="sa-reload-btn" type="button" (click)="cargarDemoGaleria()" title="Recargar">↻</button>
+          <button class="sa-btn sa-btn--sm" type="button" (click)="abrirFormNuevaGaleria()">+ Agregar</button>
+        </div>
+      </div>
+
+      @if (cargandoDemoGaleria) { <div class="sa-empty">Cargando...</div> }
+
+      @if (demoGaleria.length === 0 && !cargandoDemoGaleria) {
+        <div class="sa-empty">
+          No hay imágenes en la galería.
+          <button class="sa-link-btn" type="button" (click)="cargarDemoGaleria()">Cargar ahora</button>
+        </div>
+      }
+
+      @if (demoGaleria.length > 0) {
+        <div class="sa-demo-gal-list">
+          @for (g of demoGaleria; track g.id) {
+            <div class="sa-demo-gal-card" [class.sa-demo-barb-row--inactive]="!g.activo">
+              @if (g.imagenUrl) {
+                <img class="sa-demo-gal-img" [src]="g.imagenUrl" [alt]="g.titulo">
+              }
+              <div class="sa-demo-gal-meta">
+                <span>{{ g.titulo }}</span>
+                @if (g.categoria) { <span>{{ g.categoria }}</span> }
+              </div>
+              <div class="sa-demo-gal-actions">
+                <button class="sa-edit-btn" type="button" (click)="abrirEditarGaleria(g)"
+                  [disabled]="eliminandoDemoGaleriaId === g.id" title="Editar">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
+                <button class="sa-delete-btn" type="button" (click)="eliminarDemoGaleriaItem(g)"
+                  [disabled]="eliminandoDemoGaleriaId === g.id" title="Eliminar">
+                  @if (eliminandoDemoGaleriaId === g.id) { <span class="sa-spinner sa-spinner--sm"></span> }
+                  @else {
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                  }
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+    </section>
+    }
+
+    <!-- Sub-tab: Categorías -->
+    @if (demoSubTab === 'categorias') {
+    <section class="sa-card sa-card--demo-categorias">
+      <div class="sa-card-header">
+        <span class="sa-card-icon">🗂️</span>
+        <div>
+          <div class="sa-card-title">Categorías de la demo</div>
+          <div class="sa-card-sub">Categorías de servicios que se muestran en la demo</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="sa-reload-btn" type="button" (click)="cargardemoCategorias()" title="Recargar">↻</button>
+          <button class="sa-btn sa-btn--sm" type="button" (click)="abrirFormNuevaCategoria()">+ Agregar</button>
+        </div>
+      </div>
+
+      @if (cargandoDemoCategorias) { <div class="sa-empty">Cargando...</div> }
+
+      @if (demoCategorias.length === 0 && !cargandoDemoCategorias) {
+        <div class="sa-empty">
+          No hay categorías cargadas.
+          <button class="sa-link-btn" type="button" (click)="cargardemoCategorias()">Cargar ahora</button>
+        </div>
+      }
+
+      @if (demoCategorias.length > 0) {
+        <div class="sa-demo-cat-list">
+          @for (c of demoCategorias; track c.id) {
+            <div class="sa-demo-cat-row" [class.sa-demo-barb-row--inactive]="!c.activo">
+              @if (c.emoji) { <span class="sa-demo-cat-emoji">{{ c.emoji }}</span> }
+              <span class="sa-demo-cat-nombre">{{ c.nombre }}</span>
+              <span class="sa-demo-cat-orden">#{{ c.orden }}</span>
+              <div class="sa-demo-barb-actions">
+                <button class="sa-edit-btn" type="button" (click)="abrirEditarCategoria(c)"
+                  [disabled]="eliminandoDemoCategoriaId === c.id" title="Editar">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
+                <button class="sa-delete-btn" type="button" (click)="eliminarDemoCategoria(c)"
+                  [disabled]="eliminandoDemoCategoriaId === c.id" title="Eliminar">
+                  @if (eliminandoDemoCategoriaId === c.id) { <span class="sa-spinner sa-spinner--sm"></span> }
+                  @else {
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                  }
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+    </section>
+    }
+
+      </div>
+    }
+
+    </main>
   </div>
-</div>
+
+<!-- Modal: Config demo (wizard) -->
+@if (mostrarModalDemoConfig && demoConfigForm) {
+  <div class="modal-backdrop-custom" (click)="cerrarModalDemoConfig()"></div>
+  <div class="cfg-modal-wrap">
+    <div class="cfg-modal">
+
+      <div class="cfg-modal-header">
+        <div>
+          <span class="cfg-eyebrow">Superadmin · Barbería Demo</span>
+          <h4 class="cfg-modal-title">Configuración del sitio demo</h4>
+        </div>
+        <button class="btn-close-custom" type="button" (click)="cerrarModalDemoConfig()">✕</button>
+      </div>
+
+      <!-- Stepper -->
+      <div class="cfg-steps">
+        @for (step of DEMO_CONFIG_STEPS; track $index) {
+          <div class="cfg-step" [class.active]="configDemoWizardStep === $index + 1" [class.done]="configDemoWizardStep > $index + 1">
+            <div class="cfg-step-dot">
+              @if (configDemoWizardStep > $index + 1) { <span>✓</span> } @else { <span>{{ $index + 1 }}</span> }
+            </div>
+            <span class="cfg-step-label">{{ step.label }}</span>
+          </div>
+          @if ($index < DEMO_CONFIG_STEPS.length - 1) {
+            <div class="cfg-step-line" [class.done]="configDemoWizardStep > $index + 1"></div>
+          }
+        }
+      </div>
+
+      <div class="cfg-progress">
+        <div class="cfg-progress-bar" [style.width.%]="(configDemoWizardStep / DEMO_CONFIG_STEPS.length) * 100"></div>
+      </div>
+
+      <div class="cfg-modal-body">
+
+        <!-- Paso 1: Identidad -->
+        @if (configDemoWizardStep === 1) {
+          <div class="cfg-step-content">
+            <p class="cfg-step-desc">Textos principales del encabezado y pie de página.</p>
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <label class="form-label">Nombre del negocio <span class="cfg-required">*</span></label>
+                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.nombre" placeholder="El Corte Demo">
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label">Badge del hero (tagline)</label>
+                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.tagline" placeholder="Barbería Premium · Demo">
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label">Título hero — línea 1</label>
+                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.heroTitulo1" placeholder="El arte del">
+                <div class="cfg-hint">Texto en blanco</div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label">Título hero — línea 2</label>
+                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.heroTitulo2" placeholder="corte perfecto">
+                <div class="cfg-hint">Texto dorado e itálico</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Descripción del hero</label>
+                <textarea class="form-control form-dark" [(ngModel)]="demoConfigForm.heroDesc" rows="2" placeholder="Reservá tu turno online..."></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Descripción del footer</label>
+                <textarea class="form-control form-dark" [(ngModel)]="demoConfigForm.footerDesc" rows="2" placeholder="Barbería moderna en el corazón de Montevideo..."></textarea>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Paso 2: Contacto & Redes -->
+        @if (configDemoWizardStep === 2) {
+          <div class="cfg-step-content">
+            <p class="cfg-step-desc">Datos de contacto y zona horaria del negocio demo.</p>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Zona horaria del negocio</label>
+                <select class="form-control form-dark" [(ngModel)]="demoConfigForm.timeZone" (ngModelChange)="onDemoTimeZoneChange($event)">
+                  <optgroup label="América Latina">
+                    <option value="America/Montevideo">🇺🇾 Uruguay (+598)</option>
+                    <option value="America/Argentina/Buenos_Aires">🇦🇷 Argentina — Buenos Aires (+549)</option>
+                    <option value="America/Argentina/Cordoba">🇦🇷 Argentina — Córdoba / Interior (+549)</option>
+                    <option value="America/Santiago">🇨🇱 Chile (+56)</option>
+                    <option value="America/Bogota">🇨🇴 Colombia (+57)</option>
+                    <option value="America/Lima">🇵🇪 Perú (+51)</option>
+                    <option value="America/Asuncion">🇵🇾 Paraguay (+595)</option>
+                    <option value="America/La_Paz">🇧🇴 Bolivia (+591)</option>
+                  </optgroup>
+                </select>
+                <div class="cfg-hint">Determina el prefijo de WhatsApp y la moneda de la demo</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Dirección</label>
+                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.direccion" placeholder="Av. General Rivera 2500, Mvd">
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label">Email de contacto</label>
+                <input type="email" class="form-control form-dark"
+                       [(ngModel)]="demoConfigForm.email"
+                       (blur)="demoEmailTouched = true"
+                       [class.tel-error-border]="demoEmailError"
+                       placeholder="contacto@barberia-demo.com">
+                @if (demoEmailError) {
+                  <small class="tel-error-msg">{{ demoEmailError }}</small>
+                }
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label">Teléfono (texto libre)</label>
+                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.telefono" placeholder="+598 99 000 000">
+                <div class="cfg-hint">Se muestra en el footer del landing</div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label">WhatsApp del negocio</label>
+                <div class="tel-split">
+                  <span class="tel-prefix-badge">{{ waDemoPrefijo }}</span>
+                  <input type="tel" class="form-control form-dark tel-local-input"
+                         [value]="configDemoWaLocal"
+                         (input)="onWaDemoInput($event)"
+                         (blur)="onWaDemoBlur()"
+                         [placeholder]="waDemoCfg.placeholder"
+                         [class.tel-error-border]="configDemoWaLocal && !waDemoValido"
+                         [attr.maxlength]="waDemoMaxLength"
+                         inputmode="numeric">
+                </div>
+                @if (configDemoWaLocal && waDemoValidation.msg) {
+                  <small class="tel-error-msg">{{ waDemoValidation.msg }}</small>
+                }
+                <div class="cfg-hint">Botón de WhatsApp en el footer.</div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label class="form-label">Instagram</label>
+                <div class="cfg-input-group">
+                  <span class="cfg-input-prefix">&#64;</span>
+                  <input type="text" class="form-control form-dark cfg-has-prefix" [(ngModel)]="demoConfigForm.instagramHandle" placeholder="barberia_demo">
+                </div>
+                <div class="cfg-hint">Solo el usuario, sin &#64;</div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Paso 3: Horarios -->
+        @if (configDemoWizardStep === 3) {
+          <div class="cfg-step-content">
+            <p class="cfg-step-desc">Tres líneas de horario que se muestran en el footer. Escribilas en formato libre.</p>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Horario 1</label>
+                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.horario1" placeholder="Martes — Sábado: 9:00 — 20:00">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Horario 2</label>
+                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.horario2" placeholder="Domingo: 10:00 — 15:00">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Horario 3</label>
+                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.horario3" placeholder="Lunes: Cerrado">
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Paso 4: Apariencia -->
+        @if (configDemoWizardStep === 4) {
+          <div class="cfg-step-content">
+            <p class="cfg-step-desc">Paleta de colores e imágenes del landing demo.</p>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Color de acento <span class="cfg-color-hint">botones, highlights</span></label>
+                <div class="cfg-color-row">
+                  <input type="color" class="cfg-color-picker" [value]="demoConfigForm.colorPrimario || '#c9a84c'"
+                         (input)="demoConfigForm.colorPrimario = $any($event.target).value">
+                  <input type="text" class="form-control form-dark cfg-color-text"
+                         [(ngModel)]="demoConfigForm.colorPrimario" placeholder="#c9a84c" maxlength="7">
+                  <div class="cfg-color-preview" [style.background]="demoConfigForm.colorPrimario"></div>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Color de fondo <span class="cfg-color-hint">página, tarjetas</span></label>
+                <div class="cfg-color-row">
+                  <input type="color" class="cfg-color-picker" [value]="demoConfigForm.colorFondo || '#0A0A10'"
+                         (input)="demoConfigForm.colorFondo = $any($event.target).value">
+                  <input type="text" class="form-control form-dark cfg-color-text"
+                         [(ngModel)]="demoConfigForm.colorFondo" placeholder="#0A0A10" maxlength="7">
+                  <div class="cfg-color-preview" [style.background]="demoConfigForm.colorFondo"></div>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Color de texto <span class="cfg-color-hint">títulos, párrafos</span></label>
+                <div class="cfg-color-row">
+                  <input type="color" class="cfg-color-picker" [value]="demoConfigForm.colorTexto || '#F0ECE0'"
+                         (input)="demoConfigForm.colorTexto = $any($event.target).value">
+                  <input type="text" class="form-control form-dark cfg-color-text"
+                         [(ngModel)]="demoConfigForm.colorTexto" placeholder="#F0ECE0" maxlength="7">
+                  <div class="cfg-color-preview" [style.background]="demoConfigForm.colorTexto"></div>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">URL logo</label>
+                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.logoUrl" placeholder="https://...">
+              </div>
+              <div class="col-12">
+                <label class="form-label">URL imagen hero (fondo)</label>
+                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.heroBgUrl" placeholder="https://...">
+              </div>
+            </div>
+          </div>
+        }
+
+      </div>
+
+      <div class="cfg-modal-footer">
+        <button class="btn-cancel-admin" type="button" (click)="cerrarModalDemoConfig()">Cancelar</button>
+        <div class="cfg-nav-btns">
+          @if (configDemoWizardStep > 1) {
+            <button class="btn-cancel-admin" type="button" (click)="configDemoWizardStep = configDemoWizardStep - 1">← Anterior</button>
+          }
+          @if (configDemoWizardStep < DEMO_CONFIG_STEPS.length) {
+            <button class="btn-primary-admin" type="button" (click)="configDemoWizardStep = configDemoWizardStep + 1">Siguiente →</button>
+          }
+          @if (configDemoWizardStep === DEMO_CONFIG_STEPS.length) {
+            <button class="btn-primary-admin btn-gold-admin" type="button" (click)="guardarDemoConfig()" [disabled]="guardandoDemoConfig">
+              @if (guardandoDemoConfig) { Guardando... } @else { Guardar cambios }
+            </button>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+}
+
+<!-- Modal: barbero demo -->
+@if (demoBarberoForm) {
+  <div class="sa-modal-backdrop" (click)="cancelarFormBarbero()">
+    <div class="sa-modal-dialog sa-modal-dialog--md" (click)="$event.stopPropagation()">
+      <div class="sa-modal-header">
+        <div class="sa-modal-header-left">
+          <span class="sa-modal-icon-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <div>
+            <div class="sa-modal-title">{{ demoBarberoEditando ? 'Editar barbero' : 'Nuevo barbero' }}</div>
+            <div class="sa-modal-sub">Barbería demo · solo superadmin</div>
+          </div>
+        </div>
+        <button class="sa-modal-close" type="button" (click)="cancelarFormBarbero()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sa-modal-body">
+        <!-- Foto -->
+        <div class="sa-modal-foto-row">
+          @if (demoBarberoFoto.preview) {
+            <img class="sa-modal-foto-avatar" [src]="demoBarberoFoto.preview" alt="Foto">
+          } @else {
+            <div class="sa-modal-foto-placeholder">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+          }
+          <div class="sa-modal-foto-actions">
+            <label class="sa-btn sa-btn--sm" style="cursor:pointer">
+              {{ demoBarberoFoto.preview ? 'Cambiar foto' : 'Subir foto' }}
+              <input type="file" accept="image/*" hidden (change)="onDemoBarberoFotoSeleccionada($event)">
+            </label>
+            @if (demoBarberoFoto.preview) {
+              <button class="sa-modal-foto-clear" type="button" (click)="demoBarberoFoto = { file: null, preview: '', url: '' }">✕ Quitar</button>
+            }
+          </div>
+        </div>
+        <!-- Campos -->
+        <div class="sa-modal-field">
+          <label class="sa-gen-label">Nombre <span class="sa-required">*</span></label>
+          <input class="sa-input" type="text" placeholder="Nombre del barbero" [(ngModel)]="demoBarberoForm.nombre" />
+        </div>
+        <div class="sa-modal-field">
+          <label class="sa-gen-label">Especialidad <span class="sa-optional">(opcional)</span></label>
+          <input class="sa-input" type="text" placeholder="Ej: Fade, Degradé, Clásico…" [(ngModel)]="demoBarberoForm.especialidad" />
+        </div>
+        @if (demoBarberoEditando) {
+          <label class="sa-demo-toggle-row">
+            <input type="checkbox" [(ngModel)]="demoBarberoForm.activo">
+            <span>Barbero activo</span>
+          </label>
+        }
+        @if (!demoBarberoEditando) {
+          <div class="sa-modal-hint">ℹ️ Se asignará horario estándar: Mar–Sab 9–20 h, Dom 10–15 h</div>
+        }
+      </div>
+      <div class="sa-modal-footer">
+        <button class="sa-modal-cancel" type="button" (click)="cancelarFormBarbero()">Cancelar</button>
+        <button class="sa-btn sa-modal-confirm" type="button" (click)="guardarDemoBarbero()" [disabled]="!demoBarberoForm.nombre.trim() || subiendoDemoBarberoFoto">
+          @if (subiendoDemoBarberoFoto) { <span class="sa-spinner"></span> Subiendo... }
+          @else {
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            {{ demoBarberoEditando ? 'Guardar cambios' : 'Crear barbero' }}
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal: servicio demo -->
+@if (demoServicioForm) {
+  <div class="sa-modal-backdrop" (click)="cancelarFormServicio()">
+    <div class="sa-modal-dialog sa-modal-dialog--md" (click)="$event.stopPropagation()">
+      <div class="sa-modal-header">
+        <div class="sa-modal-header-left">
+          <span class="sa-modal-icon-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </span>
+          <div>
+            <div class="sa-modal-title">{{ demoServicioEditando ? 'Editar servicio' : 'Nuevo servicio' }}</div>
+            <div class="sa-modal-sub">Catálogo de la barbería demo</div>
+          </div>
+        </div>
+        <button class="sa-modal-close" type="button" (click)="cancelarFormServicio()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sa-modal-body">
+        <!-- Foto -->
+        <div class="sa-modal-foto-row">
+          @if (demoServicioFoto.preview) {
+            <img class="sa-modal-foto-thumb" [src]="demoServicioFoto.preview" alt="Foto">
+          } @else {
+            <div class="sa-modal-foto-placeholder">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+          }
+          <div class="sa-modal-foto-actions">
+            <label class="sa-btn sa-btn--sm" style="cursor:pointer">
+              {{ demoServicioFoto.preview ? 'Cambiar foto' : 'Subir foto' }}
+              <input type="file" accept="image/*" hidden (change)="onDemoServicioFotoSeleccionada($event)">
+            </label>
+            @if (demoServicioFoto.preview) {
+              <button class="sa-modal-foto-clear" type="button" (click)="demoServicioFoto = { file: null, preview: '', url: '' }">✕ Quitar</button>
+            }
+          </div>
+        </div>
+        <!-- Campos -->
+        <div class="sa-modal-field">
+          <label class="sa-gen-label">Nombre <span class="sa-required">*</span></label>
+          <input class="sa-input" type="text" placeholder="Ej: Corte de cabello" [(ngModel)]="demoServicioForm.nombre" />
+        </div>
+        <div class="sa-modal-row-2col">
+          <div class="sa-modal-field">
+            <label class="sa-gen-label">Precio <span class="sa-required">*</span></label>
+            <div class="sa-input-prefix">
+              <span class="sa-prefix-icon">$</span>
+              <input class="sa-input" type="number" placeholder="0" [(ngModel)]="demoServicioForm.precio" min="0" />
+            </div>
+          </div>
+          <div class="sa-modal-field">
+            <label class="sa-gen-label">Duración <span class="sa-optional">(min)</span></label>
+            <div class="sa-input-prefix">
+              <span class="sa-prefix-icon">⏱</span>
+              <input class="sa-input" type="number" placeholder="30" [(ngModel)]="demoServicioForm.duracionMinutos" min="1" />
+              <span class="sa-suffix">min</span>
+            </div>
+          </div>
+        </div>
+        <div class="sa-modal-row-2col">
+          <div class="sa-modal-field">
+            <label class="sa-gen-label">Emoji <span class="sa-optional">(opcional)</span></label>
+            <input class="sa-input" type="text" placeholder="✂️" [(ngModel)]="demoServicioForm.emoji" maxlength="4" />
+          </div>
+          <div class="sa-modal-field">
+            <label class="sa-gen-label">Categoría <span class="sa-optional">(opcional)</span></label>
+            <input class="sa-input" type="text" placeholder="Ej: Cortes, Barba…" [(ngModel)]="demoServicioForm.categoria" />
+          </div>
+        </div>
+        <div class="sa-modal-field">
+          <label class="sa-gen-label">Descripción <span class="sa-optional">(opcional)</span></label>
+          <textarea class="sa-input sa-input--textarea" placeholder="Describí brevemente el servicio…" [(ngModel)]="demoServicioForm.descripcion" rows="2"></textarea>
+        </div>
+        @if (demoServicioEditando) {
+          <label class="sa-demo-toggle-row">
+            <input type="checkbox" [(ngModel)]="demoServicioForm.activo">
+            <span>Servicio activo</span>
+          </label>
+        }
+      </div>
+      <div class="sa-modal-footer">
+        <button class="sa-modal-cancel" type="button" (click)="cancelarFormServicio()">Cancelar</button>
+        <button class="sa-btn sa-modal-confirm" type="button" (click)="guardarDemoServicio()" [disabled]="!demoServicioForm.nombre.trim() || subiendoDemoServicioFoto">
+          @if (subiendoDemoServicioFoto) { <span class="sa-spinner"></span> Subiendo... }
+          @else {
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            {{ demoServicioEditando ? 'Guardar cambios' : 'Crear servicio' }}
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal: galería demo -->
+@if (demoGaleriaForm) {
+  <div class="sa-modal-backdrop" (click)="cancelarFormGaleria()">
+    <div class="sa-modal-dialog sa-modal-dialog--md" (click)="$event.stopPropagation()">
+      <div class="sa-modal-header">
+        <div class="sa-modal-header-left">
+          <span class="sa-modal-icon-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </span>
+          <div>
+            <div class="sa-modal-title">{{ demoGaleriaEditando ? 'Editar imagen' : 'Nueva imagen' }}</div>
+            <div class="sa-modal-sub">Galería de la barbería demo</div>
+          </div>
+        </div>
+        <button class="sa-modal-close" type="button" (click)="cancelarFormGaleria()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sa-modal-body">
+        <!-- Imagen (requerida al crear) -->
+        <div class="sa-modal-foto-row sa-modal-foto-row--gal">
+          @if (demoGaleriaFoto.preview) {
+            <img class="sa-modal-foto-gal" [src]="demoGaleriaFoto.preview" alt="Vista previa">
+          } @else {
+            <div class="sa-modal-foto-placeholder sa-modal-foto-placeholder--gal">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              @if (!demoGaleriaEditando) { <span class="sa-modal-foto-req">Imagen requerida *</span> }
+            </div>
+          }
+          <div class="sa-modal-foto-actions">
+            <label class="sa-btn sa-btn--sm" style="cursor:pointer">
+              {{ demoGaleriaFoto.preview ? 'Cambiar imagen' : 'Seleccionar imagen *' }}
+              <input type="file" accept="image/*" hidden (change)="onDemoGaleriaFotoSeleccionada($event)">
+            </label>
+            @if (demoGaleriaFoto.preview) {
+              <button class="sa-modal-foto-clear" type="button" (click)="demoGaleriaFoto = { file: null, preview: '', url: '' }">✕ Quitar</button>
+            }
+          </div>
+        </div>
+        <!-- Campos -->
+        <div class="sa-modal-field">
+          <label class="sa-gen-label">Título <span class="sa-required">*</span></label>
+          <input class="sa-input" type="text" placeholder="Ej: Fade perfecta, Degradé…" [(ngModel)]="demoGaleriaForm.titulo" />
+        </div>
+        <div class="sa-modal-field">
+          <label class="sa-gen-label">Categoría <span class="sa-optional">(opcional)</span></label>
+          <input class="sa-input" type="text" placeholder="Ej: Cortes, Barba, Eventos…" [(ngModel)]="demoGaleriaForm.categoria" />
+        </div>
+        <div class="sa-modal-field">
+          <label class="sa-gen-label">Descripción <span class="sa-optional">(opcional)</span></label>
+          <textarea class="sa-input sa-input--textarea" placeholder="Descripción breve de la imagen…" [(ngModel)]="demoGaleriaForm.descripcion" rows="2"></textarea>
+        </div>
+        @if (demoGaleriaEditando) {
+          <label class="sa-demo-toggle-row">
+            <input type="checkbox" [(ngModel)]="demoGaleriaForm.activo">
+            <span>Imagen activa</span>
+          </label>
+        }
+      </div>
+      <div class="sa-modal-footer">
+        <button class="sa-modal-cancel" type="button" (click)="cancelarFormGaleria()">Cancelar</button>
+        <button class="sa-btn sa-modal-confirm" type="button" (click)="guardarDemoGaleria()" [disabled]="!demoGaleriaForm.titulo.trim() || subiendoDemoGaleriaFoto">
+          @if (subiendoDemoGaleriaFoto) { <span class="sa-spinner"></span> Subiendo... }
+          @else {
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            {{ demoGaleriaEditando ? 'Guardar cambios' : 'Agregar imagen' }}
+          }
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal: categoría demo -->
+@if (demoCategoriaForm) {
+  <div class="sa-modal-backdrop" (click)="cancelarFormCategoria()">
+    <div class="sa-modal-dialog" (click)="$event.stopPropagation()">
+      <div class="sa-modal-header">
+        <div class="sa-modal-header-left">
+          <span class="sa-modal-icon-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h8m-8 6h4"/></svg>
+          </span>
+          <div>
+            <div class="sa-modal-title">{{ demoCategoriaEditando ? 'Editar categoría' : 'Nueva categoría' }}</div>
+            <div class="sa-modal-sub">Categorías de servicios de la demo</div>
+          </div>
+        </div>
+        <button class="sa-modal-close" type="button" (click)="cancelarFormCategoria()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sa-modal-body">
+        <div class="sa-modal-row-2col">
+          <div class="sa-modal-field" style="flex:2">
+            <label class="sa-gen-label">Nombre <span class="sa-required">*</span></label>
+            <input class="sa-input" type="text" placeholder="Ej: Cortes, Barba, Tratamientos…" [(ngModel)]="demoCategoriaForm.nombre" />
+          </div>
+          <div class="sa-modal-field">
+            <label class="sa-gen-label">Emoji <span class="sa-optional">(opcional)</span></label>
+            <input class="sa-input" type="text" placeholder="✂️" [(ngModel)]="demoCategoriaForm.emoji" maxlength="4" />
+          </div>
+        </div>
+        <div class="sa-modal-field" style="max-width:160px">
+          <label class="sa-gen-label">Orden <span class="sa-optional">(0 = primero)</span></label>
+          <input class="sa-input" type="number" placeholder="0" [(ngModel)]="demoCategoriaForm.orden" min="0" />
+        </div>
+        @if (demoCategoriaEditando) {
+          <label class="sa-demo-toggle-row">
+            <input type="checkbox" [(ngModel)]="demoCategoriaForm.activo">
+            <span>Categoría activa</span>
+          </label>
+        }
+      </div>
+      <div class="sa-modal-footer">
+        <button class="sa-modal-cancel" type="button" (click)="cancelarFormCategoria()">Cancelar</button>
+        <button class="sa-btn sa-modal-confirm" type="button" (click)="guardarDemoCategoria()" [disabled]="!demoCategoriaForm.nombre.trim()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+          {{ demoCategoriaEditando ? 'Guardar cambios' : 'Crear categoría' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
 
 <!-- Modal: editar precios -->
 @if (preciosModal) {
@@ -508,11 +1383,9 @@
         </div>
         <div class="sa-modal-field">
           <label class="sa-gen-label">Plan</label>
-          <select class="sa-input sa-select" [(ngModel)]="editModal.tipoPlan" disabled>
-            <option value="PLAN_1M">1 mes</option>
-            <option value="PLAN_3M">3 meses</option>
-            <option value="PLAN_6M">6 meses</option>
-            <option value="PLAN_12M">12 meses</option>
+          <select class="sa-input sa-select" [(ngModel)]="editModal.tipoPlan" (ngModelChange)="onEditFechaChange()">
+            <option value="PLAN_EMPRENDEDOR">Emprendedor</option>
+            <option value="PLAN_PROFESIONAL">Profesional</option>
           </select>
         </div>
         <div class="sa-edit-calc">

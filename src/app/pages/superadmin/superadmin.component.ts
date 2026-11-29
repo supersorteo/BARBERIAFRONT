@@ -3,10 +3,12 @@ import { forkJoin, Subject, takeUntil } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { SuperAdminService, TenantResumen, Resumen, CodigoItem, PlanPrecio, TipoCodigo } from '../../superadmin.service';
+import { SuperAdminService, TenantResumen, Resumen, CodigoItem, PlanPrecio, TipoCodigo, DemoBarbero, DemoServicio, DemoGaleria, DemoCategoria, DemoConfig } from '../../superadmin.service';
 import { AuthService } from '../../auth.service';
 import { AlertService } from '../../shared/alert.service';
 import { SuperAdminDeactivatable } from '../../guards/superadmin-deactivate.guard';
+import { NegocioService } from '../../negocio.service';
+import { PhoneValidatorService } from '../../services/phone-validator.service';
 
 @Component({
   selector: 'app-superadmin',
@@ -23,7 +25,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   tenants: TenantResumen[] = [];
   codigos: CodigoItem[] = [];
   cantidad = 1;
-  tipoGeneracion: string = 'PLAN_1M';
+  tipoGeneracion: string = 'PLAN_EMPRENDEDOR';
   filtroTipo: string = 'todos';
   generando = false;
   mensajeCodigo = '';
@@ -42,12 +44,107 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
 
   readonly DEMO_SLUG = 'barberia-demo';
 
+  // ── Sidebar navigation ────────────────────────────────────────────────────
+  tabActiva = 'resumen';
+  demoSubTab: 'barberos' | 'servicios' | 'galeria' | 'categorias' = 'barberos';
+  sidebarOpen = false;
+  sidebarCollapsed = false;
+
+  toggleSidebar(): void {
+    if (window.innerWidth > 768) {
+      this.sidebarCollapsed = !this.sidebarCollapsed;
+    } else {
+      this.sidebarOpen = !this.sidebarOpen;
+    }
+  }
+
+  activarDemo(sub: 'barberos' | 'servicios' | 'galeria' | 'categorias'): void {
+    this.tabActiva = 'demo';
+    this.demoSubTab = sub;
+    this.sidebarOpen = false;
+  }
+
+  // ── Config demo (wizard modal) ────────────────────────────────────────────
+  mostrarModalDemoConfig = false;
+  configDemoWizardStep = 1;
+  readonly DEMO_CONFIG_STEPS = [
+    { label: 'Identidad' },
+    { label: 'Contacto' },
+    { label: 'Horarios' },
+    { label: 'Apariencia' },
+  ];
+  demoConfig: DemoConfig | null = null;
+  cargandoDemoConfig = false;
+  demoConfigForm: Partial<DemoConfig> | null = null;
+  guardandoDemoConfig = false;
+
+  // ── WA / Email validación en modal config demo ───────────────────────────
+  configDemoWaLocal = '';
+  waDemoTouched = false;
+  demoEmailTouched = false;
+
+  get waDemoCfg() { return this.negocio.paisTelCfg(this.demoConfigForm?.paisCodigo || 'UY'); }
+  get waDemoPrefijo(): string { return '+' + this.waDemoCfg.prefijo; }
+  get waDemoValido(): boolean {
+    if (!this.configDemoWaLocal) return true;
+    return this.phoneValidator.validate(this.configDemoWaLocal, this.demoConfigForm?.paisCodigo || 'UY').ok;
+  }
+  get waDemoValidation() {
+    return this.phoneValidator.validate(this.configDemoWaLocal, this.demoConfigForm?.paisCodigo || 'UY', this.waDemoTouched);
+  }
+  get waDemoMaxLength(): number { return this.phoneValidator.maxLength(this.demoConfigForm?.paisCodigo || 'UY'); }
+  get demoEmailError(): string | null {
+    if (!this.demoEmailTouched) return null;
+    return this.phoneValidator.validateEmail(this.demoConfigForm?.email || '');
+  }
+
+  private readonly TZ_MAP_DEMO: Record<string, { paisCodigo: string; moneda: string }> = {
+    'America/Montevideo':                  { paisCodigo: 'UY', moneda: 'UYU' },
+    'America/Argentina/Buenos_Aires':      { paisCodigo: 'AR', moneda: 'ARS' },
+    'America/Argentina/Cordoba':           { paisCodigo: 'AR', moneda: 'ARS' },
+    'America/Santiago':                    { paisCodigo: 'CL', moneda: 'CLP' },
+    'America/Bogota':                      { paisCodigo: 'CO', moneda: 'COP' },
+    'America/Lima':                        { paisCodigo: 'PE', moneda: 'PEN' },
+    'America/Asuncion':                    { paisCodigo: 'PY', moneda: 'PYG' },
+    'America/La_Paz':                      { paisCodigo: 'BO', moneda: 'BOB' },
+  };
+
+  onDemoTimeZoneChange(tz: string): void {
+    const m = this.TZ_MAP_DEMO[tz];
+    if (m && this.demoConfigForm) {
+      this.demoConfigForm.paisCodigo = m.paisCodigo;
+      this.demoConfigForm.moneda = m.moneda;
+      this._syncDemoWaLocal();
+    }
+  }
+
+  private _syncDemoWaLocal(): void {
+    const cfg = this.waDemoCfg;
+    const full = (this.demoConfigForm?.whatsapp || '').replace(/\D/g, '');
+    this.configDemoWaLocal = full.startsWith(cfg.prefijo) ? full.slice(cfg.prefijo.length) : full;
+  }
+
+  onWaDemoInput(e: Event): void {
+    const input = e.target as HTMLInputElement;
+    const val = input.value.replace(/\D/g, '');
+    const max = this.waDemoMaxLength;
+    this.configDemoWaLocal = val.length > max ? val.slice(0, max) : val;
+    input.value = this.configDemoWaLocal;
+    if (this.demoConfigForm)
+      this.demoConfigForm.whatsapp = this.configDemoWaLocal ? this.waDemoCfg.prefijo + this.configDemoWaLocal : '';
+    if (!this.configDemoWaLocal) this.waDemoTouched = false;
+  }
+
+  onWaDemoBlur(): void { this.waDemoTouched = true; }
+
   constructor(
     private sa: SuperAdminService,
     private auth: AuthService,
     private alert: AlertService,
     private router: Router,
-    readonly cdr: ChangeDetectorRef
+    readonly cdr: ChangeDetectorRef,
+    private negocio: NegocioService,
+    private phoneValidator: PhoneValidatorService
   ) {}
 
   ngOnDestroy(): void {
@@ -105,6 +202,12 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
       next: (p) => { this.planPrecios = p; this.cdr.detectChanges(); },
       error: () => {}
     });
+
+    this.cargarDemoBarberos();
+    this.cargarDemoServicios();
+    this.cargarDemoGaleria();
+    this.cargardemoCategorias();
+    this.cargarDemoConfig();
   }
 
   abrirPreciosModal(): void {
@@ -170,7 +273,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
         this.planPrecios = results;
         this.preciosModal = null;
         this.cdr.detectChanges();
-        this.alert.success('Precios actualizados', 'Los 4 planes fueron actualizados correctamente.');
+        this.alert.success('Precios actualizados', 'Los 2 planes fueron actualizados correctamente.');
       },
       error: () => {
         if (this.preciosModal) this.preciosModal.guardando = false;
@@ -207,6 +310,41 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
 
   eliminandoSlug = '';
   reseteandoSlug = '';
+  reseteandoDemo = false;
+
+  // ── Barberos demo ─────────────────────────────────────────────────────────
+  demoBarberos: DemoBarbero[] = [];
+  cargandoDemoBarberos = false;
+  demoBarberoForm: { nombre: string; especialidad: string; activo: boolean; foto: string | null } | null = null;
+  demoBarberoFoto: { file: File | null; preview: string; url: string } = { file: null, preview: '', url: '' };
+  demoBarberoEditando: DemoBarbero | null = null;
+  eliminandoDemoBarberoId: number | null = null;
+  subiendoDemoBarberoFoto = false;
+
+  // ── Servicios demo ────────────────────────────────────────────────────────
+  demoServicios: DemoServicio[] = [];
+  cargandoDemoServicios = false;
+  demoServicioForm: { nombre: string; descripcion: string; precio: number; duracionMinutos: number | null; emoji: string; categoria: string; activo: boolean; imagenUrl: string | null } | null = null;
+  demoServicioEditando: DemoServicio | null = null;
+  eliminandoDemoServicioId: number | null = null;
+  demoServicioFoto: { file: File | null; preview: string; url: string } = { file: null, preview: '', url: '' };
+  subiendoDemoServicioFoto = false;
+
+  // ── Galería demo ──────────────────────────────────────────────────────────
+  demoGaleria: DemoGaleria[] = [];
+  cargandoDemoGaleria = false;
+  demoGaleriaForm: { titulo: string; descripcion: string; imagenUrl: string | null; categoria: string; activo: boolean } | null = null;
+  demoGaleriaEditando: DemoGaleria | null = null;
+  eliminandoDemoGaleriaId: number | null = null;
+  demoGaleriaFoto: { file: File | null; preview: string; url: string } = { file: null, preview: '', url: '' };
+  subiendoDemoGaleriaFoto = false;
+
+  // ── Categorías demo ───────────────────────────────────────────────────────
+  demoCategorias: DemoCategoria[] = [];
+  cargandoDemoCategorias = false;
+  demoCategoriaForm: { nombre: string; emoji: string; orden: number; activo: boolean } | null = null;
+  demoCategoriaEditando: DemoCategoria | null = null;
+  eliminandoDemoCategoriaId: number | null = null;
   credencialReset: { username: string; password: string; slug: string } | null = null;
 
   passModal: { tenant: TenantResumen; modo: 'auto' | 'manual'; customPass: string; showCustomPass: boolean } | null = null;
@@ -357,7 +495,11 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
 
   labelTipo(tipo: string | null): string {
     const map: Record<string, string> = {
-      PLAN_1M: '1 mes', PLAN_3M: '3 meses', PLAN_6M: '6 meses', PLAN_12M: '12 meses'
+      PLAN_EMPRENDEDOR: 'Emprendedor',
+      PLAN_PROFESIONAL: 'Profesional',
+      // legacy por si hay códigos migrados con tipo viejo en caché
+      PLAN_1M: 'Emprendedor', PLAN_3M: 'Emprendedor',
+      PLAN_6M: 'Profesional', PLAN_12M: 'Profesional',
     };
     return tipo ? (map[tipo] ?? tipo) : 'Legacy';
   }
@@ -369,32 +511,41 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
       this.cdr.detectChanges();
       return;
     }
-    this.generando = true;
-    this.mensajeCodigo = '';
-    this.errorCodigo = '';
-    this.sa.generarCodigos(n, this.tipoGeneracion).subscribe({
-      next: (nuevos) => {
-        const items: CodigoItem[] = nuevos.map(c => ({
-          codigo: c.codigo,
-          tipo: (c.tipo as CodigoItem['tipo']) ?? null,
-          usado: false,
-          usadoPorUsername: null,
-          usadoAt: null,
-          fechaVencimiento: null,
-          creadoAt: c.creadoAt
-        }));
-        this.codigos = [...items, ...this.codigos];
-        if (this.resumen) this.resumen = { ...this.resumen, codigosDisponibles: this.resumen.codigosDisponibles + n };
-        this.mensajeCodigo = `${n} código${n > 1 ? 's generados' : ' generado'} correctamente.`;
-        this.generando = false;
-        this.cdr.detectChanges();
-        setTimeout(() => { this.mensajeCodigo = ''; this.cdr.detectChanges(); }, 4000);
-      },
-      error: () => {
-        this.errorCodigo = 'Error al generar los códigos.';
-        this.generando = false;
-        this.cdr.detectChanges();
-      }
+    const tipoLabel = this.tipoGeneracion === 'PLAN_PROFESIONAL' ? 'Profesional' : 'Emprendedor';
+    this.alert.confirm({
+      title: `¿Generar ${n} código${n > 1 ? 's' : ''}?`,
+      html: `Se crearán <strong>${n} código${n > 1 ? 's' : ''} ${tipoLabel}</strong>. Esta acción no se puede deshacer.`,
+      confirmText: `Sí, generar`,
+    }).then(confirmed => {
+      if (!confirmed) return;
+      this.generando = true;
+      this.mensajeCodigo = '';
+      this.errorCodigo = '';
+      this.cdr.detectChanges();
+      this.sa.generarCodigos(n, this.tipoGeneracion).subscribe({
+        next: (nuevos) => {
+          const items: CodigoItem[] = nuevos.map(c => ({
+            codigo: c.codigo,
+            tipo: (c.tipo as CodigoItem['tipo']) ?? null,
+            usado: false,
+            usadoPorUsername: null,
+            usadoAt: null,
+            fechaVencimiento: null,
+            creadoAt: c.creadoAt
+          }));
+          this.codigos = [...items, ...this.codigos];
+          if (this.resumen) this.resumen = { ...this.resumen, codigosDisponibles: this.resumen.codigosDisponibles + n };
+          this.mensajeCodigo = `${n} código${n > 1 ? 's generados' : ' generado'} correctamente.`;
+          this.generando = false;
+          this.cdr.detectChanges();
+          setTimeout(() => { this.mensajeCodigo = ''; this.cdr.detectChanges(); }, 4000);
+        },
+        error: () => {
+          this.errorCodigo = 'Error al generar los códigos.';
+          this.generando = false;
+          this.cdr.detectChanges();
+        }
+      });
     });
   }
 
@@ -423,12 +574,9 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   }
 
   private derivarPlan(fechaRegistro: string | null, fechaVenc: string | null): TipoCodigo {
-    if (!fechaRegistro || !fechaVenc) return 'PLAN_1M';
-    const dias = (new Date(fechaVenc + 'T12:00:00').getTime() - new Date(fechaRegistro + 'T12:00:00').getTime()) / 86400000;
-    if (dias >= 350) return 'PLAN_12M';
-    if (dias >= 170) return 'PLAN_6M';
-    if (dias >= 80)  return 'PLAN_3M';
-    return 'PLAN_1M';
+    // Ambos planes tienen 1 mes; sin planTipo expuesto en el resumen
+    // el superadmin puede seleccionarlo manualmente en el modal.
+    return 'PLAN_EMPRENDEDOR';
   }
 
   cerrarEditModal(): void {
@@ -444,7 +592,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   }
 
   private calcVencimiento(fechaInicio: string, tipoPlan: TipoCodigo): string {
-    const mesesMap: Record<TipoCodigo, number> = { PLAN_1M: 1, PLAN_3M: 3, PLAN_6M: 6, PLAN_12M: 12 };
+    const mesesMap: Record<TipoCodigo, number> = { PLAN_EMPRENDEDOR: 1, PLAN_PROFESIONAL: 1 };
     const d = new Date(fechaInicio + 'T12:00:00');
     d.setMonth(d.getMonth() + (mesesMap[tipoPlan] ?? 1));
     return d.toISOString().slice(0, 10);
@@ -467,6 +615,512 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
         this.alert.error('Error al actualizar la suscripción');
         this.cdr.detectChanges();
       }
+    });
+  }
+
+  cargarDemoBarberos(): void {
+    this.cargandoDemoBarberos = true;
+    this.sa.getDemoBarberos().subscribe({
+      next: b => { this.demoBarberos = b; this.cargandoDemoBarberos = false; this.cdr.detectChanges(); },
+      error: () => { this.cargandoDemoBarberos = false; this.cdr.detectChanges(); }
+    });
+  }
+
+  abrirFormNuevoBarbero(): void {
+    this.demoBarberoForm = { nombre: '', especialidad: '', activo: true, foto: null };
+    this.demoBarberoFoto = { file: null, preview: '', url: '' };
+    this.demoBarberoEditando = null;
+    this.cdr.detectChanges();
+  }
+
+  abrirEditarBarbero(b: DemoBarbero): void {
+    this.demoBarberoEditando = b;
+    this.demoBarberoForm = { nombre: b.nombre, especialidad: b.especialidad ?? '', activo: b.activo, foto: b.foto };
+    this.demoBarberoFoto = { file: null, preview: b.foto ?? '', url: b.foto ?? '' };
+    this.cdr.detectChanges();
+  }
+
+  cancelarFormBarbero(): void {
+    this.demoBarberoForm = null;
+    this.demoBarberoEditando = null;
+    this.demoBarberoFoto = { file: null, preview: '', url: '' };
+    this.cdr.detectChanges();
+  }
+
+  onDemoBarberoFotoSeleccionada(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    this.demoBarberoFoto.file = file;
+    const reader = new FileReader();
+    reader.onload = e => {
+      this.demoBarberoFoto.preview = e.target?.result as string;
+      this.cdr.detectChanges();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  guardarDemoBarbero(): void {
+    if (!this.demoBarberoForm) return;
+    const { nombre, especialidad, activo } = this.demoBarberoForm;
+    if (!nombre.trim()) return;
+
+    const doGuardar = (fotoUrl?: string) => {
+      if (this.demoBarberoEditando) {
+        const datos: Partial<Pick<DemoBarbero, 'nombre' | 'especialidad' | 'activo' | 'foto'>> = { nombre: nombre.trim(), especialidad, activo };
+        if (fotoUrl !== undefined) datos.foto = fotoUrl;
+        this.sa.actualizarDemoBarbero(this.demoBarberoEditando.id, datos).subscribe({
+          next: updated => {
+            const idx = this.demoBarberos.findIndex(x => x.id === updated.id);
+            if (idx >= 0) this.demoBarberos[idx] = updated;
+            this.demoBarberoForm = null;
+            this.demoBarberoEditando = null;
+            this.demoBarberoFoto = { file: null, preview: '', url: '' };
+            this.alert.success('Barbero actualizado');
+            this.cdr.detectChanges();
+          },
+          error: () => { this.alert.error('Error al actualizar el barbero'); this.cdr.detectChanges(); }
+        });
+      } else {
+        this.sa.crearDemoBarbero(nombre.trim(), especialidad, fotoUrl).subscribe({
+          next: () => {
+            this.demoBarberoForm = null;
+            this.demoBarberoFoto = { file: null, preview: '', url: '' };
+            this.cargarDemoBarberos();
+            this.alert.success('Barbero creado', 'Horario estándar asignado (Mar–Sab 9–20, Dom 10–15).');
+            this.cdr.detectChanges();
+          },
+          error: () => { this.alert.error('Error al crear el barbero'); this.cdr.detectChanges(); }
+        });
+      }
+    };
+
+    if (this.demoBarberoFoto.file) {
+      this.subiendoDemoBarberoFoto = true;
+      this.cdr.detectChanges();
+      this.sa.uploadDemoImagen(this.demoBarberoFoto.file).subscribe({
+        next: res => { this.subiendoDemoBarberoFoto = false; doGuardar(res.url); },
+        error: () => { this.subiendoDemoBarberoFoto = false; this.alert.error('Error al subir la foto'); this.cdr.detectChanges(); }
+      });
+    } else {
+      doGuardar(this.demoBarberoFoto.url || undefined);
+    }
+  }
+
+  eliminarDemoBarbero(b: DemoBarbero): void {
+    this.alert.confirm({
+      title: `Eliminar "${b.nombre}"`,
+      html: 'Se eliminarán sus turnos, bloqueos y horarios. Esta acción es irreversible.',
+      confirmText: 'Sí, eliminar',
+      cancelText: 'Cancelar',
+    }).then(confirmed => {
+      if (!confirmed) return;
+      this.eliminandoDemoBarberoId = b.id;
+      this.sa.eliminarDemoBarbero(b.id).subscribe({
+        next: () => {
+          this.demoBarberos = this.demoBarberos.filter(x => x.id !== b.id);
+          this.eliminandoDemoBarberoId = null;
+          this.alert.success('Barbero eliminado');
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.eliminandoDemoBarberoId = null;
+          this.alert.error('Error al eliminar el barbero');
+          this.cdr.detectChanges();
+        }
+      });
+    });
+  }
+
+  // ── Servicios demo ────────────────────────────────────────────────────────
+
+  cargarDemoServicios(): void {
+    this.cargandoDemoServicios = true;
+    this.sa.getDemoServicios().subscribe({
+      next: s => { this.demoServicios = s; this.cargandoDemoServicios = false; this.cdr.detectChanges(); },
+      error: () => { this.cargandoDemoServicios = false; this.cdr.detectChanges(); }
+    });
+  }
+
+  abrirFormNuevoServicio(): void {
+    this.demoServicioForm = { nombre: '', descripcion: '', precio: 0, duracionMinutos: null, emoji: '✂️', categoria: '', activo: true, imagenUrl: null };
+    this.demoServicioFoto = { file: null, preview: '', url: '' };
+    this.demoServicioEditando = null;
+    this.cdr.detectChanges();
+  }
+
+  abrirEditarServicio(s: DemoServicio): void {
+    this.demoServicioEditando = s;
+    this.demoServicioForm = { nombre: s.nombre, descripcion: s.descripcion ?? '', precio: s.precio, duracionMinutos: s.duracionMinutos, emoji: s.emoji ?? '✂️', categoria: s.categoria ?? '', activo: s.activo, imagenUrl: s.imagenUrl };
+    this.demoServicioFoto = { file: null, preview: s.imagenUrl ?? '', url: s.imagenUrl ?? '' };
+    this.cdr.detectChanges();
+  }
+
+  cancelarFormServicio(): void {
+    this.demoServicioForm = null;
+    this.demoServicioEditando = null;
+    this.demoServicioFoto = { file: null, preview: '', url: '' };
+    this.cdr.detectChanges();
+  }
+
+  onDemoServicioFotoSeleccionada(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    this.demoServicioFoto.file = file;
+    const reader = new FileReader();
+    reader.onload = e => { this.demoServicioFoto.preview = e.target?.result as string; this.cdr.detectChanges(); };
+    reader.readAsDataURL(file);
+  }
+
+  guardarDemoServicio(): void {
+    if (!this.demoServicioForm) return;
+    if (!this.demoServicioForm.nombre.trim()) return;
+
+    const doGuardar = (fotoUrl?: string) => {
+      const datos: Partial<DemoServicio> = {
+        nombre: this.demoServicioForm!.nombre.trim(),
+        descripcion: this.demoServicioForm!.descripcion || null,
+        precio: this.demoServicioForm!.precio,
+        duracionMinutos: this.demoServicioForm!.duracionMinutos,
+        emoji: this.demoServicioForm!.emoji,
+        categoria: this.demoServicioForm!.categoria || null,
+        activo: this.demoServicioForm!.activo,
+        imagenUrl: fotoUrl ?? (this.demoServicioFoto.url || null),
+      };
+      if (this.demoServicioEditando) {
+        this.sa.actualizarDemoServicio(this.demoServicioEditando.id, datos).subscribe({
+          next: updated => {
+            const idx = this.demoServicios.findIndex(x => x.id === updated.id);
+            if (idx >= 0) this.demoServicios[idx] = updated;
+            this.cancelarFormServicio();
+            this.alert.success('Servicio actualizado');
+            this.cdr.detectChanges();
+          },
+          error: () => { this.alert.error('Error al actualizar el servicio'); this.cdr.detectChanges(); }
+        });
+      } else {
+        this.sa.crearDemoServicio(datos).subscribe({
+          next: nuevo => {
+            this.demoServicios = [...this.demoServicios, nuevo];
+            this.cancelarFormServicio();
+            this.alert.success('Servicio creado');
+            this.cdr.detectChanges();
+          },
+          error: () => { this.alert.error('Error al crear el servicio'); this.cdr.detectChanges(); }
+        });
+      }
+    };
+
+    if (this.demoServicioFoto.file) {
+      this.subiendoDemoServicioFoto = true;
+      this.cdr.detectChanges();
+      this.sa.uploadDemoImagen(this.demoServicioFoto.file).subscribe({
+        next: res => { this.subiendoDemoServicioFoto = false; doGuardar(res.url); },
+        error: () => { this.subiendoDemoServicioFoto = false; this.alert.error('Error al subir la foto'); this.cdr.detectChanges(); }
+      });
+    } else {
+      doGuardar();
+    }
+  }
+
+  eliminarDemoServicio(s: DemoServicio): void {
+    this.alert.confirm({
+      title: `Eliminar "${s.nombre}"`,
+      html: 'Se eliminará este servicio de la demo.',
+      confirmText: 'Sí, eliminar',
+      cancelText: 'Cancelar',
+    }).then(confirmed => {
+      if (!confirmed) return;
+      this.eliminandoDemoServicioId = s.id;
+      this.sa.eliminarDemoServicio(s.id).subscribe({
+        next: () => {
+          this.demoServicios = this.demoServicios.filter(x => x.id !== s.id);
+          this.eliminandoDemoServicioId = null;
+          this.alert.success('Servicio eliminado');
+          this.cdr.detectChanges();
+        },
+        error: () => { this.eliminandoDemoServicioId = null; this.alert.error('Error al eliminar'); this.cdr.detectChanges(); }
+      });
+    });
+  }
+
+  // ── Galería demo ──────────────────────────────────────────────────────────
+
+  cargarDemoGaleria(): void {
+    this.cargandoDemoGaleria = true;
+    this.sa.getDemoGaleria().subscribe({
+      next: g => { this.demoGaleria = g; this.cargandoDemoGaleria = false; this.cdr.detectChanges(); },
+      error: () => { this.cargandoDemoGaleria = false; this.cdr.detectChanges(); }
+    });
+  }
+
+  abrirFormNuevaGaleria(): void {
+    this.demoGaleriaForm = { titulo: '', descripcion: '', imagenUrl: null, categoria: '', activo: true };
+    this.demoGaleriaFoto = { file: null, preview: '', url: '' };
+    this.demoGaleriaEditando = null;
+    this.cdr.detectChanges();
+  }
+
+  abrirEditarGaleria(g: DemoGaleria): void {
+    this.demoGaleriaEditando = g;
+    this.demoGaleriaForm = { titulo: g.titulo, descripcion: g.descripcion ?? '', imagenUrl: g.imagenUrl, categoria: g.categoria ?? '', activo: g.activo };
+    this.demoGaleriaFoto = { file: null, preview: g.imagenUrl ?? '', url: g.imagenUrl ?? '' };
+    this.cdr.detectChanges();
+  }
+
+  cancelarFormGaleria(): void {
+    this.demoGaleriaForm = null;
+    this.demoGaleriaEditando = null;
+    this.demoGaleriaFoto = { file: null, preview: '', url: '' };
+    this.cdr.detectChanges();
+  }
+
+  onDemoGaleriaFotoSeleccionada(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    this.demoGaleriaFoto.file = file;
+    const reader = new FileReader();
+    reader.onload = e => { this.demoGaleriaFoto.preview = e.target?.result as string; this.cdr.detectChanges(); };
+    reader.readAsDataURL(file);
+  }
+
+  guardarDemoGaleria(): void {
+    if (!this.demoGaleriaForm) return;
+    if (!this.demoGaleriaForm.titulo.trim()) return;
+    if (!this.demoGaleriaEditando && !this.demoGaleriaFoto.file && !this.demoGaleriaFoto.url) {
+      this.alert.error('Seleccioná una imagen para la galería');
+      return;
+    }
+
+    const doGuardar = (fotoUrl?: string) => {
+      const datos: Partial<DemoGaleria> = {
+        titulo: this.demoGaleriaForm!.titulo.trim(),
+        descripcion: this.demoGaleriaForm!.descripcion || null,
+        imagenUrl: fotoUrl ?? (this.demoGaleriaFoto.url || null),
+        categoria: this.demoGaleriaForm!.categoria || null,
+        activo: this.demoGaleriaForm!.activo,
+      };
+      if (this.demoGaleriaEditando) {
+        this.sa.actualizarDemoGaleria(this.demoGaleriaEditando.id, datos).subscribe({
+          next: updated => {
+            const idx = this.demoGaleria.findIndex(x => x.id === updated.id);
+            if (idx >= 0) this.demoGaleria[idx] = updated;
+            this.cancelarFormGaleria();
+            this.alert.success('Galería actualizada');
+            this.cdr.detectChanges();
+          },
+          error: () => { this.alert.error('Error al actualizar'); this.cdr.detectChanges(); }
+        });
+      } else {
+        this.sa.crearDemoGaleria(datos).subscribe({
+          next: nueva => {
+            this.demoGaleria = [...this.demoGaleria, nueva];
+            this.cancelarFormGaleria();
+            this.alert.success('Imagen agregada a la galería');
+            this.cdr.detectChanges();
+          },
+          error: () => { this.alert.error('Error al crear'); this.cdr.detectChanges(); }
+        });
+      }
+    };
+
+    if (this.demoGaleriaFoto.file) {
+      this.subiendoDemoGaleriaFoto = true;
+      this.cdr.detectChanges();
+      this.sa.uploadDemoImagen(this.demoGaleriaFoto.file).subscribe({
+        next: res => { this.subiendoDemoGaleriaFoto = false; doGuardar(res.url); },
+        error: () => { this.subiendoDemoGaleriaFoto = false; this.alert.error('Error al subir la imagen'); this.cdr.detectChanges(); }
+      });
+    } else {
+      doGuardar();
+    }
+  }
+
+  eliminarDemoGaleriaItem(g: DemoGaleria): void {
+    this.alert.confirm({
+      title: `Eliminar "${g.titulo}"`,
+      html: 'Se eliminará esta imagen de la galería de la demo.',
+      confirmText: 'Sí, eliminar',
+      cancelText: 'Cancelar',
+    }).then(confirmed => {
+      if (!confirmed) return;
+      this.eliminandoDemoGaleriaId = g.id;
+      this.sa.eliminarDemoGaleria(g.id).subscribe({
+        next: () => {
+          this.demoGaleria = this.demoGaleria.filter(x => x.id !== g.id);
+          this.eliminandoDemoGaleriaId = null;
+          this.alert.success('Imagen eliminada');
+          this.cdr.detectChanges();
+        },
+        error: () => { this.eliminandoDemoGaleriaId = null; this.alert.error('Error al eliminar'); this.cdr.detectChanges(); }
+      });
+    });
+  }
+
+  // ── Categorías demo ───────────────────────────────────────────────────────
+
+  cargardemoCategorias(): void {
+    this.cargandoDemoCategorias = true;
+    this.sa.getdemoCategorias().subscribe({
+      next: c => { this.demoCategorias = c; this.cargandoDemoCategorias = false; this.cdr.detectChanges(); },
+      error: () => { this.cargandoDemoCategorias = false; this.cdr.detectChanges(); }
+    });
+  }
+
+  abrirFormNuevaCategoria(): void {
+    this.demoCategoriaForm = { nombre: '', emoji: '', orden: this.demoCategorias.length, activo: true };
+    this.demoCategoriaEditando = null;
+    this.cdr.detectChanges();
+  }
+
+  abrirEditarCategoria(c: DemoCategoria): void {
+    this.demoCategoriaEditando = c;
+    this.demoCategoriaForm = { nombre: c.nombre, emoji: c.emoji ?? '', orden: c.orden, activo: c.activo };
+    this.cdr.detectChanges();
+  }
+
+  cancelarFormCategoria(): void {
+    this.demoCategoriaForm = null;
+    this.demoCategoriaEditando = null;
+    this.cdr.detectChanges();
+  }
+
+  guardarDemoCategoria(): void {
+    if (!this.demoCategoriaForm) return;
+    if (!this.demoCategoriaForm.nombre.trim()) return;
+    const datos: Partial<DemoCategoria> = {
+      nombre: this.demoCategoriaForm.nombre.trim(),
+      emoji: this.demoCategoriaForm.emoji || null,
+      orden: this.demoCategoriaForm.orden,
+      activo: this.demoCategoriaForm.activo,
+    };
+    if (this.demoCategoriaEditando) {
+      this.sa.actualizarDemoCategoria(this.demoCategoriaEditando.id, datos).subscribe({
+        next: updated => {
+          const idx = this.demoCategorias.findIndex(x => x.id === updated.id);
+          if (idx >= 0) this.demoCategorias[idx] = updated;
+          this.cancelarFormCategoria();
+          this.alert.success('Categoría actualizada');
+          this.cdr.detectChanges();
+        },
+        error: () => { this.alert.error('Error al actualizar la categoría'); this.cdr.detectChanges(); }
+      });
+    } else {
+      this.sa.crearDemoCategoria(datos).subscribe({
+        next: nueva => {
+          this.demoCategorias = [...this.demoCategorias, nueva];
+          this.cancelarFormCategoria();
+          this.alert.success('Categoría creada');
+          this.cdr.detectChanges();
+        },
+        error: () => { this.alert.error('Error al crear la categoría'); this.cdr.detectChanges(); }
+      });
+    }
+  }
+
+  eliminarDemoCategoria(c: DemoCategoria): void {
+    this.alert.confirm({
+      title: `Eliminar "${c.nombre}"`,
+      html: 'Se eliminará esta categoría de la demo.',
+      confirmText: 'Sí, eliminar',
+      cancelText: 'Cancelar',
+    }).then(confirmed => {
+      if (!confirmed) return;
+      this.eliminandoDemoCategoriaId = c.id;
+      this.sa.eliminarDemoCategoria(c.id).subscribe({
+        next: () => {
+          this.demoCategorias = this.demoCategorias.filter(x => x.id !== c.id);
+          this.eliminandoDemoCategoriaId = null;
+          this.alert.success('Categoría eliminada');
+          this.cdr.detectChanges();
+        },
+        error: () => { this.eliminandoDemoCategoriaId = null; this.alert.error('Error al eliminar'); this.cdr.detectChanges(); }
+      });
+    });
+  }
+
+  cargarDemoConfig(): void {
+    this.cargandoDemoConfig = true;
+    this.sa.getDemoConfig().subscribe({
+      next: (cfg) => { this.demoConfig = cfg; this.cargandoDemoConfig = false; this.cdr.detectChanges(); },
+      error: () => { this.cargandoDemoConfig = false; this.cdr.detectChanges(); }
+    });
+  }
+
+  abrirModalDemoConfig(): void {
+    this.configDemoWizardStep = 1;
+    this.waDemoTouched = false;
+    this.demoEmailTouched = false;
+    this.demoConfigForm = this.demoConfig ? { ...this.demoConfig } : {
+      nombre: null, tagline: null, heroTitulo1: null, heroTitulo2: null,
+      heroDesc: null, footerDesc: null, direccion: null, telefono: null,
+      email: null, whatsapp: null, instagramHandle: null, timeZone: 'America/Montevideo',
+      colorPrimario: '#c9a84c', colorFondo: '#0A0A10', colorTexto: '#F0ECE0',
+      logoUrl: null, heroBgUrl: null, moneda: 'UYU', paisCodigo: 'UY',
+      horario1: null, horario2: null, horario3: null,
+    };
+    this._syncDemoWaLocal();
+    this.mostrarModalDemoConfig = true;
+    this.cdr.detectChanges();
+  }
+
+  cerrarModalDemoConfig(): void {
+    this.mostrarModalDemoConfig = false;
+    this.demoConfigForm = null;
+    this.cdr.detectChanges();
+  }
+
+  guardarDemoConfig(): void {
+    if (!this.demoConfigForm) return;
+    this.alert.confirm({
+      title: '¿Guardar configuración?',
+      html: `Los cambios del landing de la barbería demo se publicarán inmediatamente.`,
+      confirmText: 'Sí, guardar',
+    }).then(confirmed => {
+      if (!confirmed) return;
+      this.guardandoDemoConfig = true;
+      this.sa.updateDemoConfig(this.demoConfigForm!).subscribe({
+        next: (cfg) => {
+          this.demoConfig = cfg;
+          this.mostrarModalDemoConfig = false;
+          this.demoConfigForm = null;
+          this.guardandoDemoConfig = false;
+          this.alert.success('Configuración guardada');
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.guardandoDemoConfig = false;
+          this.alert.error('Error al guardar config');
+          this.cdr.detectChanges();
+        }
+      });
+    });
+  }
+
+  labelDia(dia: number): string {
+    return ['', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'][dia] ?? '?';
+  }
+
+  resetearDemo(): void {
+    this.alert.confirm({
+      title: 'Resetear barbería demo',
+      html: 'Se eliminarán todos los turnos y bloqueos de prueba, y la contraseña del admin volverá a <strong>admin123</strong>. Los barberos, servicios y galería no se tocan.',
+      confirmText: 'Sí, resetear',
+      cancelText: 'Cancelar',
+    }).then(confirmed => {
+      if (!confirmed) return;
+      this.reseteandoDemo = true;
+      this.sa.resetDemo().subscribe({
+        next: () => {
+          this.reseteandoDemo = false;
+          this.alert.success('Demo reseteada', 'Turnos y bloqueos eliminados. Contraseña: admin123.');
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.reseteandoDemo = false;
+          this.alert.error('Error al resetear la demo');
+          this.cdr.detectChanges();
+        }
+      });
     });
   }
 
