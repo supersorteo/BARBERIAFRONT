@@ -6,10 +6,14 @@
   <!-- Sidebar -->
   <aside class="sa-sidebar" [class.collapsed]="sidebarCollapsed" [class.open]="sidebarOpen">
     <div class="sa-sidebar-brand">
-      <span class="sa-sidebar-icon">⚡</span>
-      <span class="sa-sidebar-label">SuperAdmin</span>
-      <button class="sa-sidebar-close-btn" type="button" (click)="sidebarOpen=false" aria-label="Cerrar menú">✕</button>
+      <div class="sa-brand-avatar">S</div>
+      <div class="sa-brand-name">
+        <strong>SuperAdmin</strong>
+        <span>Panel maestro</span>
+      </div>
+      <button class="sa-sidebar-close-btn" type="button" (click)="sidebarOpen=false" aria-label="Cerrar menú">×</button>
     </div>
+    <div class="sa-body">
     <nav class="sa-sidebar-nav">
       <button class="sa-nav-btn" [class.active]="tabActiva==='resumen'"
               (click)="tabActiva='resumen'; sidebarOpen=false">
@@ -66,15 +70,23 @@
           </button>
         </div>
       }
-    </nav>
-    <div class="sa-sidebar-footer">
       <button class="sa-nav-btn" type="button" (click)="irAlLanding()">
         <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span class="sa-nav-label">Ver landing</span>
       </button>
-      <button class="sa-nav-btn" type="button" (click)="logout()">
-        <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        <span class="sa-nav-label">Cerrar sesión</span>
+    </nav>
+    <div class="sa-barber-art" aria-hidden="true">
+      <img src="images/admin-barber-sidebar.webp" alt="" width="480" height="640" loading="lazy" decoding="async">
+    </div>
+    </div>
+    <div class="sa-sidebar-footer">
+      <div class="sa-admin-avatar">{{ saUsername.charAt(0).toUpperCase() }}</div>
+      <div class="sa-admin-info">
+        <span class="sa-admin-name">{{ saUsername }}</span>
+        <span class="sa-admin-role">Superadministrador</span>
+      </div>
+      <button class="sb-logout-btn" type="button" (click)="logout()" title="Cerrar sesión">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
       </button>
     </div>
   </aside>

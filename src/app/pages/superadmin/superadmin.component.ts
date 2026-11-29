@@ -69,11 +69,13 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     this.sidebarOpen = false;
   }
 
+  get saUsername(): string { return this.auth.getUser()?.username || 'SuperAdmin'; }
+
   // ── Paginación ────────────────────────────────────────────────────────────
   paginaNegocios = 1;
   paginaCodigos = 1;
   readonly PAGE_SIZE_NEGOCIOS = 8;
-  readonly PAGE_SIZE_CODIGOS = 15;
+  readonly PAGE_SIZE_CODIGOS = 10;
 
   get tenantsPagina(): TenantResumen[] {
     const start = (this.paginaNegocios - 1) * this.PAGE_SIZE_NEGOCIOS;
