@@ -23,8 +23,9 @@ export class TenantContextService {
   }
 
   resolve(authTenantId: string | undefined): string {
+    if (this.currentSlug) return this.currentSlug;
     if (authTenantId && authTenantId !== 'system') return authTenantId;
-    return this.currentSlug || environment.defaultTenantId;
+    return environment.defaultTenantId;
   }
 
   private slugFromUrl(): string {

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Subscription } from 'rxjs';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { NegocioService, Servicio, Turno, Barbero, Galeria, SlotDisponible, NegocioConfig, Categoria } from '../../negocio.service';
@@ -237,6 +238,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   slugActual = '';
+  private barberosSub?: Subscription;
   tenantInactivo = false;
   tenantNoExiste = false;
 
@@ -287,6 +289,9 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     });
     this.negocio.getBarberos().subscribe({
       next: b => { this.barberos = b; this.cdr.detectChanges(); this.refreshScrollTrigger(); }
+    });
+    this.barberosSub = this.negocio.barberosCambio$.subscribe(() => {
+      this.negocio.getBarberos().subscribe({ next: b => { this.barberos = b; this.cdr.detectChanges(); } });
     });
     // Imagen de fondo por defecto: rotación entre 10 imágenes basada en el slug
     const HERO_BG_DEFAULTS = [
@@ -351,6 +356,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     clearInterval(this.carouselTimer);
     clearInterval(this.welcomeCarouselTimer);
     document.body.style.overflow = '';
+    this.barberosSub?.unsubscribe();
   }
 
   // ── Demo welcome carousel ────────────────────────────────────────

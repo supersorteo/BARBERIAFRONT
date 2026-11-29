@@ -810,45 +810,60 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     const { nombre, especialidad, activo } = this.demoBarberoForm;
     if (!nombre.trim()) return;
 
-    const doGuardar = (fotoUrl?: string) => {
-      if (this.demoBarberoEditando) {
-        const datos: Partial<Pick<DemoBarbero, 'nombre' | 'especialidad' | 'activo' | 'foto'>> = { nombre: nombre.trim(), especialidad, activo };
-        if (fotoUrl !== undefined) datos.foto = fotoUrl;
-        this.sa.actualizarDemoBarbero(this.demoBarberoEditando.id, datos).subscribe({
-          next: updated => {
-            const idx = this.demoBarberos.findIndex(x => x.id === updated.id);
-            if (idx >= 0) this.demoBarberos[idx] = updated;
-            this.demoBarberoForm = null;
-            this.demoBarberoEditando = null;
-            this.demoBarberoFoto = { file: null, preview: '', url: '' };
-            this.alert.success('Barbero actualizado');
-            this.cdr.detectChanges();
-          },
-          error: () => { this.alert.error('Error al actualizar el barbero'); this.cdr.detectChanges(); }
+    const proceder = () => {
+      const doGuardar = (fotoUrl?: string) => {
+        if (this.demoBarberoEditando) {
+          const datos: Partial<Pick<DemoBarbero, 'nombre' | 'especialidad' | 'activo' | 'foto'>> = { nombre: nombre.trim(), especialidad, activo };
+          if (fotoUrl !== undefined) datos.foto = fotoUrl;
+          this.sa.actualizarDemoBarbero(this.demoBarberoEditando.id, datos).subscribe({
+            next: updated => {
+              this.demoBarberos = this.demoBarberos.map(x =>
+                x.id === updated.id ? { ...updated, horarios: x.horarios ?? [] } : x
+              );
+              this.demoBarberoForm = null;
+              this.demoBarberoEditando = null;
+              this.demoBarberoFoto = { file: null, preview: '', url: '' };
+              this.negocio.notificarCambioBarberos();
+              this.alert.success('Barbero actualizado');
+              this.cdr.detectChanges();
+            },
+            error: () => { this.alert.error('Error al actualizar el barbero'); this.cdr.detectChanges(); }
+          });
+        } else {
+          this.sa.crearDemoBarbero(nombre.trim(), especialidad, fotoUrl).subscribe({
+            next: () => {
+              this.demoBarberoForm = null;
+              this.demoBarberoFoto = { file: null, preview: '', url: '' };
+              this.cargarDemoBarberos();
+              this.alert.success('Barbero creado', 'Horario estándar asignado (Mar–Sab 9–20, Dom 10–15).');
+              this.cdr.detectChanges();
+            },
+            error: () => { this.alert.error('Error al crear el barbero'); this.cdr.detectChanges(); }
+          });
+        }
+      };
+
+      if (this.demoBarberoFoto.file) {
+        this.subiendoDemoBarberoFoto = true;
+        this.cdr.detectChanges();
+        this.sa.uploadDemoImagen(this.demoBarberoFoto.file).subscribe({
+          next: res => { this.subiendoDemoBarberoFoto = false; doGuardar(res.url); },
+          error: () => { this.subiendoDemoBarberoFoto = false; this.alert.error('Error al subir la foto'); this.cdr.detectChanges(); }
         });
       } else {
-        this.sa.crearDemoBarbero(nombre.trim(), especialidad, fotoUrl).subscribe({
-          next: () => {
-            this.demoBarberoForm = null;
-            this.demoBarberoFoto = { file: null, preview: '', url: '' };
-            this.cargarDemoBarberos();
-            this.alert.success('Barbero creado', 'Horario estándar asignado (Mar–Sab 9–20, Dom 10–15).');
-            this.cdr.detectChanges();
-          },
-          error: () => { this.alert.error('Error al crear el barbero'); this.cdr.detectChanges(); }
-        });
+        doGuardar(this.demoBarberoFoto.url || undefined);
       }
     };
 
-    if (this.demoBarberoFoto.file) {
-      this.subiendoDemoBarberoFoto = true;
-      this.cdr.detectChanges();
-      this.sa.uploadDemoImagen(this.demoBarberoFoto.file).subscribe({
-        next: res => { this.subiendoDemoBarberoFoto = false; doGuardar(res.url); },
-        error: () => { this.subiendoDemoBarberoFoto = false; this.alert.error('Error al subir la foto'); this.cdr.detectChanges(); }
-      });
+    if (this.demoBarberoEditando) {
+      this.alert.confirm({
+        title: `Guardar cambios de "${this.demoBarberoEditando.nombre}"`,
+        html: '¿Confirmar los cambios en los datos del barbero?',
+        confirmText: 'Guardar cambios',
+        cancelText: 'Cancelar',
+      }).then(confirmed => { if (confirmed) proceder(); });
     } else {
-      doGuardar(this.demoBarberoFoto.url || undefined);
+      proceder();
     }
   }
 

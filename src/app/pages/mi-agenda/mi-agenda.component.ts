@@ -2,6 +2,7 @@ import { Component, OnInit, AfterViewInit, OnDestroy, ChangeDetectorRef } from '
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { DEMO_SLUG } from '../../demo-credenciales';
 import { gsap } from 'gsap';
 import { NegocioService, Turno, BloqueoHorario, Barbero } from '../../negocio.service';
@@ -60,6 +61,7 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
   bloqueoForm = this.bloqueoVacio();
   guardandoBloqueo = false;
   errorBloqueo = '';
+  private barberosSub?: Subscription;
 
   constructor(
     private negocio: NegocioService,
@@ -79,6 +81,7 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
       this.nombreNegocio = c.nombre || '';
       this.logoNegocio = c.logoUrl ? this.negocio.resolveImageUrl(c.logoUrl) : '';
     }});
+    this.barberosSub = this.negocio.barberosCambio$.subscribe(() => this.cargarPerfil());
     this.pollInterval = setInterval(() => {
       if (document.visibilityState === 'visible' && this.tabActiva === 'agenda') this.cargar();
     }, 60_000);
@@ -101,6 +104,7 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnDestroy() {
     if (this.pollInterval) { clearInterval(this.pollInterval); this.pollInterval = null; }
     document.removeEventListener('visibilitychange', this.onVisibilityChange);
+    this.barberosSub?.unsubscribe();
   }
 
   // ── Agenda ───────────────────────────────────────────────────────

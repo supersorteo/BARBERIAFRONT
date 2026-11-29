@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, NgZone } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap, concat, of, map } from 'rxjs';
+import { Observable, Subject, tap, concat, of, map } from 'rxjs';
 import { environment } from '../environments/environment';
 import { AuthService } from './auth.service';
 import { TenantContextService } from './tenant-context.service';
@@ -179,11 +179,22 @@ export interface MisStats {
 export class NegocioService {
   private base = environment.apiBase;
 
+  private readonly _barberosCambio$ = new Subject<void>();
+  readonly barberosCambio$ = this._barberosCambio$.asObservable();
+  private bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('corteo-barberos') : null;
+
   get tenantId(): string {
     return this.tenantCtx.resolve(this.auth.getUser()?.tenantId);
   }
 
-  constructor(private http: HttpClient, private auth: AuthService, private tenantCtx: TenantContextService) {}
+  constructor(private http: HttpClient, private auth: AuthService, private tenantCtx: TenantContextService, private ngZone: NgZone) {
+    if (this.bc) this.bc.onmessage = () => this.ngZone.run(() => this._barberosCambio$.next());
+  }
+
+  notificarCambioBarberos(): void {
+    this._barberosCambio$.next();
+    this.bc?.postMessage('refresh');
+  }
 
   // Servicios
   getServicios(): Observable<Servicio[]> {
