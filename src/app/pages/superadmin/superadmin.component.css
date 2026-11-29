@@ -172,6 +172,7 @@
   border-radius: 14px;
   box-shadow: 0 6px 24px rgba(0,0,0,.5);
   min-width: 0;
+  overflow: hidden;
   padding: 1.5rem;
   position: relative;
 }
@@ -889,6 +890,7 @@
 .sa-input-prefix .sa-input:focus { box-shadow: none !important; }
 
 /* Modal foto rows */
+.sa-modal-dialog--sm { max-width: 400px; }
 .sa-modal-dialog--md { max-width: 540px; }
 .sa-modal-row-2col { display: flex; gap: 12px; }
 .sa-modal-row-2col .sa-modal-field { flex: 1; min-width: 0; }
@@ -974,10 +976,10 @@
 }
 .sa-cancel-btn:hover { background: rgba(255,255,255,0.05); }
 
-/* Prices card — second column, no stretch */
+/* Prices card */
 .sa-card--prices {
-  align-self: start;
   min-width: 0;
+  overflow: hidden;
 }
 .sa-prices-table-wrap {
   overflow-x: auto;
@@ -1116,6 +1118,158 @@
   border-color: rgba(224,92,92,0.5);
   color: var(--red);
   background: rgba(224,92,92,0.08);
+}
+.bpr-btn--warn:hover {
+  border-color: rgba(234,179,8,0.5);
+  color: #eab308;
+  background: rgba(234,179,8,0.08);
+}
+.bpr-btn--success:hover {
+  border-color: rgba(34,197,94,0.5);
+  color: #22c55e;
+  background: rgba(34,197,94,0.08);
+}
+
+/* Base color states for semantic bpr-btn variants */
+.bpr-btn--danger {
+  border-color: rgba(224,92,92,0.28);
+  color: rgba(224,92,92,0.72);
+}
+.bpr-btn--warn {
+  border-color: rgba(234,179,8,0.25);
+  color: rgba(234,179,8,0.78);
+}
+.bpr-btn--success {
+  border-color: rgba(34,197,94,0.25);
+  color: rgba(34,197,94,0.78);
+}
+.bpr-btn--key {
+  border-color: rgba(99,102,241,0.3);
+  color: rgba(148,163,184,0.78);
+}
+.bpr-btn--key:hover {
+  border-color: rgba(99,102,241,0.55);
+  color: #818cf8;
+  background: rgba(99,102,241,0.08);
+}
+
+/* Modal header variant: key/contraseña */
+.sa-modal-header--key {
+  background: linear-gradient(135deg, rgba(99,102,241,0.11), rgba(99,102,241,0.03));
+  border-bottom-color: rgba(99,102,241,0.2);
+}
+.sa-modal-icon-badge--key {
+  background: rgba(99,102,241,0.12);
+  border-color: rgba(99,102,241,0.28);
+  color: #818cf8;
+}
+
+/* Reset password modal body elements */
+.sa-reset-notice {
+  align-items: flex-start;
+  background: rgba(234,179,8,0.07);
+  border: 1px solid rgba(234,179,8,0.22);
+  border-radius: 8px;
+  color: rgba(234,179,8,0.88);
+  display: flex;
+  font-size: 0.78rem;
+  gap: 8px;
+  line-height: 1.45;
+  padding: 9px 12px;
+}
+.sa-reset-notice svg { flex-shrink: 0; margin-top: 1px; }
+
+.sa-pass-wrap {
+  align-items: center;
+  display: flex;
+  position: relative;
+}
+.sa-pass-input { flex: 1; padding-right: 40px !important; }
+
+.sa-pass-hint {
+  color: var(--text-muted);
+  display: block;
+  font-size: 0.72rem;
+  margin-top: 5px;
+  transition: color 0.2s;
+}
+.sa-pass-hint--ok { color: #22c55e; }
+
+/* ── Horarios modal (editable, igual al admin) ── */
+.sa-hor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sa-hor-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-md, #334155);
+  border-radius: 10px;
+  padding: 8px 12px;
+  transition: border-color 0.15s;
+}
+.sa-hor-row:hover { border-color: rgba(201,160,58,0.25); }
+.sa-hor-dia-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold, #c9a03a);
+  min-width: 36px;
+  flex-shrink: 0;
+}
+.sa-hor-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+.sa-hor-sep {
+  color: var(--text-muted, #64748b);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.sa-hor-time-input {
+  background: var(--bg-input, rgba(255,255,255,0.05));
+  border: 1px solid var(--border-md, #334155);
+  border-radius: 7px;
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  padding: 5px 8px;
+  width: 100px;
+  color-scheme: dark;
+  transition: border-color 0.15s;
+}
+.sa-hor-time-input:focus {
+  outline: none;
+  border-color: var(--gold, #c9a03a);
+}
+.sa-hor-row-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.sa-hor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--border-md, #334155);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--text-muted, #64748b);
+}
+.sa-hor-btn--save:hover { border-color: rgba(34,197,94,0.5); color: #22c55e; background: rgba(34,197,94,0.08); }
+.sa-hor-btn--del:hover  { border-color: rgba(224,92,92,0.5);  color: var(--red, #e05c5c); background: rgba(224,92,92,0.08); }
+.sa-hor-btn:disabled    { opacity: 0.4; cursor: not-allowed; }
+@media (max-width: 480px) {
+  .sa-hor-row { flex-wrap: wrap; gap: 8px; }
+  .sa-hor-inputs { width: 100%; }
+  .sa-hor-time-input { flex: 1; min-width: 0; width: auto; }
 }
 
 @media (max-width: 480px) {

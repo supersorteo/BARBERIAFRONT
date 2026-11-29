@@ -357,6 +357,13 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   demoBarberoFoto: { file: File | null; preview: string; url: string } = { file: null, preview: '', url: '' };
   demoBarberoEditando: DemoBarbero | null = null;
   eliminandoDemoBarberoId: number | null = null;
+  toggleandoBarberoId: number | null = null;
+  horariosBarberoModal: DemoBarbero | null = null;
+  readonly DIAS_SEMANA = [2, 3, 4, 5, 6, 7];
+  guardandoHorarioDia: number | null = null;
+  resetPasswordBarberoModal: DemoBarbero | null = null;
+  resetPasswordBarberoInput = '';
+  resetPasswordBarberoGuardando = false;
   subiendoDemoBarberoFoto = false;
 
   // ── Servicios demo ────────────────────────────────────────────────────────
@@ -671,10 +678,111 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     this.cdr.detectChanges();
   }
 
+  verHorariosBarbero(b: DemoBarbero): void {
+    this.horariosBarberoModal = b;
+    this.cdr.detectChanges();
+  }
+
+  cerrarHorariosModal(): void {
+    this.horariosBarberoModal = null;
+    this.cdr.detectChanges();
+  }
+
+  horarioDia(dia: number): { diaSemana: number; horaInicio: string; horaFin: string } | undefined {
+    return this.horariosBarberoModal?.horarios.find(h => h.diaSemana === dia);
+  }
+
+  guardarHorarioDia(dia: number, inicio: string, fin: string): void {
+    if (!this.horariosBarberoModal || !inicio || !fin) return;
+    this.guardandoHorarioDia = dia;
+    this.sa.guardarHorarioDemoBarbero(this.horariosBarberoModal.id, dia, inicio, fin).subscribe({
+      next: saved => {
+        if (!this.horariosBarberoModal) return;
+        const horarios = this.horariosBarberoModal.horarios.filter(h => h.diaSemana !== dia);
+        horarios.push({ diaSemana: saved.diaSemana, horaInicio: saved.horaInicio, horaFin: saved.horaFin });
+        this.horariosBarberoModal = { ...this.horariosBarberoModal, horarios };
+        const idx = this.demoBarberos.findIndex(b => b.id === this.horariosBarberoModal?.id);
+        if (idx >= 0) this.demoBarberos[idx] = { ...this.demoBarberos[idx], horarios };
+        this.guardandoHorarioDia = null;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.guardandoHorarioDia = null;
+        this.alert.error('Error al guardar el horario');
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  eliminarHorarioDia(dia: number): void {
+    if (!this.horariosBarberoModal) return;
+    const barberoId = this.horariosBarberoModal.id;
+    this.sa.eliminarHorarioDemoBarbero(barberoId, dia).subscribe({
+      next: () => {
+        if (!this.horariosBarberoModal || this.horariosBarberoModal.id !== barberoId) return;
+        const horarios = this.horariosBarberoModal.horarios.filter(h => h.diaSemana !== dia);
+        this.horariosBarberoModal = { ...this.horariosBarberoModal, horarios };
+        const idx = this.demoBarberos.findIndex(b => b.id === barberoId);
+        if (idx >= 0) this.demoBarberos[idx] = { ...this.demoBarberos[idx], horarios };
+        this.cdr.detectChanges();
+      },
+      error: () => this.alert.error('Error al quitar el horario')
+    });
+  }
+
+  abrirResetPasswordBarbero(b: DemoBarbero): void {
+    this.resetPasswordBarberoModal = b;
+    this.resetPasswordBarberoInput = '';
+    this.cdr.detectChanges();
+  }
+
+  cerrarResetPasswordBarbero(): void {
+    this.resetPasswordBarberoModal = null;
+    this.resetPasswordBarberoInput = '';
+    this.cdr.detectChanges();
+  }
+
+  confirmarResetPasswordBarbero(): void {
+    if (!this.resetPasswordBarberoModal || !this.resetPasswordBarberoInput.trim()) return;
+    this.resetPasswordBarberoGuardando = true;
+    this.sa.resetPasswordDemoBarbero(this.resetPasswordBarberoModal.id, this.resetPasswordBarberoInput).subscribe({
+      next: res => {
+        this.resetPasswordBarberoGuardando = false;
+        this.alert.success(`Contraseña de ${res.username} actualizada`);
+        this.cerrarResetPasswordBarbero();
+      },
+      error: () => {
+        this.resetPasswordBarberoGuardando = false;
+        this.alert.error('Error al resetear la contraseña');
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  toggleActivoBarbero(b: DemoBarbero): void {
+    if (this.toggleandoBarberoId === b.id) return;
+    this.toggleandoBarberoId = b.id;
+    this.sa.actualizarDemoBarbero(b.id, { activo: !b.activo }).subscribe({
+      next: updated => {
+        const idx = this.demoBarberos.findIndex(x => x.id === updated.id);
+        if (idx >= 0) this.demoBarberos[idx] = { ...updated, horarios: this.demoBarberos[idx].horarios };
+        this.toggleandoBarberoId = null;
+        this.cdr.detectChanges();
+        this.alert.success(updated.activo ? 'Barbero activado' : 'Barbero desactivado');
+      },
+      error: () => {
+        this.toggleandoBarberoId = null;
+        this.alert.error('Error al cambiar estado del barbero');
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
   abrirEditarBarbero(b: DemoBarbero): void {
     this.demoBarberoEditando = b;
     this.demoBarberoForm = { nombre: b.nombre, especialidad: b.especialidad ?? '', activo: b.activo, foto: b.foto };
-    this.demoBarberoFoto = { file: null, preview: b.foto ?? '', url: b.foto ?? '' };
+    const resolved = this.imgUrl(b.foto);
+    this.demoBarberoFoto = { file: null, preview: resolved, url: b.foto ?? '' };
     this.cdr.detectChanges();
   }
 

@@ -111,6 +111,18 @@ export class SuperAdminService {
     return this.http.delete<{ eliminado: number }>(`${BASE}/tenants/barberia-demo/barberos/${id}`);
   }
 
+  guardarHorarioDemoBarbero(barberoId: number, dia: number, horaInicio: string, horaFin: string): Observable<{ id: number; barberoId: number; diaSemana: number; horaInicio: string; horaFin: string }> {
+    return this.http.put<any>(`${BASE}/tenants/barberia-demo/barberos/${barberoId}/horarios/${dia}`, { horaInicio, horaFin });
+  }
+
+  eliminarHorarioDemoBarbero(barberoId: number, dia: number): Observable<{ eliminado: number }> {
+    return this.http.delete<{ eliminado: number }>(`${BASE}/tenants/barberia-demo/barberos/${barberoId}/horarios/${dia}`);
+  }
+
+  resetPasswordDemoBarbero(barberoId: number, password: string): Observable<{ username: string; updated: boolean }> {
+    return this.http.patch<{ username: string; updated: boolean }>(`${BASE}/tenants/barberia-demo/barberos/${barberoId}/reset-password`, { password });
+  }
+
   uploadDemoImagen(file: File): Observable<{ url: string }> {
     const fd = new FormData();
     fd.append('file', file);
