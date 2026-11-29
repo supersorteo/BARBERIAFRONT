@@ -554,7 +554,7 @@
               <div class="sa-demo-card-header">
                 <div class="sa-demo-card-avatar">
                   @if (b.foto) {
-                    <img [src]="b.foto" class="sa-demo-card-avatar-img" alt="">
+                    <img [src]="imgUrl(b.foto)" class="sa-demo-card-avatar-img" alt="">
                   } @else {
                     <span class="sa-demo-card-avatar-emoji">💈</span>
                   }
@@ -625,7 +625,7 @@
             <div class="sa-demo-card sa-demo-card--serv" [class.sa-demo-card--inactive]="!s.activo">
               <div class="sa-demo-card-media">
                 @if (s.imagenUrl) {
-                  <img [src]="s.imagenUrl" [alt]="s.nombre" class="sa-demo-card-media-img">
+                  <img [src]="imgUrl(s.imagenUrl)" [alt]="s.nombre" class="sa-demo-card-media-img">
                 } @else {
                   <span class="sa-demo-card-media-emoji">{{ s.emoji || '✂️' }}</span>
                 }
@@ -748,7 +748,7 @@
             <div class="sa-demo-card sa-demo-card--cat" [class.sa-demo-card--inactive]="!c.activo">
               <div class="sa-demo-card-cat-avatar">
                 @if (c.imagenUrl) {
-                  <img [src]="c.imagenUrl" [alt]="c.nombre" class="sa-demo-card-avatar-img">
+                  <img [src]="imgUrl(c.imagenUrl)" [alt]="c.nombre" class="sa-demo-card-avatar-img">
                 } @else {
                   <span class="sa-demo-card-cat-emoji">{{ c.emoji || '📁' }}</span>
                 }

@@ -72,6 +72,8 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
 
   get saUsername(): string { return this.auth.getUser()?.username || 'SuperAdmin'; }
 
+  imgUrl(path: string | null | undefined): string { return this.negocio.resolveImageUrl(path ?? undefined); }
+
   // ── Paginación ────────────────────────────────────────────────────────────
   paginaNegocios = 1;
   paginaCodigos = 1;
