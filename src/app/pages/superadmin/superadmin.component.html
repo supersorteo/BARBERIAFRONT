@@ -718,7 +718,7 @@
           @for (g of demoGaleria; track g.id) {
             <div class="sa-demo-gal-card" [class.sa-demo-barb-row--inactive]="!g.activo">
               @if (g.imagenUrl) {
-                <img class="sa-demo-gal-img" [src]="g.imagenUrl" [alt]="g.titulo">
+                <img class="sa-demo-gal-img" [src]="imgUrl(g.imagenUrl)" [alt]="g.titulo">
               }
               <div class="sa-demo-gal-meta">
                 <span>{{ g.titulo }}</span>

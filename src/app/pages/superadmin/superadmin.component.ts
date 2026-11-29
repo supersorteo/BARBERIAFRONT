@@ -1009,7 +1009,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   abrirEditarGaleria(g: DemoGaleria): void {
     this.demoGaleriaEditando = g;
     this.demoGaleriaForm = { titulo: g.titulo, descripcion: g.descripcion ?? '', imagenUrl: g.imagenUrl, categoria: g.categoria ?? '', activo: g.activo };
-    this.demoGaleriaFoto = { file: null, preview: g.imagenUrl ?? '', url: g.imagenUrl ?? '' };
+    this.demoGaleriaFoto = { file: null, preview: this.imgUrl(g.imagenUrl), url: g.imagenUrl ?? '' };
     this.cdr.detectChanges();
   }
 

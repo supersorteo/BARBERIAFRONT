@@ -1809,6 +1809,7 @@
 .sa-shell {
   display: flex;
   min-height: 100vh;
+  overflow-x: hidden;
   background: var(--bg-void);
   position: relative;
 }
@@ -1816,7 +1817,7 @@
 /* ── Sidebar ─────────────────────────────────────────────── */
 .sa-sidebar {
   width: 220px;
-  min-height: 100vh;
+  height: 100vh;
   background: var(--bg-surface);
   border-right: 1px solid var(--border);
   display: flex;
@@ -1884,7 +1885,11 @@
   flex-direction: column;
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(219,175,82,0.2) transparent;
 }
+.sa-body::-webkit-scrollbar { width: 3px; }
+.sa-body::-webkit-scrollbar-thumb { background: rgba(219,175,82,0.2); border-radius: 3px; }
 
 .sa-sidebar-nav {
   flex: 0 0 auto;
@@ -1945,12 +1950,13 @@
 
 .sa-sidebar.collapsed .sa-brand-name,
 .sa-sidebar.collapsed .sa-nav-label,
-.sa-sidebar.collapsed .sa-admin-info { display: none; }
+.sa-sidebar.collapsed .sa-admin-info,
+.sa-sidebar.collapsed .sa-admin-avatar { display: none; }
 .sa-sidebar.collapsed .sa-sidebar-brand { justify-content: center; padding: 18px 0 16px; }
 .sa-sidebar.collapsed .sa-nav-btn { justify-content: center; padding: 12px 0; border-left: none; }
 .sa-sidebar.collapsed .sa-nav-btn.active { border-left: none; border-right: 2px solid var(--gold); }
 .sa-sidebar.collapsed .sa-barber-art { display: none; }
-.sa-sidebar.collapsed .sa-sidebar-footer { justify-content: center; }
+.sa-sidebar.collapsed .sa-sidebar-footer { justify-content: center; padding: 12px 0; gap: 0; }
 
 .sa-sidebar-footer {
   display: flex;
@@ -2020,6 +2026,8 @@
   flex: 1;
   margin-left: 220px;
   min-height: 100vh;
+  min-width: 0;
+  overflow-x: hidden;
   transition: margin-left 0.22s ease;
   background: radial-gradient(ellipse at 65% 0, #1c1808 0, #080909 55%);
   display: flex;
