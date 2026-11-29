@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../environments/environment';
 
-export type PlanTipo = 'PLAN_1M' | 'PLAN_3M' | 'PLAN_6M' | 'PLAN_12M';
+export type PlanTipo = 'PLAN_EMPRENDEDOR' | 'PLAN_PROFESIONAL';
 export type EstadoPago = 'PENDIENTE' | 'APROBADO' | 'RECHAZADO' | 'MONTO_INVALIDO';
 export type Proveedor = 'MERCADOPAGO' | 'PAYPAL';
 
@@ -22,10 +22,8 @@ export interface OrdenPago {
 export interface PlanPrecioPublico { tipo: string; precioUsd: number; precioUyu: number; precioArs: number; }
 
 export const PLANES: { tipo: PlanTipo; label: string }[] = [
-  { tipo: 'PLAN_1M',  label: '1 mes' },
-  { tipo: 'PLAN_3M',  label: '3 meses' },
-  { tipo: 'PLAN_6M',  label: '6 meses' },
-  { tipo: 'PLAN_12M', label: '12 meses' }
+  { tipo: 'PLAN_EMPRENDEDOR', label: 'Emprendedor' },
+  { tipo: 'PLAN_PROFESIONAL', label: 'Profesional' }
 ];
 
 export const CODIGO_PAGO_KEY = 'corteo.codigoPago';

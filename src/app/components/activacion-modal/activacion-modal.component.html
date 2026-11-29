@@ -55,7 +55,7 @@
         @case ('plan') {
           @if (estadoPrecios === 'cargando') {
             <div class="ac-planes" aria-busy="true">
-              @for (n of [1, 2, 3, 4]; track n) { <div class="ac-skeleton"></div> }
+              @for (n of [1, 2]; track n) { <div class="ac-skeleton"></div> }
             </div>
           } @else if (estadoPrecios === 'error') {
             <div class="ac-error" role="alert">
@@ -73,6 +73,11 @@
                   @if (op.ahorro) { <span class="ac-ahorro">Ahorrás {{ op.ahorro }}%</span> }
                   <span class="ac-plan-name">{{ op.etiqueta }}</span>
                   <span class="ac-plan-price">{{ op.precio }}</span>
+                  <ul class="ac-plan-features">
+                    <li>Hasta {{ FEATURES_PLAN[op.tipo].barberos }} barberos</li>
+                    <li>Hasta {{ FEATURES_PLAN[op.tipo].servicios }} servicios</li>
+                    <li>{{ FEATURES_PLAN[op.tipo].fotos === 'ilimitadas' ? 'Fotos ilimitadas' : 'Hasta ' + FEATURES_PLAN[op.tipo].fotos + ' fotos' }}</li>
+                  </ul>
                 </button>
               }
             </div>
@@ -156,7 +161,7 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
             </span>
             <input type="text" [(ngModel)]="codigo" (keydown)="onKey($event)" aria-label="Código de activación"
-              placeholder="Ej: 3M-ABCDEFGHJKLM" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+              placeholder="Ej: EMP-ABCDEFGHJKLM" autocomplete="off" autocapitalize="characters" spellcheck="false" />
           </div>
 
           @if (etiquetaPlanDelCodigo) {

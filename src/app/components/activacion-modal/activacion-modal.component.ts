@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PLANES, PagoService, PlanPrecioPublico, PlanTipo, Proveedor } from '../../pago.service';
 import {
-  NOMBRE_PROVEEDOR, OpcionPlan, PAISES, PaisConfig,
+  FEATURES_PLAN, NOMBRE_PROVEEDOR, OpcionPlan, PAISES, PaisConfig,
   etiquetaPlan, formatoPrecio, mensajeWhatsapp, opcionesDePlan, precioLocal, precioProveedor,
   proveedoresDisponibles, resumenMetodos, tipoDesdeCodigo, urlWhatsapp
 } from '../../pagos-opciones';
@@ -33,6 +33,7 @@ export class ActivacionModalComponent implements OnInit {
   readonly etapas = ['País', 'Plan', 'Pago'];
   readonly nombreProveedor = NOMBRE_PROVEEDOR;
   readonly resumenMetodos = resumenMetodos;
+  readonly FEATURES_PLAN = FEATURES_PLAN;
 
   paso: Paso = 'pais';
   pais: PaisConfig | null = null;
@@ -97,7 +98,7 @@ export class ActivacionModalComponent implements OnInit {
     if (this.paso === 'codigo' && this.codigoCargado) return 'Confirmalo para crear tu barbería';
     switch (this.paso) {
       case 'pais': return 'Así te mostramos los precios y formas de pago disponibles';
-      case 'plan': return 'Cuanto más largo el plan, menos pagás por mes';
+      case 'plan': return 'Elegí el plan que se adapta a tu negocio';
       case 'pago': return 'Por WhatsApp o pagando online';
       case 'codigo': return 'El que recibiste por WhatsApp o al pagar';
     }

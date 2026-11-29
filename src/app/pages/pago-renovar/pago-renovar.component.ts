@@ -24,7 +24,7 @@ export class PagoRenovarComponent implements OnInit {
   readonly dominio = window.location.host;
   pais: PaisConfig = PAISES[0];
   slug = '';
-  plan: PlanTipo = 'PLAN_1M';
+  plan: PlanTipo = 'PLAN_EMPRENDEDOR';
   precios: PlanPrecioPublico[] = [];
   pagando = false;
   proveedorActivo: Proveedor | null = null;

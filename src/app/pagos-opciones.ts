@@ -25,13 +25,12 @@ export const PAISES: readonly PaisConfig[] = [
   }
 ];
 
-export const MESES_PLAN: Record<PlanTipo, number> = { PLAN_1M: 1, PLAN_3M: 3, PLAN_6M: 6, PLAN_12M: 12 };
-export const PREFIJO_PLAN: Record<PlanTipo, string> = { PLAN_1M: '1M', PLAN_3M: '3M', PLAN_6M: '6M', PLAN_12M: '12M' };
+export const MESES_PLAN: Record<PlanTipo, number> = { PLAN_EMPRENDEDOR: 1, PLAN_PROFESIONAL: 1 };
+export const PREFIJO_PLAN: Record<PlanTipo, string> = { PLAN_EMPRENDEDOR: 'EMP', PLAN_PROFESIONAL: 'PRO' };
 export const NOMBRE_PROVEEDOR: Record<Proveedor, string> = { MERCADOPAGO: 'Mercado Pago', PAYPAL: 'PayPal' };
 
 export function etiquetaPlan(tipo: PlanTipo): string {
-  const meses = MESES_PLAN[tipo];
-  return meses === 1 ? '1 mes' : `${meses} meses`;
+  return tipo === 'PLAN_EMPRENDEDOR' ? 'Emprendedor' : 'Profesional';
 }
 
 export function tipoDesdeCodigo(codigo: string): PlanTipo | null {
@@ -71,7 +70,8 @@ export function proveedoresDisponibles(pais: PaisConfig, plan: PlanPrecioPublico
 export function ahorroPorcentaje(planes: PlanPrecioPublico[], tipo: PlanTipo, pais: PaisConfig): number | null {
   const meses = MESES_PLAN[tipo];
   if (meses <= 1) return null;
-  const mensual = precioLocal(buscar(planes, 'PLAN_1M'), pais);
+  // Referencia mensual: PLAN_EMPRENDEDOR; útil cuando se agreguen variantes anuales
+  const mensual = precioLocal(buscar(planes, 'PLAN_EMPRENDEDOR'), pais);
   const actual = precioLocal(buscar(planes, tipo), pais);
   if (!mensual || !actual) return null;
   const porcentaje = Math.round((1 - actual.valor / (mensual.valor * meses)) * 100);
@@ -104,6 +104,17 @@ export function mensajeWhatsapp(pais: PaisConfig, tipo: PlanTipo, precio: Precio
   if (precio) lineas.push(`Precio: ${formatoPrecio(precio)}`);
   return lineas.join('\n');
 }
+
+export interface FeaturesPlan {
+  barberos: number;
+  servicios: number;
+  fotos: number | 'ilimitadas';
+}
+
+export const FEATURES_PLAN: Record<PlanTipo, FeaturesPlan> = {
+  PLAN_EMPRENDEDOR: { barberos: 6,  servicios: 12, fotos: 10           },
+  PLAN_PROFESIONAL: { barberos: 15, servicios: 25, fotos: 'ilimitadas' }
+};
 
 export function urlWhatsapp(pais: PaisConfig, mensaje: string): string {
   return `https://wa.me/${pais.telefonoWhatsapp}?text=${encodeURIComponent(mensaje)}`;

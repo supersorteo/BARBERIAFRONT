@@ -261,6 +261,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   private _paletteOriginal = { primario: '#c9a84c', fondo: '#0A0A10', texto: '#F0ECE0' };
 
   abrirModalConfig() {
+    if (this.esDemo) { this.alertDemo('config'); return; }
     this.configWizardStep = 1;
     this._paletteOriginal = {
       primario: this.configForm.colorPrimario || '#c9a84c',
@@ -991,6 +992,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   abrirModalNuevaCategoria() {
+    if (this.esDemo) { this.alertDemo('servicios'); return; }
     this.editandoCategoria = false;
     this.categoriaEditandoId = null;
     this.categoriaForm = this.categoriaVacia();
@@ -1000,6 +1002,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   abrirEditarCategoria(c: Categoria) {
+    if (this.esDemo) { this.alertDemo('servicios'); return; }
     this.editandoCategoria = true;
     this.categoriaEditandoId = c.id!;
     this.categoriaForm = { ...c };
@@ -1036,6 +1039,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   eliminarCategoria(id: number) {
+    if (this.esDemo) { this.alertDemo('servicios'); return; }
     this.alert.confirm({
       title: '¿Eliminar categoría?',
       html: 'Los servicios de esta categoría quedarán sin categoría asignada.',
@@ -1149,12 +1153,14 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     this.negocio.getServicios().subscribe({ next: s => { this.servicios = s; this.cdr.detectChanges(); } });
   }
   abrirModalNuevoServicio() {
+    if (this.esDemo) { this.alertDemo('servicios'); return; }
     this.editandoServicio = false; this.servicioEditandoId = null;
     this.servicioForm = this.servicioVacio();
     this.servicioFotos = this.fotoSlotsVacios();
     this.mostrarModalServicio = true;
   }
   abrirModalEditarServicio(s: Servicio) {
+    if (this.esDemo) { this.alertDemo('servicios'); return; }
     this.editandoServicio = true; this.servicioEditandoId = s.id!;
     this.servicioForm = { ...s };
     this.servicioFotos = [
@@ -1222,6 +1228,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
   eliminarServicio(id: number) {
+    if (this.esDemo) { this.alertDemo('servicios'); return; }
     this.alert.confirm({
       title: '¿Eliminar servicio?',
       html: 'El servicio se eliminará del catálogo.',
@@ -1236,16 +1243,33 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   // ── Barberos ─────────────────────────────────────────────
+  private alertDemo(tipo: 'barberos' | 'accesos' | 'servicios' | 'galeria' | 'config' = 'barberos'): Promise<void> {
+    const cuerpo: Record<string, string> = {
+      barberos:  'Los barberos de la demo están fijos para que todos los visitantes puedan explorar el panel libremente.',
+      accesos:   'Los accesos de los barberos de la demo están fijos para mantener la experiencia estable para todos.',
+      servicios: 'El catálogo de servicios de la demo está fijo para que todos los visitantes puedan explorarlo.',
+      galeria:   'La galería de la demo está fija para que todos los visitantes puedan explorarla.',
+      config:    'La configuración del negocio demo está fija para mantener una experiencia coherente para todos.',
+    };
+    return this.alert.info(
+      'Función deshabilitada en la demo',
+      `<p>${cuerpo[tipo]}</p>
+       <p style="margin-top:10px">Para gestionar tu propio negocio, adquirí un <strong>código de acceso</strong> y registrá tu barbería real.</p>`
+    );
+  }
+
   cargarBarberos() {
     this.negocio.getBarberos().subscribe({ next: b => { this.barberos = b; this.cdr.detectChanges(); } });
   }
   abrirModalNuevoBarbero() {
+    if (this.esDemo) { this.alertDemo(); return; }
     this.editandoBarbero = false; this.barberoEditandoId = null;
     this.barberoForm = this.barberoVacio();
     this.barberoFoto = { file: null, preview: '', url: '' };
     this.mostrarModalBarbero = true;
   }
   abrirModalEditarBarbero(b: Barbero) {
+    if (this.esDemo) { this.alertDemo(); return; }
     this.editandoBarbero = true; this.barberoEditandoId = b.id!;
     this.barberoForm = { ...b };
     this.barberoFoto = { file: null, preview: this.negocio.resolveImageUrl(b.foto), url: b.foto || '' };
@@ -1298,6 +1322,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
   eliminarBarbero(id: number) {
+    if (this.esDemo) { this.alertDemo(); return; }
     this.negocio.impactoBarbero(id).subscribe({
       next: impacto => {
         const turnosHtml = impacto.turnos > 0
@@ -1348,6 +1373,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.horariosActivos.find(h => h.diaSemana === dia);
   }
   guardarHorarioDia(dia: number, inicio: string, fin: string) {
+    if (this.esDemo) { this.alertDemo(); return; }
     if (!this.barberoHorariosId || !inicio || !fin) return;
     this.negocio.guardarHorario(this.barberoHorariosId, { diaSemana: dia, horaInicio: inicio, horaFin: fin }).subscribe({
       next: () => this.negocio.getHorarios(this.barberoHorariosId!).subscribe({
@@ -1356,6 +1382,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
   eliminarHorarioDia(dia: number) {
+    if (this.esDemo) { this.alertDemo(); return; }
     if (!this.barberoHorariosId) return;
     const barberoId = this.barberoHorariosId;
     this.alert.confirm({
@@ -1382,6 +1409,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.usuariosBarbero.find(u => u.barberoId === barberoId);
   }
   abrirCrearUsuario(b: Barbero) {
+    if (this.esDemo) { this.alertDemo('accesos'); return; }
     this.barberoParaUsuario = b;
     this.nuevoUsuarioForm = { username: b.nombre.split(' ')[0].toLowerCase(), password: '' };
     this.errorUsuario = '';
@@ -1414,6 +1442,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
   abrirResetPass(u: UsuarioAdmin) {
+    if (this.esDemo) { this.alertDemo('accesos'); return; }
     this.usuarioParaReset = u;
     this.nuevaPassForm = { password: '' };
     this.errorUsuario = '';
@@ -1439,6 +1468,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
   eliminarUsuario(id: number) {
+    if (this.esDemo) { this.alertDemo('accesos'); return; }
     this.alert.confirm({
       title: '¿Revocar acceso?',
       html: 'El barbero perderá acceso al panel de administración.',
@@ -1563,12 +1593,14 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     this.negocio.getGaleria().subscribe({ next: g => { this.galeria = g; this.cdr.detectChanges(); } });
   }
   abrirModalNuevaGaleria() {
+    if (this.esDemo) { this.alertDemo('galeria'); return; }
     this.editandoGaleria = false; this.galeriaEditandoId = null;
     this.galeriaForm = this.galeriaVacia();
     this.galeriaFoto = { file: null, preview: '', url: '' };
     this.mostrarModalGaleria = true;
   }
   abrirModalEditarGaleria(g: Galeria) {
+    if (this.esDemo) { this.alertDemo('galeria'); return; }
     this.editandoGaleria = true; this.galeriaEditandoId = g.id!;
     this.galeriaForm = { ...g };
     this.galeriaFoto = { file: null, preview: this.negocio.resolveImageUrl(g.imagenUrl), url: g.imagenUrl || '' };
@@ -1626,6 +1658,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
   eliminarGaleria(id: number) {
+    if (this.esDemo) { this.alertDemo('galeria'); return; }
     this.alert.confirm({
       title: '¿Eliminar imagen?',
       html: 'La imagen se eliminará de la galería.',

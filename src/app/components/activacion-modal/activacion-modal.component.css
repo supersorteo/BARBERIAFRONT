@@ -214,6 +214,16 @@
 }
 .ac-plan-name { font-size: .88rem; font-weight: 700; }
 .ac-plan-price { color: #e8c86e; font-size: .8rem; font-weight: 600; }
+.ac-plan-features {
+  color: #7a76a0;
+  font-size: .68rem;
+  line-height: 1.6;
+  list-style: none;
+  margin: .2rem 0 0;
+  padding: 0;
+  text-align: center;
+}
+.ac-plan-card.selected .ac-plan-features { color: #b9a870; }
 .ac-ahorro {
   background: rgba(60,190,110,.14);
   border-radius: 999px;
@@ -226,7 +236,7 @@
   animation: ac-pulso 1.1s ease-in-out infinite;
   background: #15142a;
   border-radius: 12px;
-  height: 84px;
+  height: 130px;
 }
 @keyframes ac-pulso { 50% { opacity: .45; } }
 
