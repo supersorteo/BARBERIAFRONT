@@ -49,6 +49,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   demoSubTab: 'barberos' | 'servicios' | 'galeria' | 'categorias' | null = null;
   sidebarOpen = false;
   sidebarCollapsed = false;
+  demoExpanded = false;
 
   toggleSidebar(): void {
     if (window.innerWidth > 768) {
@@ -59,13 +60,13 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   }
 
   toggleDemo(): void {
-    this.tabActiva = this.tabActiva === 'demo' ? 'resumen' : 'demo';
-    this.sidebarOpen = false;
+    this.demoExpanded = !this.demoExpanded;
   }
 
   activarDemo(sub: 'barberos' | 'servicios' | 'galeria' | 'categorias'): void {
     this.tabActiva = 'demo';
     this.demoSubTab = sub;
+    this.demoExpanded = true;
     this.sidebarOpen = false;
   }
 
