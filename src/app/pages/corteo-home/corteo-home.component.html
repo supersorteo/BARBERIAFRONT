@@ -186,6 +186,53 @@
     </div>
   </section>
 
+  <!-- ═══════════════ PLANES ══════════════════════════════════════ -->
+  @if (precios().length > 0) {
+    <section class="ch-planes" id="planes">
+      <div class="container">
+        <div class="ch-section-header">
+          <h2 class="ch-section-title">Planes simples, sin sorpresas</h2>
+          <p class="ch-section-sub">Probá gratis 14 días — sin tarjeta de crédito.</p>
+        </div>
+        <div class="ch-planes-grid">
+          @for (plan of precios(); track plan.tipo) {
+            <div class="ch-plan-card" [class.ch-plan-popular]="plan.tipo === 'PROFESIONAL'">
+              @if (plan.tipo === 'PROFESIONAL') {
+                <span class="ch-plan-badge">Más popular</span>
+              }
+              <h3 class="ch-plan-nombre">{{ plan.tipo === 'EMPRENDEDOR' ? 'Emprendedor' : 'Profesional' }}</h3>
+              <div class="ch-plan-precio">
+                <span class="ch-plan-usd">${{ plan.precioUsd }}</span>
+                <span class="ch-plan-moneda">USD/mes</span>
+              </div>
+              <p class="ch-plan-alt">${{ plan.precioUyu | number:'1.0-0' }} UYU · ${{ plan.precioArs | number:'1.0-0' }} ARS</p>
+              <ul class="ch-plan-features">
+                @if (plan.tipo === 'EMPRENDEDOR') {
+                  <li>Hasta 6 barberos</li>
+                  <li>Hasta 12 servicios</li>
+                  <li>Hasta 10 fotos en galería</li>
+                } @else {
+                  <li>Hasta 15 barberos</li>
+                  <li>Hasta 25 servicios</li>
+                  <li>Fotos ilimitadas en galería</li>
+                }
+                <li>Turnos online 24/7</li>
+                <li>Panel de administración</li>
+                <li>Recordatorio por WhatsApp</li>
+              </ul>
+              <a routerLink="/registro"
+                 class="ch-plan-cta"
+                 [class.ch-plan-cta--primary]="plan.tipo === 'PROFESIONAL'"
+                 [class.ch-plan-cta--ghost]="plan.tipo === 'EMPRENDEDOR'">
+                Empezar gratis
+              </a>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
   <!-- ═══════════════ CTA FINAL ══════════════════════════════════════ -->
   <section class="ch-cta-section">
     <div class="ch-cta-bg"></div>

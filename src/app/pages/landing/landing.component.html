@@ -792,10 +792,21 @@
 
 <!-- ACCESO PANEL / LOGIN -->
 @if (fabPanel; as fab) {
-  <a [routerLink]="fab.ruta" class="panel-fab" [class.panel-fab--sobre-banner]="slugActual === DEMO_SLUG && !demoBannerDismissed" [attr.aria-label]="fab.label">
-    <span class="panel-fab-icon">⚙</span>
-    <span class="panel-fab-label">{{ fab.label }}</span>
-  </a>
+  @if (slugActual === DEMO_SLUG && panelAcceso.tipo !== 'panel') {
+    <button class="panel-fab"
+            [class.panel-fab--sobre-banner]="!demoBannerDismissed"
+            [attr.aria-label]="fab.label"
+            [disabled]="cargandoAutoLogin"
+            (click)="probarPanelAdmin()">
+      <span class="panel-fab-icon">{{ cargandoAutoLogin ? '⏳' : '⚙' }}</span>
+      <span class="panel-fab-label">{{ cargandoAutoLogin ? 'Entrando...' : fab.label }}</span>
+    </button>
+  } @else {
+    <a [routerLink]="fab.ruta" class="panel-fab" [class.panel-fab--sobre-banner]="slugActual === DEMO_SLUG && !demoBannerDismissed" [attr.aria-label]="fab.label">
+      <span class="panel-fab-icon">⚙</span>
+      <span class="panel-fab-label">{{ fab.label }}</span>
+    </a>
+  }
 } @else if (slugActual !== DEMO_SLUG) {
   <a [routerLink]="panelAcceso.ruta" class="panel-fab-ghost" [title]="panelAcceso.label" [attr.aria-label]="panelAcceso.label">
     <span>🔐</span>

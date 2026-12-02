@@ -542,4 +542,137 @@
   .ch-cta-actions { flex-direction: column; align-items: stretch; }
   .ch-cta-actions a { justify-content: center; }
   .ch-footer-inner { justify-content: center; text-align: center; flex-direction: column; }
+  .ch-planes-grid { flex-direction: column; align-items: center; }
+  .ch-plan-card { max-width: 100%; width: 100%; }
 }
+
+/* ─── PLANES ──────────────────────────────────────────────────── */
+.ch-planes { padding: 80px 0; }
+
+.ch-planes-grid {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0;
+}
+
+.ch-plan-card {
+  background: var(--bg-surface, #111);
+  border: 1px solid rgba(201,160,58,0.15);
+  border-radius: 16px;
+  padding: 36px 28px 28px;
+  flex: 1;
+  min-width: 260px;
+  max-width: 340px;
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.ch-plan-card:hover { border-color: rgba(201,160,58,0.4); }
+
+.ch-plan-card.ch-plan-popular {
+  border-color: rgba(201,160,58,0.5);
+  background: linear-gradient(145deg, rgba(201,160,58,0.07), var(--bg-surface, #111));
+}
+
+.ch-plan-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #c9a03a, #a07828);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.ch-plan-nombre {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary, #e2e8f0);
+  margin-bottom: 20px;
+}
+
+.ch-plan-precio {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.ch-plan-usd {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--gold, #c9a03a);
+  line-height: 1;
+}
+
+.ch-plan-moneda {
+  font-size: 0.85rem;
+  color: var(--text-muted, #64748b);
+}
+
+.ch-plan-alt {
+  font-size: 0.78rem;
+  color: var(--text-muted, #64748b);
+  margin-bottom: 24px;
+}
+
+.ch-plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 20px;
+}
+
+.ch-plan-features li {
+  font-size: 0.88rem;
+  color: var(--text-secondary, #cbd5e1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ch-plan-features li::before {
+  content: '✓';
+  color: var(--gold, #c9a03a);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ch-plan-cta {
+  display: block;
+  text-align: center;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.ch-plan-cta--primary {
+  background: linear-gradient(135deg, #c9a03a, #a07828);
+  color: #fff;
+}
+
+.ch-plan-cta--primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.ch-plan-cta--ghost {
+  border: 1px solid rgba(201,160,58,0.4);
+  color: var(--gold, #c9a03a);
+  background: transparent;
+}
+
+.ch-plan-cta--ghost:hover { background: rgba(201,160,58,0.08); }

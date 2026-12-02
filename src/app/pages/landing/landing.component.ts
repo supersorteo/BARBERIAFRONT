@@ -1,10 +1,10 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ChangeDetectorRef, HostListener, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink, ActivatedRoute } from '@angular/router';
+import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Subscription } from 'rxjs';
+import { Subscription, switchMap } from 'rxjs';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { NegocioService, Servicio, Turno, Barbero, Galeria, SlotDisponible, NegocioConfig, Categoria } from '../../negocio.service';
@@ -190,6 +190,25 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   demoBannerDismissed = false;
   readonly DEMO_SLUG = 'barberia-demo';
 
+  probarPanelAdmin(): void {
+    if (this.cargandoAutoLogin) return;
+    this.cargandoAutoLogin = true;
+    this.cdr.detectChanges();
+    this.auth.getDemoCredenciales().pipe(
+      switchMap(creds => this.auth.login(creds.username, creds.password, 'barberia-demo'))
+    ).subscribe({
+      next: () => {
+        this.cargandoAutoLogin = false;
+        this.router.navigate(['/barberia-demo', 'admin']);
+      },
+      error: () => {
+        this.cargandoAutoLogin = false;
+        this.cdr.detectChanges();
+        this.router.navigate(['/barberia-demo', 'login']);
+      }
+    });
+  }
+
   turnoConfirmadoData: { paciente: string; telefono: string; fecha: string; hora: string; barberoNombre: string; servicio: string } | null = null;
 
   get whatsappConfirmacionCliente(): string {
@@ -215,6 +234,8 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     return `https://calendar.google.com/calendar/r/eventedit?text=${title}&dates=${start}/${end}&details=${details}`;
   }
 
+  cargandoAutoLogin = false;
+
   constructor(
     private negocio: NegocioService,
     private cdr: ChangeDetectorRef,
@@ -225,7 +246,8 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     private auth: AuthService,
     private metaSvc: Meta,
     private phoneValidator: PhoneValidatorService,
-    private titleSvc: Title
+    private titleSvc: Title,
+    private router: Router
   ) {}
 
   @HostListener('window:scroll')
