@@ -50,7 +50,6 @@ export class LoginComponent implements OnInit, AfterViewInit {
   // Las pide al servidor: si el superadmin cambia la contraseña de la demo, el login muestra la nueva
   private precargarDemo(): void {
     if (this.tenantSlug !== DEMO_SLUG || this.form.username || this.form.password) return;
-    this.tab = 'dueno';
     const aplicar = () => {
       const d = this.credencialesDemo;
       if (!d || this.form.username || this.form.password || this.tab !== 'dueno') return;
@@ -99,7 +98,15 @@ export class LoginComponent implements OnInit, AfterViewInit {
     // Solo mostrar gateway para la demo o login genérico
     // La demo con su propio slug va directo al formulario (el botón flotante de la landing apunta aquí)
     if (!this.esDemo || this.tenantSlug === DEMO_SLUG) this.vista = 'form';
-    this.precargarDemo();
+    if (this.tenantSlug === DEMO_SLUG) {
+      if (this.tab === 'barbero') {
+        this.precargarDemoBarbero();
+      } else {
+        this.precargarDemo();
+      }
+    } else {
+      this.precargarDemo();
+    }
 
     // Post-registro: detectar si el usuario viene de registrar un negocio
     const lastSlug = (() => { try { return localStorage.getItem('lastRegisteredSlug'); } catch { return null; } })();
@@ -121,6 +128,14 @@ export class LoginComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     if (this.vista === 'gateway') {
       queueMicrotask(() => this.registroOption?.nativeElement.focus());
+    }
+  }
+
+  volverDesdeLogin(): void {
+    if (this.tenantSlug === DEMO_SLUG) {
+      this.router.navigate(['/barberia-demo']);
+    } else {
+      this.vista = 'gateway';
     }
   }
 

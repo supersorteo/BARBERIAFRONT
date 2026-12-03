@@ -285,6 +285,38 @@
   white-space: nowrap;
 }
 .atp-btn:hover { border-color: var(--gold); color: var(--gold); }
+.atp-btn--danger { border-color: rgba(220,60,60,.35); color: #e05555; }
+.atp-btn--danger:hover { border-color: #e05555; color: #fff; background: rgba(220,60,60,.18); }
+
+/* ── DEMO BARBERO BANNER ── */
+.demo-barbero-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .9rem 1.1rem;
+  border-radius: 10px;
+  background: rgba(212,175,55,.08);
+  border: 1px solid rgba(212,175,55,.22);
+  margin-bottom: 1.1rem;
+  flex-wrap: wrap;
+}
+.demo-barbero-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+.demo-barbero-title { font-size: .88rem; font-weight: 600; color: var(--gold); }
+.demo-barbero-sub { font-size: .78rem; color: var(--text-muted); }
+.demo-barbero-btn {
+  flex-shrink: 0;
+  padding: .5rem 1rem;
+  border-radius: 7px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.demo-barbero-btn:hover { background: var(--gold); color: #111; }
 
 /* ── CONTENT AREA ── */
 .admin-content-area {

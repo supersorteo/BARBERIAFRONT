@@ -485,6 +485,13 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   cerrarSesion() {
+    const slug = this.usuario?.tenantId;
+    if (slug === 'barberia-demo') {
+      try { localStorage.setItem('login_tab', 'dueno'); } catch {}
+      this.auth.logout();
+      this.router.navigate([`/${slug}`]);
+      return;
+    }
     this.alert.confirm({
       title: '¿Cerrar sesión?',
       html: 'Tu sesión se cerrará. Necesitarás ingresar tus credenciales nuevamente.',
@@ -492,11 +499,20 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
       cancelText: 'Quedarme',
     }).then(confirmed => {
       if (!confirmed) return;
-      const slug = this.usuario?.tenantId;
       try { localStorage.setItem('login_tab', 'dueno'); } catch {}
       this.auth.logout();
       this.router.navigate([slug ? `/${slug}/login` : '/login']);
     });
+  }
+
+  get esAdminDemo(): boolean {
+    return this.usuario?.tenantId === 'barberia-demo';
+  }
+
+  irAgendaBarberoDemo(): void {
+    try { localStorage.setItem('login_tab', 'barbero'); } catch {}
+    this.auth.logout();
+    this.router.navigate(['/barberia-demo/login']);
   }
 
   irAlSitio() {
