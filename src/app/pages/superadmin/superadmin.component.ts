@@ -780,7 +780,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
 
   abrirEditarBarbero(b: DemoBarbero): void {
     this.demoBarberoEditando = b;
-    this.demoBarberoForm = { nombre: b.nombre, especialidad: b.especialidad ?? '', activo: b.activo, foto: b.foto };
+    this.demoBarberoForm = { nombre: b.nombre, especialidad: b.especialidad ?? '', activo: b.activo, foto: b.foto, password: '' };
     const resolved = this.imgUrl(b.foto);
     this.demoBarberoFoto = { file: null, preview: resolved, url: b.foto ?? '' };
     this.cdr.detectChanges();
