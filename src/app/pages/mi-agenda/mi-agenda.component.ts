@@ -124,6 +124,7 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
       title: estado === 'COMPLETADO' ? '¿Marcar completado?' : '¿Cancelar turno?',
       html: `El turno de <strong>${this.esc(t.paciente)}</strong> quedará <strong>${estado === 'COMPLETADO' ? 'completado' : 'cancelado'}</strong>.`,
       confirmText: estado === 'COMPLETADO' ? 'Sí, completar' : 'Sí, cancelar',
+      cancelText: estado === 'CANCELADO' ? 'No, volver' : undefined,
       danger: estado === 'CANCELADO',
     }).then(confirmed => {
       if (!confirmed) return;
@@ -323,6 +324,7 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
     }).then(confirmed => {
       if (!confirmed) return;
       const slug = this.usuario?.tenantId;
+      try { localStorage.setItem('login_tab', 'barbero'); } catch {}
       this.auth.logout();
       this.router.navigate([slug ? `/${slug}/login` : '/login']);
     });

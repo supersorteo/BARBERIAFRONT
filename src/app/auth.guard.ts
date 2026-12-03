@@ -17,7 +17,7 @@ export const adminGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
   const user   = auth.getUser();
   const routeSlug = route.params['slug'];
   if (!auth.isLoggedIn() || !auth.isAdmin()) {
-    router.navigate([user?.tenantId ? `/${user.tenantId}/login` : '/login']);
+    router.navigate([routeSlug ? `/${routeSlug}/login` : '/login']);
     return false;
   }
   if (routeSlug && user?.tenantId !== routeSlug) {
@@ -41,7 +41,7 @@ export const barberoGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
   const user   = auth.getUser();
   const routeSlug = route.params['slug'];
   if (!auth.isLoggedIn()) {
-    router.navigate([user?.tenantId ? `/${user.tenantId}/login` : '/login']);
+    router.navigate([routeSlug ? `/${routeSlug}/login` : '/login']);
     return false;
   }
   if (!auth.isBarbero()) {
@@ -49,7 +49,7 @@ export const barberoGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
       router.navigate(user?.tenantId ? ['/', user.tenantId, 'admin'] : ['/admin']);
       return false;
     }
-    router.navigate([user?.tenantId ? `/${user.tenantId}/login` : '/login']);
+    router.navigate([routeSlug ? `/${routeSlug}/login` : '/login']);
     return false;
   }
   if (routeSlug && user?.tenantId !== routeSlug) {

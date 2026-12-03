@@ -1,12 +1,14 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { ActivacionModalComponent } from '../../components/activacion-modal/activacion-modal.component';
 import { AuthService } from '../../auth.service';
 import { BORRADOR_REGISTRO_KEY, CODIGO_PAGO_KEY, ESPERANDO_CODIGO_KEY } from '../../pago.service';
+import { FEATURES_PLAN, etiquetaPlan } from '../../pagos-opciones';
+import type { PlanTipo } from '../../pago.service';
 
 interface RegistroResponse {
   slug: string;
@@ -22,8 +24,10 @@ interface RegistroResponse {
   templateUrl: './registro.component.html',
   styleUrl: './registro.component.css'
 })
-export class RegistroComponent {
-  vista: 'form' | 'exito' = 'form';
+export class RegistroComponent implements OnInit {
+  vista: 'plan' | 'form' | 'exito' = 'plan';
+  planPreseleccionado: 'EMPRENDEDOR' | 'PROFESIONAL' | null = null;
+  readonly FEATURES_PLAN = FEATURES_PLAN;
   form = { nombreNegocio: '', adminNombre: '', username: '', password: '', confirmar: '', codigoInvitacion: '' };
   slugPreview = '';
   loading = false;
@@ -38,8 +42,50 @@ export class RegistroComponent {
 
   private readonly apiUrl = environment.apiBase.replace('/api/v1', '') + '/api/registro';
 
-  constructor(private http: HttpClient, private router: Router, private cdr: ChangeDetectorRef, private auth: AuthService) {
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+    private route: ActivatedRoute,
+    private location: Location,
+    private cdr: ChangeDetectorRef,
+    private auth: AuthService
+  ) {
     this.restaurarPagoYBorrador();
+  }
+
+  ngOnInit(): void {
+    const plan = this.route.snapshot.queryParams['plan'] as string | undefined;
+    if (plan) {
+      const upper = plan.toUpperCase();
+      if (upper === 'EMPRENDEDOR' || upper === 'PROFESIONAL') {
+        this.planPreseleccionado = upper as 'EMPRENDEDOR' | 'PROFESIONAL';
+      }
+    }
+  }
+
+  get nombrePlanSeleccionado(): string {
+    if (!this.planPreseleccionado) return '';
+    const tipo: PlanTipo = this.planPreseleccionado === 'EMPRENDEDOR' ? 'PLAN_EMPRENDEDOR' : 'PLAN_PROFESIONAL';
+    return etiquetaPlan(tipo);
+  }
+
+  get featuresPlanSeleccionado() {
+    if (!this.planPreseleccionado) return null;
+    const tipo: PlanTipo = this.planPreseleccionado === 'EMPRENDEDOR' ? 'PLAN_EMPRENDEDOR' : 'PLAN_PROFESIONAL';
+    return this.FEATURES_PLAN[tipo];
+  }
+
+  elegirPlan(tipo: 'EMPRENDEDOR' | 'PROFESIONAL'): void {
+    this.planPreseleccionado = tipo;
+    this.vista = 'form';
+  }
+
+  volverAtras(): void {
+    if (window.history.length > 1) {
+      this.location.back();
+    } else {
+      this.router.navigate(['/']);
+    }
   }
 
   guardarBorrador(): void {

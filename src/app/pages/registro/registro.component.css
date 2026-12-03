@@ -132,12 +132,14 @@
   top: 0;
 }
 
-.card-back { margin-bottom: .9rem; }
+.card-back { margin-bottom: .9rem; display: flex; align-items: center; gap: .75rem; }
 
 .btn-volver {
   align-items: center;
   background: none;
   border: none;
+  cursor: pointer;
+  font-family: inherit;
   color: #56527a;
   cursor: pointer;
   display: inline-flex;
@@ -465,6 +467,110 @@
   .brand-name { font-size: 1.1rem; }
 }
 
+/* ── PLAN BADGE (en el form, next to btn-volver) ─────────────── */
+.plan-badge {
+  background: rgba(196,148,32,.15);
+  border: 1px solid rgba(196,148,32,.4);
+  border-radius: 20px;
+  color: #c49420;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: .2rem .7rem;
+  text-transform: uppercase;
+}
+
+/* ── PLAN SELECTION CARDS ────────────────────────────────────── */
+.plan-cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1.4rem;
+}
+
+.plan-opt {
+  background: rgba(255,255,255,.03);
+  border: 1.5px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+  gap: .5rem;
+  padding: 1.2rem 1rem 1rem;
+  position: relative;
+  text-align: left;
+  transition: border-color .2s, background .2s;
+}
+.plan-opt:hover {
+  background: rgba(255,255,255,.06);
+  border-color: rgba(196,148,32,.5);
+}
+.plan-opt--selected {
+  background: rgba(196,148,32,.07) !important;
+  border-color: #c49420 !important;
+}
+
+.plan-opt--pro {
+  border-color: rgba(196,148,32,.25);
+}
+
+.plan-opt-badge {
+  background: #c49420;
+  border-radius: 20px;
+  color: #0b0a18;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding: .15rem .6rem;
+  position: absolute;
+  right: .75rem;
+  text-transform: uppercase;
+  top: .75rem;
+}
+
+.plan-opt-name {
+  color: #edeaf8;
+  font-family: 'Sora', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.plan-opt-feats {
+  color: #9896b0;
+  font-size: .8rem;
+  line-height: 1.6;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.plan-opt-feats li::before {
+  color: #c49420;
+  content: '✓ ';
+  font-size: .75rem;
+}
+
+.plan-opt-cta {
+  color: #c49420;
+  font-size: .82rem;
+  font-weight: 600;
+  margin-top: auto;
+  padding-top: .5rem;
+}
+
+.plan-nota {
+  color: #6e6c85;
+  font-size: .78rem;
+  margin-top: 1.2rem;
+  text-align: center;
+}
+
+@media (max-width: 500px) {
+  .plan-cards { grid-template-columns: 1fr; }
+}
+
+/* ── PAGO OK ─────────────────────────────────────────────────── */
 .pago-ok {
   background: rgba(60, 190, 110, .1);
   border: 1px solid rgba(60, 190, 110, .35);

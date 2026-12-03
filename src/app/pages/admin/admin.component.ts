@@ -493,6 +493,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     }).then(confirmed => {
       if (!confirmed) return;
       const slug = this.usuario?.tenantId;
+      try { localStorage.setItem('login_tab', 'dueno'); } catch {}
       this.auth.logout();
       this.router.navigate([slug ? `/${slug}/login` : '/login']);
     });

@@ -33,10 +33,17 @@ export class LoginComponent implements OnInit, AfterViewInit {
   nombreNegocio = '';
 
   private credencialesDemo: { username: string; password: string } | null = null;
+  private credencialesDemoBarbero: { username: string; password: string } | null = null;
 
   get credencialesDemoCargadas(): boolean {
     const d = this.credencialesDemo;
     return !!d && this.tenantSlug === DEMO_SLUG && this.tab === 'dueno'
+      && this.form.username === d.username && this.form.password === d.password;
+  }
+
+  get credencialesDemoBarbeoCargadas(): boolean {
+    const d = this.credencialesDemoBarbero;
+    return !!d && this.tenantSlug === DEMO_SLUG && this.tab === 'barbero'
       && this.form.username === d.username && this.form.password === d.password;
   }
 
@@ -127,13 +134,35 @@ export class LoginComponent implements OnInit, AfterViewInit {
   }
 
   setTab(t: 'dueno' | 'barbero'): void {
-    if (t === 'barbero' && this.credencialesDemoCargadas) {
-      this.form.username = '';
-      this.form.password = '';
-    }
     this.tab = t;
-    if (t === 'dueno') this.precargarDemo();
+    if (this.tenantSlug === DEMO_SLUG) {
+      if (t === 'dueno') {
+        if (this.credencialesDemoBarbeoCargadas) { this.form.username = ''; this.form.password = ''; }
+        this.precargarDemo();
+      } else {
+        if (this.credencialesDemoCargadas) { this.form.username = ''; this.form.password = ''; }
+        this.precargarDemoBarbero();
+      }
+    } else if (t === 'dueno') {
+      this.precargarDemo();
+    }
     try { localStorage.setItem('login_tab', t); } catch { /* safari privado */ }
+  }
+
+  private precargarDemoBarbero(): void {
+    if (this.tenantSlug !== DEMO_SLUG || this.form.username || this.form.password) return;
+    const aplicar = () => {
+      const d = this.credencialesDemoBarbero;
+      if (!d || this.form.username || this.form.password || this.tab !== 'barbero') return;
+      this.form.username = d.username;
+      this.form.password = d.password;
+      this.cdr.detectChanges();
+    };
+    if (this.credencialesDemoBarbero) { aplicar(); return; }
+    this.auth.getDemoBarberoCredenciales().subscribe({
+      next: (d) => { this.credencialesDemoBarbero = d; aplicar(); },
+      error: () => {}
+    });
   }
 
   submit(): void {

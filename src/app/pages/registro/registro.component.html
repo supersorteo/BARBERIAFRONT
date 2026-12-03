@@ -36,15 +36,66 @@
   <!-- ── PANEL DERECHO ── -->
   <main class="registro-right">
 
+    <!-- SELECCIÓN DE PLAN -->
+    @if (vista === 'plan') {
+      <div class="registro-card plan-card">
+
+        <div class="card-back">
+          <button type="button" class="btn-volver" (click)="volverAtras()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Volver
+          </button>
+        </div>
+
+        <h1 class="card-title">Elegí tu plan</h1>
+        <p class="card-sub">Podés cambiarlo más adelante. El pago se hace con un código de activación.</p>
+
+        <div class="plan-cards">
+
+          <button type="button" class="plan-opt"
+            [class.plan-opt--selected]="planPreseleccionado === 'EMPRENDEDOR'"
+            (click)="elegirPlan('EMPRENDEDOR')">
+            <span class="plan-opt-name">Emprendedor</span>
+            <ul class="plan-opt-feats">
+              <li>Hasta {{ FEATURES_PLAN['PLAN_EMPRENDEDOR'].barberos }} barberos</li>
+              <li>Hasta {{ FEATURES_PLAN['PLAN_EMPRENDEDOR'].servicios }} servicios</li>
+              <li>Hasta {{ FEATURES_PLAN['PLAN_EMPRENDEDOR'].fotos }} fotos</li>
+            </ul>
+            <span class="plan-opt-cta">Elegir Emprendedor →</span>
+          </button>
+
+          <button type="button" class="plan-opt plan-opt--pro"
+            [class.plan-opt--selected]="planPreseleccionado === 'PROFESIONAL'"
+            (click)="elegirPlan('PROFESIONAL')">
+            <span class="plan-opt-badge">Recomendado</span>
+            <span class="plan-opt-name">Profesional</span>
+            <ul class="plan-opt-feats">
+              <li>Hasta {{ FEATURES_PLAN['PLAN_PROFESIONAL'].barberos }} barberos</li>
+              <li>Hasta {{ FEATURES_PLAN['PLAN_PROFESIONAL'].servicios }} servicios</li>
+              <li>Fotos ilimitadas</li>
+            </ul>
+            <span class="plan-opt-cta">Elegir Profesional →</span>
+          </button>
+
+        </div>
+
+        <p class="plan-nota">¿No sabés cuál elegir? Arrancá con Emprendedor — podés subir de plan cuando quieras.</p>
+
+      </div>
+    }
+
     <!-- FORMULARIO -->
     @if (vista === 'form') {
       <div class="registro-card">
 
         <div class="card-back">
-          <a routerLink="/barberia-demo" class="btn-volver">
+          <button type="button" class="btn-volver" (click)="vista = 'plan'">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
             Volver
-          </a>
+          </button>
+          @if (planPreseleccionado) {
+            <span class="plan-badge">{{ nombrePlanSeleccionado }}</span>
+          }
         </div>
 
         <h1 class="card-title">Registrar mi negocio</h1>
@@ -160,7 +211,7 @@
             @if (loading) { <span class="spinner" aria-label="Creando..."></span> }
           </button>
 
-          <p class="footer-note">¿Ya tenés cuenta? Ingresá en <em>tudominio.com/tu-slug/login</em></p>
+          <p class="footer-note">¿Ya tenés cuenta? <a routerLink="/barberia-demo/login" class="link-gold">Probá el panel demo →</a></p>
 
         </div>
       </div>
@@ -209,7 +260,7 @@
 </div>
 
 <nav class="demo-nav">
-  <a class="dn-btn" routerLink="/barberia-demo">Inicio</a>
+  <a class="dn-btn" routerLink="/">Inicio</a>
   <a class="dn-btn" routerLink="/barberia-demo/login">Login</a>
   <span class="dn-btn dn-on">Registro</span>
 </nav>

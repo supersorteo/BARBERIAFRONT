@@ -1,5 +1,5 @@
 import { Component, HostListener, OnInit, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
@@ -22,7 +22,16 @@ export class CorteoHomeComponent implements OnInit {
   scrolled = false;
   precios = signal<PlanPrecio[]>([]);
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) {}
+
+  scrollToPlanes(): void {
+    const el = document.getElementById('planes');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      this.router.navigate(['/'], { fragment: 'planes' });
+    }
+  }
 
   ngOnInit(): void {
     const base = environment.apiBase.replace('/api/v1', '');

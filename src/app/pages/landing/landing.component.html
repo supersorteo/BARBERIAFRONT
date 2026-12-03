@@ -65,7 +65,7 @@
         <p class="demo-cta-title">¿Te gusta lo que ves?</p>
         <p class="demo-cta-sub">Esto puede ser tu barbería — turnos online, agenda y asistente IA incluidos.</p>
       </div>
-      <a routerLink="/barberia-demo/login" class="demo-cta-action">
+      <a routerLink="/registro" class="demo-cta-action">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
         Registrá tu barbería gratis
       </a>
@@ -535,7 +535,7 @@
             <div class="rss-detail-card">
               <div class="rss-detail-row">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <span>{{ turnoConfirmadoData.fecha }} · {{ turnoConfirmadoData.hora }}h</span>
+                <span>{{ turnoConfirmadoData.fecha | date:'EEEE d \'de\' MMMM':'':'es' }} · {{ turnoConfirmadoData.hora }}h</span>
               </div>
               @if (turnoConfirmadoData.barberoNombre) {
                 <div class="rss-detail-row">

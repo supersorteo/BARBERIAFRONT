@@ -8,7 +8,7 @@
       </a>
       <div class="ch-nav-right">
         <a routerLink="/barberia-demo" class="ch-nav-link">Ver demo</a>
-        <a routerLink="/registro" class="ch-nav-cta">Registrá tu negocio</a>
+        <button class="ch-nav-cta" (click)="scrollToPlanes()">Registrá tu negocio</button>
       </div>
     </div>
   </nav>
@@ -192,22 +192,22 @@
       <div class="container">
         <div class="ch-section-header">
           <h2 class="ch-section-title">Planes simples, sin sorpresas</h2>
-          <p class="ch-section-sub">Probá gratis 14 días — sin tarjeta de crédito.</p>
+          <p class="ch-section-sub">Elegí tu plan. Activá con tu código de acceso y empezá hoy.</p>
         </div>
         <div class="ch-planes-grid">
           @for (plan of precios(); track plan.tipo) {
             <div class="ch-plan-card" [class.ch-plan-popular]="plan.tipo === 'PROFESIONAL'">
-              @if (plan.tipo === 'PROFESIONAL') {
+              @if (plan.tipo?.toUpperCase() === 'PROFESIONAL') {
                 <span class="ch-plan-badge">Más popular</span>
               }
-              <h3 class="ch-plan-nombre">{{ plan.tipo === 'EMPRENDEDOR' ? 'Emprendedor' : 'Profesional' }}</h3>
+              <h3 class="ch-plan-nombre">{{ plan.tipo?.toUpperCase() === 'EMPRENDEDOR' ? 'Emprendedor' : 'Profesional' }}</h3>
               <div class="ch-plan-precio">
                 <span class="ch-plan-usd">${{ plan.precioUsd }}</span>
                 <span class="ch-plan-moneda">USD/mes</span>
               </div>
               <p class="ch-plan-alt">${{ plan.precioUyu | number:'1.0-0' }} UYU · ${{ plan.precioArs | number:'1.0-0' }} ARS</p>
               <ul class="ch-plan-features">
-                @if (plan.tipo === 'EMPRENDEDOR') {
+                @if (plan.tipo?.toUpperCase() === 'EMPRENDEDOR') {
                   <li>Hasta 6 barberos</li>
                   <li>Hasta 12 servicios</li>
                   <li>Hasta 10 fotos en galería</li>
@@ -221,10 +221,11 @@
                 <li>Recordatorio por WhatsApp</li>
               </ul>
               <a routerLink="/registro"
+                 [queryParams]="{plan: plan.tipo}"
                  class="ch-plan-cta"
-                 [class.ch-plan-cta--primary]="plan.tipo === 'PROFESIONAL'"
-                 [class.ch-plan-cta--ghost]="plan.tipo === 'EMPRENDEDOR'">
-                Empezar gratis
+                 [class.ch-plan-cta--primary]="plan.tipo?.toUpperCase() === 'PROFESIONAL'"
+                 [class.ch-plan-cta--ghost]="plan.tipo?.toUpperCase() === 'EMPRENDEDOR'">
+                Elegir plan →
               </a>
             </div>
           }
@@ -244,10 +245,10 @@
       <h2 class="ch-cta-title">Empezá hoy</h2>
       <p class="ch-cta-desc">Usá tu código de activación y tenés tu barbería online en menos de 5 minutos.</p>
       <div class="ch-cta-actions">
-        <a routerLink="/registro" class="ch-btn-primary ch-btn-lg">
+        <button class="ch-btn-primary ch-btn-lg" (click)="scrollToPlanes()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-          Crear mi barbería
-        </a>
+          Elegir mi plan
+        </button>
         <a routerLink="/barberia-demo" class="ch-btn-ghost">Ver la demo →</a>
       </div>
     </div>

@@ -55,7 +55,7 @@
 
       </div>
 
-      <p class="gateway-footer">¿Ya registraste tu negocio? Ingresá en <span class="link-gold">tudominio.com/<em>tu-slug</em>/login</span></p>
+      <p class="gateway-footer">¿Ya registraste tu negocio? La URL de tu panel llegó con tu código de activación.</p>
     </div>
   </div>
 
@@ -117,6 +117,9 @@
 
         @if (credencialesDemoCargadas) {
           <p class="demo-hint">Cargamos las credenciales de prueba del panel de admin. Solo tocá <strong>Ingresar al panel</strong>.</p>
+        }
+        @if (credencialesDemoBarbeoCargadas) {
+          <p class="demo-hint">Cargamos las credenciales del barbero demo. Solo tocá <strong>Ingresar al panel</strong>.</p>
         }
 
         <div class="form-group">
