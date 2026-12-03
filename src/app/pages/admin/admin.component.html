@@ -2285,10 +2285,18 @@
   <div class="modal-custom" role="dialog" aria-modal="true" (keydown.escape)="mostrarModalBarberoDemo = false">
     <div class="modal-content-custom mbd-modal" (click)="$event.stopPropagation()">
 
-      <div class="modal-header-custom">
-        <h5 class="modal-title-custom">¿Qué barbero querés ver?</h5>
-        <button class="btn-close-modal" type="button" (click)="mostrarModalBarberoDemo = false" aria-label="Cerrar">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <div class="modal-header-custom mbd-header">
+        <div class="mbd-header-left">
+          <div class="mbd-header-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h5 class="mbd-title">Seleccioná un barbero</h5>
+            <p class="mbd-subtitle">Verás su agenda completa</p>
+          </div>
+        </div>
+        <button class="btn-close-custom" type="button" (click)="mostrarModalBarberoDemo = false" aria-label="Cerrar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
@@ -2302,9 +2310,7 @@
             }
             <div class="mbd-opt-info">
               <span class="mbd-opt-name">{{ b.nombre }}</span>
-              @if (b.especialidad) {
-                <span class="mbd-opt-esp">{{ b.especialidad }}</span>
-              }
+              <span class="mbd-opt-esp">{{ b.especialidad || 'Barbero' }}</span>
             </div>
             <svg class="mbd-opt-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
@@ -2314,7 +2320,10 @@
         }
       </div>
 
-      <p class="mbd-nota">Verás la agenda desde la vista del barbero seleccionado.</p>
+      <div class="mbd-footer">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Accedés con las credenciales del barbero seleccionado
+      </div>
 
     </div>
   </div>
