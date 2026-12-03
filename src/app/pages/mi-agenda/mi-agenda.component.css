@@ -253,6 +253,17 @@
 }
 .mpa-footer-btn:hover { border-color: var(--border-gold); color: var(--gold-light); background: rgba(219,175,82,.07); }
 .mpa-footer-btn--exit:hover { border-color: rgba(255,95,95,0.4); color: var(--danger); background: rgba(255,95,95,0.07); }
+.mpa-footer-btn--back-admin {
+  flex: 1;
+  border-color: rgba(255,255,255,.12);
+  color: var(--text-secondary, #aaa);
+  font-size: 12px;
+}
+.mpa-footer-btn--back-admin:hover {
+  border-color: rgba(255,255,255,.28);
+  color: #e0e0e0;
+  background: rgba(255,255,255,.05);
+}
 .mpa-footer-btn--demo-exit {
   width: 100%;
   flex: none;
