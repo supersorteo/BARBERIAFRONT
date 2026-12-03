@@ -353,7 +353,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   // ── Barberos demo ─────────────────────────────────────────────────────────
   demoBarberos: DemoBarbero[] = [];
   cargandoDemoBarberos = false;
-  demoBarberoForm: { nombre: string; especialidad: string; activo: boolean; foto: string | null } | null = null;
+  demoBarberoForm: { nombre: string; especialidad: string; activo: boolean; foto: string | null; password: string } | null = null;
   demoBarberoFoto: { file: File | null; preview: string; url: string } = { file: null, preview: '', url: '' };
   demoBarberoEditando: DemoBarbero | null = null;
   eliminandoDemoBarberoId: number | null = null;
@@ -672,7 +672,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   }
 
   abrirFormNuevoBarbero(): void {
-    this.demoBarberoForm = { nombre: '', especialidad: '', activo: true, foto: null };
+    this.demoBarberoForm = { nombre: '', especialidad: '', activo: true, foto: null, password: '' };
     this.demoBarberoFoto = { file: null, preview: '', url: '' };
     this.demoBarberoEditando = null;
     this.cdr.detectChanges();
@@ -807,8 +807,12 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
 
   guardarDemoBarbero(): void {
     if (!this.demoBarberoForm) return;
-    const { nombre, especialidad, activo } = this.demoBarberoForm;
+    const { nombre, especialidad, activo, password } = this.demoBarberoForm;
     if (!nombre.trim()) return;
+    if (!this.demoBarberoEditando && (!password || password.length < 8)) {
+      this.alert.error('La contraseña debe tener al menos 8 caracteres');
+      return;
+    }
 
     const proceder = () => {
       const doGuardar = (fotoUrl?: string) => {
@@ -830,12 +834,12 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
             error: () => { this.alert.error('Error al actualizar el barbero'); this.cdr.detectChanges(); }
           });
         } else {
-          this.sa.crearDemoBarbero(nombre.trim(), especialidad, fotoUrl).subscribe({
-            next: () => {
+          this.sa.crearDemoBarbero(nombre.trim(), especialidad, password, fotoUrl).subscribe({
+            next: (res) => {
               this.demoBarberoForm = null;
               this.demoBarberoFoto = { file: null, preview: '', url: '' };
               this.cargarDemoBarberos();
-              this.alert.success('Barbero creado', 'Horario estándar asignado (Mar–Sab 9–20, Dom 10–15).');
+              this.alert.success('Barbero creado', `Usuario: <strong>${res.username}</strong> · Contraseña: <strong>${password}</strong>`);
               this.cdr.detectChanges();
             },
             error: () => { this.alert.error('Error al crear el barbero'); this.cdr.detectChanges(); }

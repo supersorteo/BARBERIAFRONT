@@ -166,6 +166,15 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   private precargarDemoBarbero(): void {
     if (this.tenantSlug !== DEMO_SLUG || this.form.username || this.form.password) return;
+
+    let barberoId: number | null = null;
+    try {
+      const stored = localStorage.getItem('demo_barbero_id');
+      if (stored) { barberoId = parseInt(stored, 10); localStorage.removeItem('demo_barbero_id'); }
+    } catch {}
+
+    if (barberoId === null || isNaN(barberoId)) return;
+
     const aplicar = () => {
       const d = this.credencialesDemoBarbero;
       if (!d || this.form.username || this.form.password || this.tab !== 'barbero') return;
@@ -174,7 +183,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
       this.cdr.detectChanges();
     };
     if (this.credencialesDemoBarbero) { aplicar(); return; }
-    this.auth.getDemoBarberoCredenciales().subscribe({
+    this.auth.getDemoBarberoCredenciales(barberoId).subscribe({
       next: (d) => { this.credencialesDemoBarbero = d; aplicar(); },
       error: () => {}
     });

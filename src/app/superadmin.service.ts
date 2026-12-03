@@ -97,10 +97,10 @@ export class SuperAdminService {
     return this.http.get<DemoBarbero[]>(`${BASE}/tenants/barberia-demo/barberos`);
   }
 
-  crearDemoBarbero(nombre: string, especialidad: string, imagenUrl?: string): Observable<{ id: number; nombre: string }> {
-    const body: Record<string, unknown> = { nombre, especialidad };
+  crearDemoBarbero(nombre: string, especialidad: string, password: string, imagenUrl?: string): Observable<{ id: number; nombre: string; username: string }> {
+    const body: Record<string, unknown> = { nombre, especialidad, password };
     if (imagenUrl) body['imagenUrl'] = imagenUrl;
-    return this.http.post<{ id: number; nombre: string }>(`${BASE}/tenants/barberia-demo/barberos`, body);
+    return this.http.post<{ id: number; nombre: string; username: string }>(`${BASE}/tenants/barberia-demo/barberos`, body);
   }
 
   actualizarDemoBarbero(id: number, datos: Partial<Pick<DemoBarbero, 'nombre' | 'especialidad' | 'activo' | 'foto'>>): Observable<DemoBarbero> {

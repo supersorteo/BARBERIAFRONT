@@ -1223,12 +1223,20 @@
           </label>
         }
         @if (!demoBarberoEditando) {
+          <div class="sa-modal-field">
+            <label class="sa-gen-label">Contraseña inicial <span class="sa-required">*</span></label>
+            <input class="sa-input" type="text" placeholder="Mín. 8 caracteres"
+                   [(ngModel)]="demoBarberoForm.password" autocomplete="off" />
+            <div class="sa-modal-hint" style="margin-top:.4rem">
+              🔑 El usuario se creará como <code>barbero{id}</code> con esta contraseña.
+            </div>
+          </div>
           <div class="sa-modal-hint">ℹ️ Se asignará horario estándar: Mar–Sab 9–20 h, Dom 10–15 h</div>
         }
       </div>
       <div class="sa-modal-footer">
         <button class="sa-modal-cancel" type="button" (click)="cancelarFormBarbero()">Cancelar</button>
-        <button class="sa-btn sa-modal-confirm" type="button" (click)="guardarDemoBarbero()" [disabled]="!demoBarberoForm.nombre.trim() || subiendoDemoBarberoFoto">
+        <button class="sa-btn sa-modal-confirm" type="button" (click)="guardarDemoBarbero()" [disabled]="!demoBarberoForm.nombre.trim() || (!demoBarberoEditando && demoBarberoForm.password.length < 8) || subiendoDemoBarberoFoto">
           @if (subiendoDemoBarberoFoto) { <span class="sa-spinner"></span> Subiendo... }
           @else {
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>

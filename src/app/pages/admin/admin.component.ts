@@ -517,7 +517,10 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
 
   confirmarVerBarberoDemo(barbero: Barbero): void {
     this.mostrarModalBarberoDemo = false;
-    try { localStorage.setItem('login_tab', 'barbero'); } catch {}
+    try {
+      localStorage.setItem('login_tab', 'barbero');
+      localStorage.setItem('demo_barbero_id', String(barbero.id!));
+    } catch {}
     this.auth.logout();
     this.router.navigate(['/barberia-demo/login']);
   }

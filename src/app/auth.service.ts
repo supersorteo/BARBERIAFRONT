@@ -31,9 +31,9 @@ export class AuthService {
     return this.http.get<{ username: string; password: string }>(`${API_V1}/demo/credenciales`);
   }
 
-  /** Credenciales del barbero demo para precargar el tab "Soy barbero" */
-  getDemoBarberoCredenciales(): Observable<{ username: string; password: string }> {
-    return this.http.get<{ username: string; password: string }>(`${API_V1}/demo/barbero-credenciales`);
+  /** Credenciales del barbero demo por ID (nuevo flow multi-barbero) */
+  getDemoBarberoCredenciales(barberoId: number): Observable<{ username: string; password: string }> {
+    return this.http.get<{ username: string; password: string }>(`${API_V1}/demo/barbero-credenciales/${barberoId}`);
   }
 
   guardarToken(token: string) {
