@@ -339,9 +339,16 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
 
   volverAlPanelAdmin() {
     const slug = this.usuario?.tenantId;
-    try { localStorage.setItem('login_tab', 'dueno'); } catch {}
-    this.auth.logout();
-    this.router.navigate([`/${slug}/login`]);
+    this.auth.getDemoCredenciales().subscribe({
+      next: ({ username, password }) => {
+        this.auth.logout();
+        this.auth.login(username, password, slug ?? undefined).subscribe({
+          next: () => this.router.navigate([`/${slug}/admin`]),
+          error: () => this.router.navigate([`/${slug}/login`])
+        });
+      },
+      error: () => this.router.navigate([`/${slug}/login`])
+    });
   }
 
   // ── Sidebar ───────────────────────────────────────────────────
