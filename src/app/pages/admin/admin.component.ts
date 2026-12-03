@@ -576,8 +576,9 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   private pollInterval: ReturnType<typeof setInterval> | null = null;
   private demoBarberoChannel: BroadcastChannel | null = null;
   private onVisibilityChange = () => {
-    if (document.visibilityState === 'visible' && this.tabActiva === 'dashboard') {
-      this.refrescarStatsHoy();
+    if (document.visibilityState === 'visible') {
+      if (this.tabActiva === 'dashboard') this.refrescarStatsHoy();
+      if (this.esDemo) this.cargarBarberos();
     }
   };
 

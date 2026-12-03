@@ -2296,7 +2296,7 @@
         @for (b of barberos; track b.id) {
           <button type="button" class="mbd-barbero-opt" (click)="confirmarVerBarberoDemo(b)">
             @if (b.foto) {
-              <img [src]="b.foto" [alt]="b.nombre" class="mbd-opt-foto">
+              <img [src]="img(b.foto)" [alt]="b.nombre" class="mbd-opt-foto">
             } @else {
               <span class="mbd-opt-avatar">{{ b.nombre.charAt(0).toUpperCase() }}</span>
             }
