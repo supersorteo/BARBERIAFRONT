@@ -1225,11 +1225,19 @@
         @if (!demoBarberoEditando) {
           <div class="sa-modal-field">
             <label class="sa-gen-label">Contraseña inicial <span class="sa-required">*</span></label>
-            <input class="sa-input" type="text" placeholder="Mín. 8 caracteres"
-                   [(ngModel)]="demoBarberoForm.password" autocomplete="off" />
-            <div class="sa-modal-hint" style="margin-top:.4rem">
-              🔑 El usuario se creará como <code>barbero&#123;id&#125;</code> con esta contraseña.
+            <div class="sa-pass-wrap">
+              <input class="sa-input sa-pass-input" #nuevoBarberoPassInput type="password"
+                     [(ngModel)]="demoBarberoForm.password" placeholder="Mín. 8 caracteres" autocomplete="new-password" />
+              <button class="sa-pass-eye-btn" type="button"
+                (click)="nuevoBarberoPassInput.type = nuevoBarberoPassInput.type === 'password' ? 'text' : 'password'">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
             </div>
+            <span class="sa-pass-hint" [class.sa-pass-hint--ok]="demoBarberoForm.password.length >= 8">
+              @if (demoBarberoForm.password.length === 0) { 🔑 Usuario: <code>barbero&#123;id&#125;</code> · mín. 8 caracteres }
+              @else if (demoBarberoForm.password.length < 8) { Faltan {{ 8 - demoBarberoForm.password.length }} caracteres más }
+              @else { ✓ Contraseña válida }
+            </span>
           </div>
           <div class="sa-modal-hint">ℹ️ Se asignará horario estándar: Mar–Sab 9–20 h, Dom 10–15 h</div>
         }
