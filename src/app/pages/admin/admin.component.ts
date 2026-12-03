@@ -509,7 +509,14 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.usuario?.tenantId === 'barberia-demo';
   }
 
+  mostrarModalBarberoDemo = false;
+
   irAgendaBarberoDemo(): void {
+    this.mostrarModalBarberoDemo = true;
+  }
+
+  confirmarVerBarberoDemo(barbero: Barbero): void {
+    this.mostrarModalBarberoDemo = false;
     try { localStorage.setItem('login_tab', 'barbero'); } catch {}
     this.auth.logout();
     this.router.navigate(['/barberia-demo/login']);

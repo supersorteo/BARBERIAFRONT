@@ -829,6 +829,18 @@
   @if (tabActiva === 'barberos') {
     <div class="admin-tab-panel">
 
+      @if (esAdminDemo) {
+        <div class="demo-barbero-banner">
+          <div class="demo-barbero-text">
+            <span class="demo-barbero-title">¿Querés ver cómo funciona el panel del barbero?</span>
+            <span class="demo-barbero-sub">Probá la vista de agenda desde el rol de un barbero.</span>
+          </div>
+          <button class="demo-barbero-btn" type="button" (click)="irAgendaBarberoDemo()">
+            Ver agenda →
+          </button>
+        </div>
+      }
+
       <div class="action-bar mb-4">
         <div>
           <h3 class="section-title">Equipo de barberos</h3>
@@ -2263,6 +2275,47 @@
           🔑 Guardar contraseña
         </button>
       </div>
+    </div>
+  </div>
+}
+
+<!-- ─── MODAL: Ver agenda de un barbero (solo demo) ─── -->
+@if (mostrarModalBarberoDemo) {
+  <div class="modal-backdrop-custom" (click)="mostrarModalBarberoDemo = false"></div>
+  <div class="modal-custom" role="dialog" aria-modal="true" (keydown.escape)="mostrarModalBarberoDemo = false">
+    <div class="modal-content-custom mbd-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header-custom">
+        <h5 class="modal-title-custom">¿Qué barbero querés ver?</h5>
+        <button class="btn-close-modal" type="button" (click)="mostrarModalBarberoDemo = false" aria-label="Cerrar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="mbd-list">
+        @for (b of barberos; track b.id) {
+          <button type="button" class="mbd-barbero-opt" (click)="confirmarVerBarberoDemo(b)">
+            @if (b.foto) {
+              <img [src]="b.foto" [alt]="b.nombre" class="mbd-opt-foto">
+            } @else {
+              <span class="mbd-opt-avatar">{{ b.nombre.charAt(0).toUpperCase() }}</span>
+            }
+            <div class="mbd-opt-info">
+              <span class="mbd-opt-name">{{ b.nombre }}</span>
+              @if (b.especialidad) {
+                <span class="mbd-opt-esp">{{ b.especialidad }}</span>
+              }
+            </div>
+            <svg class="mbd-opt-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        }
+        @if (barberos.length === 0) {
+          <p class="mbd-empty">No hay barberos activos en esta demo.</p>
+        }
+      </div>
+
+      <p class="mbd-nota">Verás la agenda desde la vista del barbero seleccionado.</p>
+
     </div>
   </div>
 }
