@@ -839,6 +839,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
               this.demoBarberoForm = null;
               this.demoBarberoFoto = { file: null, preview: '', url: '' };
               this.cargarDemoBarberos();
+              try { new BroadcastChannel('demo-barberos').postMessage('updated'); } catch {}
               this.alert.success('Barbero creado', `Usuario: <strong>${res.username}</strong> · Contraseña: <strong>${password}</strong>`);
               this.cdr.detectChanges();
             },
@@ -884,6 +885,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
         next: () => {
           this.demoBarberos = this.demoBarberos.filter(x => x.id !== b.id);
           this.eliminandoDemoBarberoId = null;
+          try { new BroadcastChannel('demo-barberos').postMessage('updated'); } catch {}
           this.alert.success('Barbero eliminado');
           this.cdr.detectChanges();
         },

@@ -574,6 +574,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private pollInterval: ReturnType<typeof setInterval> | null = null;
+  private demoBarberoChannel: BroadcastChannel | null = null;
   private onVisibilityChange = () => {
     if (document.visibilityState === 'visible' && this.tabActiva === 'dashboard') {
       this.refrescarStatsHoy();
@@ -588,11 +589,17 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     }, 60_000);
     document.addEventListener('visibilitychange', this.onVisibilityChange);
+    if (this.esDemo && typeof BroadcastChannel !== 'undefined') {
+      this.demoBarberoChannel = new BroadcastChannel('demo-barberos');
+      this.demoBarberoChannel.onmessage = () => { this.cargarBarberos(); };
+    }
   }
 
   private detenerPolling() {
     if (this.pollInterval) { clearInterval(this.pollInterval); this.pollInterval = null; }
     document.removeEventListener('visibilitychange', this.onVisibilityChange);
+    this.demoBarberoChannel?.close();
+    this.demoBarberoChannel = null;
   }
 
   ngOnDestroy(): void {
