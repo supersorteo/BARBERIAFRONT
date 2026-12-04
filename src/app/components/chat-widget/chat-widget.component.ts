@@ -1,6 +1,7 @@
 import { Component, ChangeDetectorRef, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ChatService } from '../../chat.service';
 import { AuthService } from '../../auth.service';
 import { TenantContextService } from '../../tenant-context.service';
@@ -36,8 +37,17 @@ export class ChatWidgetComponent {
     private chatService: ChatService,
     private cdr: ChangeDetectorRef,
     private authService: AuthService,
-    private tenantCtx: TenantContextService
+    private tenantCtx: TenantContextService,
+    private sanitizer: DomSanitizer
   ) {}
+
+  formatMensaje(texto: string): SafeHtml {
+    const html = texto
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/\n/g, '<br>');
+    return this.sanitizer.bypassSecurityTrustHtml(html);
+  }
 
   toggle() {
     this.abierto = !this.abierto;

@@ -299,6 +299,9 @@
 .btn-submit:active:not(:disabled) { transform: translateY(0); }
 .btn-submit:disabled { cursor: not-allowed; opacity: .55; }
 
+.terminos-check { display: flex; align-items: flex-start; gap: 10px; font-size: 0.84rem; color: rgba(255,255,255,0.65); cursor: pointer; margin-bottom: 4px; }
+.terminos-check input[type="checkbox"] { margin-top: 2px; accent-color: #c9a84c; cursor: pointer; flex-shrink: 0; }
+.terminos-check .link-gold { color: #c9a84c; }
 .footer-note { color: #3e3c5a; font-size: .78rem; margin: .75rem 0 0; text-align: center; }
 
 /* ── SUCCESS ─────────────────────────────────────────────────────── */

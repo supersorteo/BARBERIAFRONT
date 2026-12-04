@@ -36,7 +36,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   set tabActiva(v: typeof this._tabActiva) {
     this._tabActiva = v;
     if (v === 'agente' && !this.agenteContextoOriginal) this.cargarContextoAgente();
-    if (v === 'barberos') this.cargarUsuarios();
+    if (v === 'barberos') { this.cargarUsuarios(); this.cargarTurnosHoy(); }
     if (v === 'turnos') this.cargarTurnos();
     if (v === 'clientes') this.cargarClientes();
     if (v === 'bloqueos') this.cargarBloqueos();
@@ -616,6 +616,17 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   cargarOnboarding() {
+    if (this.esDemo) {
+      if (!sessionStorage.getItem('corteo-demo-tour')) {
+        setTimeout(() => {
+          this.onboarding.iniciarTour(
+            () => { sessionStorage.setItem('corteo-demo-tour', '1'); },
+            this.buildSetTab()
+          );
+        }, 600);
+      }
+      return;
+    }
     this.onboarding.getStatus().subscribe({
       next: s => {
         if (!s.tourVisto) {
@@ -1523,9 +1534,6 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
     this.barberoExpandidoId = barberoId;
-    if (!this.cargandoTurnosHoy && this.turnosHoy.length === 0) {
-      this.cargarTurnosHoy();
-    }
   }
 
   cargarTurnosHoy() {

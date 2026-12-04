@@ -21,6 +21,11 @@ interface PlanPrecio {
 export class CorteoHomeComponent implements OnInit {
   scrolled = false;
   precios = signal<PlanPrecio[]>([]);
+  faqAbierto: number | null = null;
+
+  toggleFaq(i: number): void {
+    this.faqAbierto = this.faqAbierto === i ? null : i;
+  }
 
   constructor(private http: HttpClient, private router: Router) {}
 
@@ -31,6 +36,10 @@ export class CorteoHomeComponent implements OnInit {
     } else {
       this.router.navigate(['/'], { fragment: 'planes' });
     }
+  }
+
+  irARegistro(): void {
+    this.router.navigate(['/registro']);
   }
 
   ngOnInit(): void {

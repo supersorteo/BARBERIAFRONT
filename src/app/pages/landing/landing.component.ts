@@ -738,12 +738,12 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
       next: t => {
         const b = this.barberos.find(x => x.id === t.barberoId);
         this.turnoConfirmadoData = {
-          paciente:     t.paciente,
-          telefono:     t.telefono || '',
-          fecha:        t.fecha,
-          hora:         t.hora,
-          barberoNombre: b?.nombre || '',
-          servicio:     t.servicio || ''
+          paciente:      t.paciente      || this.reservaForm.paciente,
+          telefono:      t.telefono      || '',
+          fecha:         t.fecha         || this.reservaForm.fecha,
+          hora:          t.hora          || this.reservaForm.hora,
+          barberoNombre: b?.nombre       || '',
+          servicio:      t.servicio      || this.reservaForm.servicio
         };
         this.reservaForm = { paciente: '', servicio: '', fecha: '', hora: '', barberoId: '' };
         this.telefonoLocal = '';

@@ -1,0 +1,11 @@
+.tc-page { min-height: 100vh; background: #0a0a0a; color: rgba(255,255,255,0.88); }
+.tc-nav { padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.tc-back { color: #c9a84c; text-decoration: none; font-size: 0.9rem; }
+.tc-back:hover { text-decoration: underline; }
+.tc-main { padding: 48px 24px 80px; max-width: 760px; margin: 0 auto; }
+h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 4px; }
+.tc-updated { color: rgba(255,255,255,0.45); font-size: 0.84rem; margin-bottom: 40px; }
+section { margin-bottom: 32px; }
+h2 { font-size: 1.1rem; font-weight: 600; color: #c9a84c; margin-bottom: 10px; }
+p { font-size: 0.92rem; line-height: 1.7; color: rgba(255,255,255,0.75); margin-bottom: 10px; }
+code { background: rgba(201,168,76,0.1); border-radius: 4px; padding: 1px 5px; font-size: 0.85em; color: #c9a84c; }

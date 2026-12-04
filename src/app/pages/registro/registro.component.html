@@ -8,7 +8,7 @@
         <img class="brand-logo" src="/logos/logo-white.webp" alt="Corteo">
       </div>
 
-      <h2 class="left-title">Tu barbería<br><em>online</em><br>en 60 segundos</h2>
+      <h2 class="left-title">Tu barbería<br><em>online</em><br>en 5 minutos</h2>
       <p class="left-sub">Reservas 24/7, agente IA incluido y panel de control completo para vos y tu equipo.</p>
 
       <ul class="feature-list">
@@ -138,6 +138,18 @@
             </div>
 
             <div class="form-group">
+              <label for="reg-email">Email de contacto</label>
+              <div class="input-row">
+                <span class="input-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <input id="reg-email" type="email" [(ngModel)]="form.email"
+                  placeholder="Ej: juan@mibarberia.com" autocomplete="email">
+              </div>
+              <span class="field-hint">Para notificaciones del servicio</span>
+            </div>
+
+            <div class="form-group">
               <label for="reg-user">Usuario del panel</label>
               <div class="input-row">
                 <span class="input-icon">
@@ -205,6 +217,11 @@
           @if (error) {
             <div class="form-error" role="alert">{{ error }}</div>
           }
+
+          <label class="terminos-check">
+            <input type="checkbox" [(ngModel)]="aceptaTerminos">
+            <span>Acepto los <a routerLink="/terminos" target="_blank" class="link-gold">Términos y Condiciones</a></span>
+          </label>
 
           <button class="btn-submit" type="button" (click)="onClickRegistrar()" [disabled]="loading">
             @if (!loading) { <span>Registrar mi negocio →</span> }

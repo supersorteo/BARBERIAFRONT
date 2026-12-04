@@ -60,8 +60,7 @@ export class OnboardingService {
       stageRadius: 10,
       allowClose: false,
       onDestroyed: () => {
-        this.marcarTourVisto().subscribe();
-        onFinish?.();
+        onFinish ? onFinish() : this.marcarTourVisto().subscribe();
       },
       steps: [
         {

@@ -477,6 +477,20 @@
   color: var(--text-inverse);
 }
 
+/* ─── FAQ ───────────────────────────────────────────────────────── */
+.ch-faq-section { padding: 80px 0 60px; background: var(--bg-alt, #0e0e0e); }
+.ch-faq-title { font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 40px; color: var(--text); }
+.ch-faq-group-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold, #c9a84c); font-weight: 600; margin: 28px 0 8px; }
+.ch-faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); cursor: pointer; user-select: none; }
+.ch-faq-q { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; font-size: 0.95rem; font-weight: 500; color: var(--text); gap: 12px; }
+.ch-faq-arrow { font-size: 1rem; color: var(--gold, #c9a84c); transition: transform 0.2s; flex-shrink: 0; }
+.ch-faq-item.open .ch-faq-arrow { transform: rotate(180deg); }
+.ch-faq-a { font-size: 0.88rem; color: var(--text-muted, rgba(255,255,255,0.65)); line-height: 1.65; padding: 0 0 16px; }
+.ch-faq-a code { background: rgba(201,168,76,0.12); border-radius: 4px; padding: 1px 5px; font-size: 0.85em; color: #c9a84c; }
+.ch-faq-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+.ch-faq-table th, .ch-faq-table td { padding: 7px 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; }
+.ch-faq-table th { background: rgba(201,168,76,0.08); color: #c9a84c; }
+
 /* ─── FOOTER ────────────────────────────────────────────────────── */
 .ch-footer {
   border-top: 1px solid var(--border);

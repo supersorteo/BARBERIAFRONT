@@ -8,7 +8,7 @@
       </a>
       <div class="ch-nav-right">
         <a routerLink="/barberia-demo" class="ch-nav-link">Ver demo</a>
-        <button class="ch-nav-cta" (click)="scrollToPlanes()">Registrá tu negocio</button>
+        <button class="ch-nav-cta" (click)="irARegistro()">Registrá tu negocio</button>
       </div>
     </div>
   </nav>
@@ -40,7 +40,7 @@
 
         <p class="ch-hero-desc">
           Reservas online 24/7, agenda digital para cada barbero y asistente IA incluido.
-          Sin llamadas, sin WhatsApp, sin turnos perdidos.
+          Sin idas y vueltas, sin turnos perdidos.
         </p>
 
         <div class="ch-hero-actions">
@@ -50,7 +50,7 @@
           </a>
         </div>
 
-        <p class="ch-hero-note">Sin tarjeta · Configuración en 5 minutos · Código de activación requerido</p>
+        <p class="ch-hero-note">Configuración en 5 minutos · Código de activación requerido</p>
       </div>
 
       <!-- Columna derecha: floating scene -->
@@ -180,7 +180,7 @@
             <img class="ch-feat-img" src="/icons/feature-multi-barbero-sprite.webp" alt="Múltiples barberos conectados">
           </div>
           <h3 class="ch-feat-title">Multi-barbero</h3>
-          <p class="ch-feat-desc">Agregá todos los barberos que quieras, cada uno con su horario, sus bloqueos y sus turnos separados.</p>
+          <p class="ch-feat-desc">Hasta 15 barberos, cada uno con su horario, sus bloqueos y sus turnos separados.</p>
         </div>
       </div>
     </div>
@@ -251,6 +251,108 @@
         </button>
         <a routerLink="/barberia-demo" class="ch-btn-ghost">Ver la demo →</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FAQ ═════════════════════════════════════════ -->
+  <section id="faq" class="ch-faq-section">
+    <div class="container">
+      <h2 class="ch-faq-title">Preguntas frecuentes</h2>
+
+      <p class="ch-faq-group-label">Precio y activación</p>
+
+      <div class="ch-faq-item" [class.open]="faqAbierto === 0" (click)="toggleFaq(0)">
+        <div class="ch-faq-q"><span>¿Hay período de prueba gratuito?</span><span class="ch-faq-arrow">▾</span></div>
+        @if (faqAbierto === 0) {
+          <div class="ch-faq-a">La demo pública en <strong>corteo-app.vercel.app/barberia-demo</strong> es gratuita y permanente: podés probar el sistema completo sin límite de tiempo. Para abrir <em>tu propia barbería</em> con tu nombre, tu dominio y tu configuración, necesitás un código de activación.</div>
+        }
+      </div>
+
+      <div class="ch-faq-item" [class.open]="faqAbierto === 1" (click)="toggleFaq(1)">
+        <div class="ch-faq-q"><span>¿Cómo consigo el código de activación?</span><span class="ch-faq-arrow">▾</span></div>
+        @if (faqAbierto === 1) {
+          <div class="ch-faq-a">Escribinos por Instagram o WhatsApp para coordinar la activación. Te explicamos los planes disponibles y el método de pago. Una vez que abonás, recibís el código de activación para configurar tu barbería.</div>
+        }
+      </div>
+
+      <div class="ch-faq-item" [class.open]="faqAbierto === 2" (click)="toggleFaq(2)">
+        <div class="ch-faq-q"><span>¿Cuál es la diferencia entre los planes?</span><span class="ch-faq-arrow">▾</span></div>
+        @if (faqAbierto === 2) {
+          <div class="ch-faq-a">
+            <table class="ch-faq-table">
+              <thead><tr><th>Característica</th><th>Básico</th><th>Profesional</th></tr></thead>
+              <tbody>
+                <tr><td>Barberos</td><td>Hasta 6</td><td>Hasta 15</td></tr>
+                <tr><td>Servicios</td><td>Hasta 10</td><td>Ilimitados</td></tr>
+                <tr><td>Asistente IA (Pelusín)</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Dashboard de rendimiento</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Galería de fotos</td><td>✓</td><td>✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+
+      <div class="ch-faq-item" [class.open]="faqAbierto === 3" (click)="toggleFaq(3)">
+        <div class="ch-faq-q"><span>¿Se renueva automáticamente?</span><span class="ch-faq-arrow">▾</span></div>
+        @if (faqAbierto === 3) {
+          <div class="ch-faq-a">No. Cada período de acceso se activa con un código de pago único. No hay cobros automáticos ni suscripciones que se renueven sin que vos lo decidas.</div>
+        }
+      </div>
+
+      <p class="ch-faq-group-label">Funcionamiento</p>
+
+      <div class="ch-faq-item" [class.open]="faqAbierto === 4" (click)="toggleFaq(4)">
+        <div class="ch-faq-q"><span>¿El cliente necesita instalar algo?</span><span class="ch-faq-arrow">▾</span></div>
+        @if (faqAbierto === 4) {
+          <div class="ch-faq-a">No. Corteo es una página web. Tus clientes reservan desde el celular o la computadora con solo abrir el link, sin descargar ninguna app ni registrarse.</div>
+        }
+      </div>
+
+      <div class="ch-faq-item" [class.open]="faqAbierto === 5" (click)="toggleFaq(5)">
+        <div class="ch-faq-q"><span>¿Cómo cancela o reprograma el cliente?</span><span class="ch-faq-arrow">▾</span></div>
+        @if (faqAbierto === 5) {
+          <div class="ch-faq-a">Por ahora, el cliente se comunica con la barbería por WhatsApp o teléfono para cancelar o cambiar el horario. El admin cancela o reasigna el turno desde el panel en segundos.</div>
+        }
+      </div>
+
+      <div class="ch-faq-item" [class.open]="faqAbierto === 6" (click)="toggleFaq(6)">
+        <div class="ch-faq-q"><span>¿Sirve para peluquerías y otros rubros?</span><span class="ch-faq-arrow">▾</span></div>
+        @if (faqAbierto === 6) {
+          <div class="ch-faq-a">Sí. Aunque el diseño está pensado para barberías, el sistema funciona para cualquier negocio con turnos: peluquerías, estéticas, consultorios, estudios de tatuaje y más. Podés personalizar los servicios, los barberos/profesionales y el nombre del negocio.</div>
+        }
+      </div>
+
+      <div class="ch-faq-item" [class.open]="faqAbierto === 7" (click)="toggleFaq(7)">
+        <div class="ch-faq-q"><span>¿Puedo usar mi propio dominio?</span><span class="ch-faq-arrow">▾</span></div>
+        @if (faqAbierto === 7) {
+          <div class="ch-faq-a">Por ahora la URL de cada barbería es <code>corteo-app.vercel.app/tu-negocio</code>. El soporte de dominio propio es una mejora planificada.</div>
+        }
+      </div>
+
+      <p class="ch-faq-group-label">Confianza y soporte</p>
+
+      <div class="ch-faq-item" [class.open]="faqAbierto === 8" (click)="toggleFaq(8)">
+        <div class="ch-faq-q"><span>¿Quiénes están detrás de Corteo?</span><span class="ch-faq-arrow">▾</span></div>
+        @if (faqAbierto === 8) {
+          <div class="ch-faq-a">Corteo es un proyecto independiente desarrollado en Uruguay por un equipo pequeño con experiencia en desarrollo de software. Nació para resolver el problema real de la gestión de turnos en barberías locales.</div>
+        }
+      </div>
+
+      <div class="ch-faq-item" [class.open]="faqAbierto === 9" (click)="toggleFaq(9)">
+        <div class="ch-faq-q"><span>¿Qué pasa si el sistema falla?</span><span class="ch-faq-arrow">▾</span></div>
+        @if (faqAbierto === 9) {
+          <div class="ch-faq-a">La plataforma corre en infraestructura en la nube con alta disponibilidad. Ante cualquier problema, podés contactarnos por Instagram o WhatsApp y lo resolvemos a la brevedad.</div>
+        }
+      </div>
+
+      <div class="ch-faq-item" [class.open]="faqAbierto === 10" (click)="toggleFaq(10)">
+        <div class="ch-faq-q"><span>¿Qué pasa con mis datos si cancelo?</span><span class="ch-faq-arrow">▾</span></div>
+        @if (faqAbierto === 10) {
+          <div class="ch-faq-a">Tus datos (clientes, turnos, configuración) quedan guardados durante 30 días después de que vence tu acceso. Si decidís volver, los recuperás tal cual. Pasado ese plazo, se eliminan definitivamente.</div>
+        }
+      </div>
+
     </div>
   </section>
 

@@ -32,7 +32,7 @@
                 <img src="/icons/pelusin-avatar-optimizado.webp" class="pelusin-mini-img" alt="">
               </div>
             }
-            <p style="white-space:pre-line;margin:0">{{ msg.texto }}</p>
+            <p style="white-space:pre-line;margin:0" [innerHTML]="formatMensaje(msg.texto)"></p>
             <span class="hora">{{ msg.hora }}</span>
           </div>
         }

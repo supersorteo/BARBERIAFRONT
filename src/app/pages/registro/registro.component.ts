@@ -28,7 +28,8 @@ export class RegistroComponent implements OnInit {
   vista: 'plan' | 'form' | 'exito' = 'plan';
   planPreseleccionado: 'EMPRENDEDOR' | 'PROFESIONAL' | null = null;
   readonly FEATURES_PLAN = FEATURES_PLAN;
-  form = { nombreNegocio: '', adminNombre: '', username: '', password: '', confirmar: '', codigoInvitacion: '' };
+  form = { nombreNegocio: '', adminNombre: '', email: '', username: '', password: '', confirmar: '', codigoInvitacion: '' };
+  aceptaTerminos = false;
   slugPreview = '';
   loading = false;
   error = '';
@@ -167,17 +168,21 @@ export class RegistroComponent implements OnInit {
   }
 
   private validarSinCodigo(): string | null {
-    const { nombreNegocio, adminNombre, username, password, confirmar } = this.form;
+    const { nombreNegocio, adminNombre, email, username, password, confirmar } = this.form;
     if (!nombreNegocio.trim() || nombreNegocio.length < 2 || nombreNegocio.length > 60)
       return 'El nombre del negocio debe tener entre 2 y 60 caracteres.';
     if (!adminNombre.trim() || adminNombre.length < 2 || adminNombre.length > 60)
       return 'Tu nombre debe tener entre 2 y 60 caracteres.';
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return 'Ingresá un email válido.';
     if (!username || username.length < 3 || username.length > 30 || !/^[a-zA-Z0-9._-]+$/.test(username))
       return 'El usuario debe tener 3-30 caracteres (letras, números, puntos, guiones, underscore).';
     if (!password || password.length < 8)
       return 'La contraseña debe tener al menos 8 caracteres.';
     if (password !== confirmar)
       return 'Las contraseñas no coinciden.';
+    if (!this.aceptaTerminos)
+      return 'Debés aceptar los Términos y Condiciones para continuar.';
     return null;
   }
 
@@ -215,6 +220,7 @@ export class RegistroComponent implements OnInit {
     this.http.post<RegistroResponse>(this.apiUrl, {
       nombreNegocio:    this.form.nombreNegocio,
       adminNombre:      this.form.adminNombre,
+      email:            this.form.email,
       username:         this.form.username,
       password:         this.form.password,
       codigoInvitacion: this.form.codigoInvitacion
