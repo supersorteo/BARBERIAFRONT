@@ -1111,6 +1111,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
             const idx = this.demoGaleria.findIndex(x => x.id === updated.id);
             if (idx >= 0) this.demoGaleria[idx] = updated;
             this.cancelarFormGaleria();
+            this.negocio.notificarCambioGaleria();
             this.alert.success('Galería actualizada');
             this.cdr.detectChanges();
           },
@@ -1121,6 +1122,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
           next: nueva => {
             this.demoGaleria = [...this.demoGaleria, nueva];
             this.cancelarFormGaleria();
+            this.negocio.notificarCambioGaleria();
             this.alert.success('Imagen agregada a la galería');
             this.cdr.detectChanges();
           },
@@ -1154,6 +1156,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
         next: () => {
           this.demoGaleria = this.demoGaleria.filter(x => x.id !== g.id);
           this.eliminandoDemoGaleriaId = null;
+          this.negocio.notificarCambioGaleria();
           this.alert.success('Imagen eliminada');
           this.cdr.detectChanges();
         },

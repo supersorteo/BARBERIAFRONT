@@ -2,7 +2,7 @@ import { Component, OnInit, AfterViewInit, OnDestroy, ChangeDetectorRef, NgZone 
 import { gsap } from 'gsap';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { forkJoin, tap } from 'rxjs';
 import {
   NegocioService, Servicio, Turno, Barbero, HorarioBarbero, BloqueoHorario, Galeria, DashboardHoy, DashboardRango, ClienteResumen, SlotDisponible, UsuarioAdmin, NegocioConfig, Categoria
@@ -13,6 +13,7 @@ import { OnboardingService } from '../../onboarding.service';
 import { PhoneValidatorService } from '../../services/phone-validator.service';
 import { AdminAgendaComponent } from './agenda/admin-agenda.component';
 import { DEMO_SLUG } from '../../demo-credenciales';
+import { TenantContextService } from '../../tenant-context.service';
 
 interface FotoSlot { file: File | null; preview: string; url: string; }
 
@@ -388,10 +389,12 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     private auth: AuthService,
     private router: Router,
+    private route: ActivatedRoute,
     private zone: NgZone,
     private alert: AlertService,
     private onboarding: OnboardingService,
-    private phoneValidator: PhoneValidatorService
+    private phoneValidator: PhoneValidatorService,
+    private tenantCtx: TenantContextService
   ) {}
 
   sidebarCollapsed = false;
@@ -560,6 +563,8 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit() {
+    const slug = this.route.snapshot.paramMap.get('slug');
+    if (slug) this.tenantCtx.setSlug(slug);
     this.usuario = this.auth.getUser();
     this.phoneValidator.loadCodes();
     this.cargarOnboarding();

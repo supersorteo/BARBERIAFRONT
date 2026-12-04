@@ -6,6 +6,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { ActivacionModalComponent } from '../../components/activacion-modal/activacion-modal.component';
 import { AuthService } from '../../auth.service';
+import { TenantContextService } from '../../tenant-context.service';
 import { BORRADOR_REGISTRO_KEY, CODIGO_PAGO_KEY, ESPERANDO_CODIGO_KEY } from '../../pago.service';
 import { FEATURES_PLAN, etiquetaPlan } from '../../pagos-opciones';
 import type { PlanTipo } from '../../pago.service';
@@ -43,13 +44,49 @@ export class RegistroComponent implements OnInit {
 
   private readonly apiUrl = environment.apiBase.replace('/api/v1', '') + '/api/registro';
 
+  tocado: Record<string, boolean> = {};
+
+  marcarTocado(campo: string): void { this.tocado[campo] = true; }
+
+  errorCampo(campo: string): string | null {
+    if (!this.tocado[campo]) return null;
+    switch (campo) {
+      case 'nombreNegocio': {
+        const v = this.form.nombreNegocio.trim();
+        return !v || v.length < 2 || v.length > 60 ? 'Entre 2 y 60 caracteres.' : null;
+      }
+      case 'adminNombre': {
+        const v = this.form.adminNombre.trim();
+        return !v || v.length < 2 || v.length > 60 ? 'Entre 2 y 60 caracteres.' : null;
+      }
+      case 'email': {
+        const v = this.form.email.trim();
+        return !v || !/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(v)
+          ? 'Email inválido (ej: juan@gmail.com).' : null;
+      }
+      case 'username': {
+        const v = this.form.username;
+        return !v || v.length < 3 || v.length > 30 || !/^[a-zA-Z0-9._-]+$/.test(v)
+          ? '3-30 caracteres: letras, números, . _ -' : null;
+      }
+      case 'password':
+        return !this.form.password || this.form.password.length < 8
+          ? 'Mínimo 8 caracteres.' : null;
+      case 'confirmar':
+        return this.form.password && this.form.confirmar && this.form.password !== this.form.confirmar
+          ? 'Las contraseñas no coinciden.' : null;
+      default: return null;
+    }
+  }
+
   constructor(
     private http: HttpClient,
     private router: Router,
     private route: ActivatedRoute,
     private location: Location,
     private cdr: ChangeDetectorRef,
-    private auth: AuthService
+    private auth: AuthService,
+    private tenantCtx: TenantContextService
   ) {
     this.restaurarPagoYBorrador();
   }
@@ -173,8 +210,8 @@ export class RegistroComponent implements OnInit {
       return 'El nombre del negocio debe tener entre 2 y 60 caracteres.';
     if (!adminNombre.trim() || adminNombre.length < 2 || adminNombre.length > 60)
       return 'Tu nombre debe tener entre 2 y 60 caracteres.';
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      return 'Ingresá un email válido.';
+    if (!email.trim() || !/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(email.trim()))
+      return 'Ingresá un email válido (ej: juan@gmail.com).';
     if (!username || username.length < 3 || username.length > 30 || !/^[a-zA-Z0-9._-]+$/.test(username))
       return 'El usuario debe tener 3-30 caracteres (letras, números, puntos, guiones, underscore).';
     if (!password || password.length < 8)
@@ -193,8 +230,13 @@ export class RegistroComponent implements OnInit {
   }
 
   onClickRegistrar(): void {
+    ['nombreNegocio', 'adminNombre', 'email', 'username', 'password', 'confirmar']
+      .forEach(f => this.tocado[f] = true);
     const err = this.validarSinCodigo();
-    if (err) { this.error = err; return; }
+    if (err) {
+      this.error = !this.aceptaTerminos ? err : '';
+      return;
+    }
     this.error = '';
     this.mostrarModalActivacion = true;
   }
@@ -256,12 +298,24 @@ export class RegistroComponent implements OnInit {
   }
 
   irAMiBarberia(): void {
+    if (this.loading) return;
     const slug = this.resultado!.slug;
-    this.auth.logout();
-    try { localStorage.setItem('lastRegisteredSlug', slug); } catch {}
-    this.router.navigate(['/', slug, 'login'], {
-      replaceUrl: true,
-      state: { registroUsername: this.form.username }
+    this.loading = true;
+    this.cdr.detectChanges();
+    this.auth.login(this.form.username, this.form.password, slug).subscribe({
+      next: () => {
+        this.limpiarPago();
+        this.tenantCtx.setSlug(slug);
+        this.router.navigate(['/', slug, 'admin'], { replaceUrl: true });
+      },
+      error: () => {
+        this.auth.logout();
+        try { localStorage.setItem('lastRegisteredSlug', slug); } catch {}
+        this.router.navigate(['/', slug, 'login'], {
+          replaceUrl: true,
+          state: { registroUsername: this.form.username }
+        });
+      }
     });
   }
 

@@ -261,6 +261,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   slugActual = '';
   private barberosSub?: Subscription;
+  private galeriaSub?: Subscription;
   tenantInactivo = false;
   tenantNoExiste = false;
 
@@ -314,6 +315,9 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     });
     this.barberosSub = this.negocio.barberosCambio$.subscribe(() => {
       this.negocio.getBarberos().subscribe({ next: b => { this.barberos = b; this.cdr.detectChanges(); } });
+    });
+    this.galeriaSub = this.negocio.galeriaCambio$.subscribe(() => {
+      this.negocio.getGaleria().subscribe({ next: g => { this.galeria = g; this.cdr.detectChanges(); } });
     });
     // Imagen de fondo por defecto: rotación entre 10 imágenes basada en el slug
     const HERO_BG_DEFAULTS = [
@@ -379,6 +383,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     clearInterval(this.welcomeCarouselTimer);
     document.body.style.overflow = '';
     this.barberosSub?.unsubscribe();
+    this.galeriaSub?.unsubscribe();
   }
 
   // ── Demo welcome carousel ────────────────────────────────────────

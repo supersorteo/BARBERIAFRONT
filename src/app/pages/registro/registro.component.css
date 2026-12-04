@@ -573,6 +573,15 @@
   .plan-cards { grid-template-columns: 1fr; }
 }
 
+/* ── FIELD ERROR ─────────────────────────────────────────────── */
+.field-error {
+  color: #e05252;
+  font-size: 0.72rem;
+  margin-top: 4px;
+  display: block;
+  padding-left: 2px;
+}
+
 /* ── PAGO OK ─────────────────────────────────────────────────── */
 .pago-ok {
   background: rgba(60, 190, 110, .1);

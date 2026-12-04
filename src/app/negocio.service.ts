@@ -183,17 +183,27 @@ export class NegocioService {
   readonly barberosCambio$ = this._barberosCambio$.asObservable();
   private bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('corteo-barberos') : null;
 
+  private readonly _galeriaCambio$ = new Subject<void>();
+  readonly galeriaCambio$ = this._galeriaCambio$.asObservable();
+  private bcGaleria = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('corteo-galeria') : null;
+
   get tenantId(): string {
     return this.tenantCtx.resolve(this.auth.getUser()?.tenantId);
   }
 
   constructor(private http: HttpClient, private auth: AuthService, private tenantCtx: TenantContextService, private ngZone: NgZone) {
     if (this.bc) this.bc.onmessage = () => this.ngZone.run(() => this._barberosCambio$.next());
+    if (this.bcGaleria) this.bcGaleria.onmessage = () => this.ngZone.run(() => this._galeriaCambio$.next());
   }
 
   notificarCambioBarberos(): void {
     this._barberosCambio$.next();
     this.bc?.postMessage('refresh');
+  }
+
+  notificarCambioGaleria(): void {
+    this._galeriaCambio$.next();
+    this.bcGaleria?.postMessage('refresh');
   }
 
   // Servicios
