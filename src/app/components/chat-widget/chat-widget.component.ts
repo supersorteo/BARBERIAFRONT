@@ -42,7 +42,12 @@ export class ChatWidgetComponent {
   ) {}
 
   formatMensaje(texto: string): SafeHtml {
-    const html = texto
+    const escaped = texto
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+    const html = escaped
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.*?)\*/g, '<em>$1</em>')
       .replace(/\n/g, '<br>');
