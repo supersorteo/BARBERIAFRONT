@@ -32,9 +32,6 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   errorCodigo = '';
   planPrecios: PlanPrecio[] = [];
   tasasCambio: TasaCambio | null = null;
-  tasasForm: { tasaUyu: number; tasaArs: number } | null = null;
-  tasasGuardando = false;
-  tasasActualizando = false;
   eliminandoLegacy = false;
   preciosModal: {
     pais: 'UY' | 'AR' | null;
@@ -42,6 +39,8 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     tasaArs: number;
     planes: { tipo: TipoCodigo; usd: number }[];
     guardando: boolean;
+    tasaActualizando: boolean;
+    tasaError: string | null;
   } | null = null;
   togglingSlug = '';
   cargando = true;
@@ -245,7 +244,10 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
       error: () => {}
     });
 
-    this.cargarTasasCambio();
+    this.sa.getTasasCambio().subscribe({
+      next: (t) => { this.tasasCambio = t; this.cdr.detectChanges(); },
+      error: () => {}
+    });
 
     this.cargarDemoBarberos();
     this.cargarDemoServicios();
@@ -254,65 +256,41 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     this.cargarDemoConfig();
   }
 
-  cargarTasasCambio(): void {
-    this.sa.getTasasCambio().subscribe({
-      next: (t) => {
-        this.tasasCambio = t;
-        this.tasasForm = { tasaUyu: t.tasaUyu, tasaArs: t.tasaArs };
-        this.cdr.detectChanges();
-      },
-      error: () => {}
-    });
-  }
-
-  guardarTasas(): void {
-    if (!this.tasasForm || this.tasasGuardando) return;
-    this.tasasGuardando = true;
-    this.sa.putTasasCambio(this.tasasForm.tasaUyu, this.tasasForm.tasaArs).subscribe({
-      next: () => {
-        this.tasasGuardando = false;
-        this.cargarTasasCambio();
-        this.alert.success('Tasas guardadas', 'Las tasas de cambio fueron actualizadas.');
-        this.cdr.detectChanges();
-      },
-      error: () => {
-        this.tasasGuardando = false;
-        this.alert.error('Error al guardar las tasas');
-        this.cdr.detectChanges();
-      }
-    });
-  }
-
-  actualizarTasasDesdeApi(): void {
-    if (this.tasasActualizando) return;
-    this.tasasActualizando = true;
-    this.sa.actualizarTasasCambioDesdeApi().subscribe({
-      next: (t) => {
-        this.tasasActualizando = false;
-        this.tasasCambio = t;
-        this.tasasForm = { tasaUyu: t.tasaUyu, tasaArs: t.tasaArs };
-        this.alert.success('Tasas actualizadas', `UYU: ${t.tasaUyu.toFixed(2)} · ARS: ${t.tasaArs.toFixed(2)}`);
-        this.cdr.detectChanges();
-      },
-      error: (err) => {
-        this.tasasActualizando = false;
-        this.alert.error('No se pudo obtener tasas', err?.error?.error ?? 'Error al conectar con la API externa');
-        this.cdr.detectChanges();
-      }
-    });
-  }
-
   abrirPreciosModal(): void {
-    const tasaUyu = this.tasasCambio?.tasaUyu ?? (this.planPrecios[0]?.precioUsd > 0 ? +(this.planPrecios[0].precioUyu / this.planPrecios[0].precioUsd).toFixed(2) : 40);
-    const tasaArs = this.tasasCambio?.tasaArs ?? (this.planPrecios[0]?.precioUsd > 0 ? +(this.planPrecios[0].precioArs / this.planPrecios[0].precioUsd).toFixed(2) : 1500);
+    const tasaUyu = this.tasasCambio?.tasaUyu ?? 0;
+    const tasaArs = this.tasasCambio?.tasaArs ?? 0;
     this.preciosModal = {
       pais: null,
       tasaUyu,
       tasaArs,
       planes: this.planPrecios.map(p => ({ tipo: p.tipo as TipoCodigo, usd: p.precioUsd })),
-      guardando: false
+      guardando: false,
+      tasaActualizando: false,
+      tasaError: null
     };
     this.cdr.detectChanges();
+  }
+
+  actualizarTasaEnModal(): void {
+    if (!this.preciosModal || this.preciosModal.tasaActualizando) return;
+    this.preciosModal.tasaActualizando = true;
+    this.preciosModal.tasaError = null;
+    this.sa.actualizarTasasCambioDesdeApi().subscribe({
+      next: (t) => {
+        if (!this.preciosModal) return;
+        this.preciosModal.tasaActualizando = false;
+        if (t.tasaUyu) this.preciosModal.tasaUyu = t.tasaUyu;
+        if (t.tasaArs) this.preciosModal.tasaArs = t.tasaArs;
+        this.tasasCambio = t;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        if (!this.preciosModal) return;
+        this.preciosModal.tasaActualizando = false;
+        this.preciosModal.tasaError = 'No se pudo obtener la tasa desde la API. Ingresala manualmente.';
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   cerrarPreciosModal(): void {
@@ -365,6 +343,14 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
         this.preciosModal = null;
         this.cdr.detectChanges();
         this.alert.success('Precios actualizados', 'Los 2 planes fueron actualizados correctamente.');
+        if (tasaUyu > 0 && tasaArs > 0) {
+          this.sa.putTasasCambio(tasaUyu, tasaArs).subscribe({
+            next: () => {
+              this.tasasCambio = { tasaUyu, tasaArs, actualizadoEn: new Date().toISOString() };
+            },
+            error: () => {}
+          });
+        }
       },
       error: () => {
         if (this.preciosModal) this.preciosModal.guardando = false;
