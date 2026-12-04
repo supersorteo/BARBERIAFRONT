@@ -312,6 +312,49 @@
       }
     </section>
 
+    <!-- Tasas de cambio -->
+    <section class="sa-card sa-card--tasas">
+      <div class="sa-card-header">
+        <span class="sa-card-icon">💱</span>
+        <div>
+          <div class="sa-card-title">Tasas de cambio</div>
+          <div class="sa-card-sub">Se usan al calcular precios locales al editar planes</div>
+        </div>
+      </div>
+
+      @if (tasasForm) {
+        <div class="sa-tasas-grid">
+          <div class="sa-tasas-field">
+            <label class="sa-gen-label">UYU / USD</label>
+            <input class="sa-input sa-input--small" type="number" min="1" step="0.01"
+                   [(ngModel)]="tasasForm.tasaUyu" />
+          </div>
+          <div class="sa-tasas-field">
+            <label class="sa-gen-label">ARS / USD</label>
+            <input class="sa-input sa-input--small" type="number" min="1" step="0.01"
+                   [(ngModel)]="tasasForm.tasaArs" />
+          </div>
+        </div>
+        @if (tasasCambio?.actualizadoEn) {
+          <p class="sa-tasas-fecha">Última actualización: {{ tasasCambio!.actualizadoEn | date:'dd/MM/yyyy HH:mm' }}</p>
+        }
+        <div class="sa-tasas-actions">
+          <button class="sa-btn sa-btn--ghost" type="button"
+                  [disabled]="tasasActualizando"
+                  (click)="actualizarTasasDesdeApi()">
+            @if (tasasActualizando) { Actualizando... } @else { 🔄 Actualizar desde API }
+          </button>
+          <button class="sa-btn sa-btn--primary" type="button"
+                  [disabled]="tasasGuardando"
+                  (click)="guardarTasas()">
+            @if (tasasGuardando) { Guardando... } @else { Guardar manual }
+          </button>
+        </div>
+      } @else {
+        <div class="sa-empty">Cargando tasas...</div>
+      }
+    </section>
+
       </div>
     }
 

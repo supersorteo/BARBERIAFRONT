@@ -255,6 +255,12 @@
   padding: .5rem .8rem;
 }
 .ac-resumen-sep { opacity: .5; }
+.ac-cambiar-plan-btn {
+  background: none; border: none; cursor: pointer;
+  color: #c9a84c; font-size: .75rem; font-weight: 600;
+  margin-left: auto; opacity: .8; padding: 0 2px; text-decoration: underline;
+}
+.ac-cambiar-plan-btn:hover { opacity: 1; }
 
 .ac-metodo {
   align-items: center;

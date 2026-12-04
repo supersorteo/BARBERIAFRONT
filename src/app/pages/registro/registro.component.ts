@@ -56,11 +56,17 @@ export class RegistroComponent implements OnInit {
   ngOnInit(): void {
     const plan = this.route.snapshot.queryParams['plan'] as string | undefined;
     if (plan) {
-      const upper = plan.toUpperCase();
-      if (upper === 'EMPRENDEDOR' || upper === 'PROFESIONAL') {
-        this.planPreseleccionado = upper as 'EMPRENDEDOR' | 'PROFESIONAL';
+      const stripped = plan.toUpperCase().replace('PLAN_', '');
+      if (stripped === 'EMPRENDEDOR' || stripped === 'PROFESIONAL') {
+        this.planPreseleccionado = stripped as 'EMPRENDEDOR' | 'PROFESIONAL';
+        this.vista = 'form';
       }
     }
+  }
+
+  get planInicialParaModal(): string | null {
+    if (!this.planPreseleccionado) return null;
+    return this.planPreseleccionado === 'EMPRENDEDOR' ? 'PLAN_EMPRENDEDOR' : 'PLAN_PROFESIONAL';
   }
 
   get nombrePlanSeleccionado(): string {

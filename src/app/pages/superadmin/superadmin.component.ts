@@ -3,7 +3,7 @@ import { forkJoin, Subject, takeUntil } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { SuperAdminService, TenantResumen, Resumen, CodigoItem, PlanPrecio, TipoCodigo, DemoBarbero, DemoServicio, DemoGaleria, DemoCategoria, DemoConfig } from '../../superadmin.service';
+import { SuperAdminService, TenantResumen, Resumen, CodigoItem, PlanPrecio, TipoCodigo, DemoBarbero, DemoServicio, DemoGaleria, DemoCategoria, DemoConfig, TasaCambio } from '../../superadmin.service';
 import { AuthService } from '../../auth.service';
 import { AlertService } from '../../shared/alert.service';
 import { SuperAdminDeactivatable } from '../../guards/superadmin-deactivate.guard';
@@ -31,6 +31,10 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   mensajeCodigo = '';
   errorCodigo = '';
   planPrecios: PlanPrecio[] = [];
+  tasasCambio: TasaCambio | null = null;
+  tasasForm: { tasaUyu: number; tasaArs: number } | null = null;
+  tasasGuardando = false;
+  tasasActualizando = false;
   eliminandoLegacy = false;
   preciosModal: {
     pais: 'UY' | 'AR' | null;
@@ -241,6 +245,8 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
       error: () => {}
     });
 
+    this.cargarTasasCambio();
+
     this.cargarDemoBarberos();
     this.cargarDemoServicios();
     this.cargarDemoGaleria();
@@ -248,10 +254,57 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     this.cargarDemoConfig();
   }
 
+  cargarTasasCambio(): void {
+    this.sa.getTasasCambio().subscribe({
+      next: (t) => {
+        this.tasasCambio = t;
+        this.tasasForm = { tasaUyu: t.tasaUyu, tasaArs: t.tasaArs };
+        this.cdr.detectChanges();
+      },
+      error: () => {}
+    });
+  }
+
+  guardarTasas(): void {
+    if (!this.tasasForm || this.tasasGuardando) return;
+    this.tasasGuardando = true;
+    this.sa.putTasasCambio(this.tasasForm.tasaUyu, this.tasasForm.tasaArs).subscribe({
+      next: () => {
+        this.tasasGuardando = false;
+        this.cargarTasasCambio();
+        this.alert.success('Tasas guardadas', 'Las tasas de cambio fueron actualizadas.');
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.tasasGuardando = false;
+        this.alert.error('Error al guardar las tasas');
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  actualizarTasasDesdeApi(): void {
+    if (this.tasasActualizando) return;
+    this.tasasActualizando = true;
+    this.sa.actualizarTasasCambioDesdeApi().subscribe({
+      next: (t) => {
+        this.tasasActualizando = false;
+        this.tasasCambio = t;
+        this.tasasForm = { tasaUyu: t.tasaUyu, tasaArs: t.tasaArs };
+        this.alert.success('Tasas actualizadas', `UYU: ${t.tasaUyu.toFixed(2)} · ARS: ${t.tasaArs.toFixed(2)}`);
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        this.tasasActualizando = false;
+        this.alert.error('No se pudo obtener tasas', err?.error?.error ?? 'Error al conectar con la API externa');
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
   abrirPreciosModal(): void {
-    const base = this.planPrecios.find(p => p.precioUsd > 0) ?? this.planPrecios[0];
-    const tasaUyu = base?.precioUsd > 0 ? +(base.precioUyu / base.precioUsd).toFixed(2) : 40;
-    const tasaArs = base?.precioUsd > 0 ? +(base.precioArs / base.precioUsd).toFixed(2) : 1500;
+    const tasaUyu = this.tasasCambio?.tasaUyu ?? (this.planPrecios[0]?.precioUsd > 0 ? +(this.planPrecios[0].precioUyu / this.planPrecios[0].precioUsd).toFixed(2) : 40);
+    const tasaArs = this.tasasCambio?.tasaArs ?? (this.planPrecios[0]?.precioUsd > 0 ? +(this.planPrecios[0].precioArs / this.planPrecios[0].precioUsd).toFixed(2) : 1500);
     this.preciosModal = {
       pais: null,
       tasaUyu,

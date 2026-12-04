@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../environments/environment';
 
 const BASE = environment.apiBase.replace('/api/v1', '') + '/api/superadmin';
+const BASE_V1 = environment.apiBase.replace('/api/v1', '') + '/api/v1';
 
 export interface TenantResumen { slug: string; nombre: string; activo: boolean; adminUsername: string; fechaRegistro: string | null; fechaVencimientoSuscripcion: string | null; }
 export interface DemoBarbero { id: number; nombre: string; especialidad: string | null; foto: string | null; activo: boolean; horarios: { diaSemana: number; horaInicio: string; horaFin: string }[]; }
@@ -14,6 +15,7 @@ export interface Resumen { totalTenants: number; tenantActivos: number; totalAdm
 export type TipoCodigo = 'PLAN_EMPRENDEDOR' | 'PLAN_PROFESIONAL';
 export interface CodigoItem { codigo: string; tipo: TipoCodigo | null; usado: boolean; usadoPorUsername: string | null; usadoAt: string | null; fechaVencimiento: string | null; creadoAt: string; }
 export interface PlanPrecio { tipo: TipoCodigo; precioUsd: number; precioUyu: number; precioArs: number; }
+export interface TasaCambio { tasaUyu: number; tasaArs: number; actualizadoEn: string; }
 export interface DemoConfig {
   tenantId?: string;
   nombre: string | null;
@@ -175,6 +177,18 @@ export class SuperAdminService {
 
   eliminarDemoCategoria(id: number): Observable<{ eliminado: number }> {
     return this.http.delete<{ eliminado: number }>(`${BASE}/tenants/barberia-demo/categorias/${id}`);
+  }
+
+  getTasasCambio(): Observable<TasaCambio> {
+    return this.http.get<TasaCambio>(`${BASE_V1}/tasas-cambio`);
+  }
+
+  putTasasCambio(tasaUyu: number, tasaArs: number): Observable<void> {
+    return this.http.put<void>(`${BASE_V1}/superadmin/tasas-cambio`, { tasaUyu, tasaArs });
+  }
+
+  actualizarTasasCambioDesdeApi(): Observable<TasaCambio> {
+    return this.http.post<TasaCambio>(`${BASE_V1}/superadmin/tasas-cambio/actualizar`, {});
   }
 
   getDemoConfig(): Observable<DemoConfig> {

@@ -27,6 +27,7 @@ export class ActivacionModalComponent implements OnInit {
   @Output() solicitoPorWhatsapp = new EventEmitter<void>();
   @Input() codigoInicial = '';
   @Input() pasoInicial: 'pais' | 'codigo' = 'pais';
+  @Input() planInicial: string | null = null;
   @ViewChild('tituloPaso') private tituloPaso?: ElementRef<HTMLElement>;
 
   readonly paises = PAISES;
@@ -52,11 +53,18 @@ export class ActivacionModalComponent implements OnInit {
 
   constructor(private pagos: PagoService, private cdr: ChangeDetectorRef) {}
 
+  get tienePlanPreseleccionado(): boolean {
+    return !!this.planInicial;
+  }
+
   ngOnInit(): void {
     if (this.codigoInicial) this.codigo = this.codigoInicial;
     if (this.pasoInicial === 'codigo') {
       this.paso = 'codigo';
       this.vieneDeWhatsapp = !this.codigoInicial;
+    }
+    if (this.planInicial) {
+      this.plan = this.planInicial as PlanTipo;
     }
     this.cargarPrecios();
   }
@@ -161,14 +169,23 @@ export class ActivacionModalComponent implements OnInit {
   }
 
   siguiente(): void {
-    if (this.paso === 'pais' && this.pais) this.irA('plan');
-    else if (this.paso === 'plan' && this.plan && this.precioLocalTexto) this.irA('pago');
+    if (this.paso === 'pais' && this.pais) {
+      if (this.tienePlanPreseleccionado && this.plan) this.irA('pago');
+      else this.irA('plan');
+    } else if (this.paso === 'plan' && this.plan && this.precioLocalTexto) this.irA('pago');
   }
 
   atras(): void {
     if (this.paso === 'plan') this.irA('pais');
-    else if (this.paso === 'pago') this.irA('plan');
+    else if (this.paso === 'pago') {
+      if (this.tienePlanPreseleccionado) this.irA('pais');
+      else this.irA('plan');
+    }
     else if (this.paso === 'codigo') this.irA(this.pasoAnterior);
+  }
+
+  cambiarPlan(): void {
+    this.irA('plan');
   }
 
   irACodigo(): void {

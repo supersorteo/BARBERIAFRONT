@@ -2836,3 +2836,14 @@
   font-size: 0.68rem;
   padding: 1px 6px;
 }
+
+/* Tasas de cambio */
+.sa-card--tasas { margin-top: 1rem; }
+.sa-tasas-grid { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.sa-tasas-field { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 140px; }
+.sa-input--small { width: 100%; max-width: 180px; }
+.sa-tasas-fecha { font-size: 0.72rem; color: #888; margin: 0 0 0.75rem; }
+.sa-tasas-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.sa-btn--ghost { background: transparent; border: 1px solid rgba(201,168,76,0.4); color: #c9a84c; }
+.sa-btn--ghost:hover:not(:disabled) { background: rgba(201,168,76,0.08); }
+.sa-btn--primary { background: linear-gradient(115deg, #d4a93e, #b88a2a); color: #000; }

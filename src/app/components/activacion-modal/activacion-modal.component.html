@@ -95,6 +95,9 @@
               <span>{{ pais.bandera }} {{ pais.nombre }}</span>
               <span class="ac-resumen-sep">·</span>
               <span>Plan {{ etiquetaPlanElegido }}</span>
+              @if (tienePlanPreseleccionado) {
+                <button class="ac-cambiar-plan-btn" type="button" (click)="cambiarPlan()">Cambiar plan</button>
+              }
             </div>
           }
 

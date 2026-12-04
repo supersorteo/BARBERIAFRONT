@@ -196,18 +196,18 @@
         </div>
         <div class="ch-planes-grid">
           @for (plan of precios(); track plan.tipo) {
-            <div class="ch-plan-card" [class.ch-plan-popular]="plan.tipo === 'PROFESIONAL'">
-              @if (plan.tipo?.toUpperCase() === 'PROFESIONAL') {
+            <div class="ch-plan-card" [class.ch-plan-popular]="plan.tipo?.includes('PROFESIONAL')">
+              @if (plan.tipo?.includes('PROFESIONAL')) {
                 <span class="ch-plan-badge">Más popular</span>
               }
-              <h3 class="ch-plan-nombre">{{ plan.tipo?.toUpperCase() === 'EMPRENDEDOR' ? 'Emprendedor' : 'Profesional' }}</h3>
+              <h3 class="ch-plan-nombre">{{ plan.tipo?.includes('EMPRENDEDOR') ? 'Emprendedor' : 'Profesional' }}</h3>
               <div class="ch-plan-precio">
                 <span class="ch-plan-usd">${{ plan.precioUsd }}</span>
                 <span class="ch-plan-moneda">USD/mes</span>
               </div>
               <p class="ch-plan-alt">${{ plan.precioUyu | number:'1.0-0' }} UYU · ${{ plan.precioArs | number:'1.0-0' }} ARS</p>
               <ul class="ch-plan-features">
-                @if (plan.tipo?.toUpperCase() === 'EMPRENDEDOR') {
+                @if (plan.tipo?.includes('EMPRENDEDOR')) {
                   <li>Hasta 6 barberos</li>
                   <li>Hasta 12 servicios</li>
                   <li>Hasta 10 fotos en galería</li>
@@ -223,8 +223,8 @@
               <a routerLink="/registro"
                  [queryParams]="{plan: plan.tipo}"
                  class="ch-plan-cta"
-                 [class.ch-plan-cta--primary]="plan.tipo?.toUpperCase() === 'PROFESIONAL'"
-                 [class.ch-plan-cta--ghost]="plan.tipo?.toUpperCase() === 'EMPRENDEDOR'">
+                 [class.ch-plan-cta--primary]="plan.tipo?.includes('PROFESIONAL')"
+                 [class.ch-plan-cta--ghost]="plan.tipo?.includes('EMPRENDEDOR')">
                 Elegir plan →
               </a>
             </div>
