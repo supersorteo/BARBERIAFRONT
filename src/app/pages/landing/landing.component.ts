@@ -377,6 +377,8 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
+  encodeDireccion(dir: string): string { return encodeURIComponent(dir); }
+
   ngOnDestroy() {
     ScrollTrigger.getAll().forEach(t => t.kill());
     clearInterval(this.carouselTimer);

@@ -76,6 +76,8 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   clienteExpandido: string | null = null;
   historialCliente: Turno[] = [];
   cargandoHistorial = false;
+  notaClienteEditando = '';
+  guardandoNota = false;
 
   // Turnos
   turnos: Turno[] = [];
@@ -926,14 +928,32 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.clienteExpandido === nombre) {
       this.clienteExpandido = null;
       this.historialCliente = [];
+      this.notaClienteEditando = '';
       return;
     }
     this.clienteExpandido = nombre;
     this.historialCliente = [];
+    this.notaClienteEditando = '';
     this.cargandoHistorial = true;
-    this.negocio.getHistorialCliente(nombre).subscribe({
-      next: t => { this.historialCliente = t; this.cargandoHistorial = false; this.cdr.detectChanges(); },
-      error: () => { this.cargandoHistorial = false; }
+    forkJoin({
+      historial: this.negocio.getHistorialCliente(nombre),
+      nota: this.negocio.getNotasCliente(nombre)
+    }).subscribe({
+      next: ({ historial, nota }) => {
+        this.historialCliente = historial;
+        this.notaClienteEditando = nota.notas;
+        this.cargandoHistorial = false;
+        this.cdr.detectChanges();
+      },
+      error: () => { this.cargandoHistorial = false; this.cdr.detectChanges(); }
+    });
+  }
+
+  guardarNotaCliente(nombre: string): void {
+    this.guardandoNota = true;
+    this.negocio.guardarNotasCliente(nombre, this.notaClienteEditando).subscribe({
+      next: () => { this.guardandoNota = false; this.cdr.detectChanges(); },
+      error: () => { this.guardandoNota = false; this.cdr.detectChanges(); }
     });
   }
 

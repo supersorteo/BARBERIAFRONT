@@ -135,6 +135,7 @@ export interface ClienteResumen {
   nombre: string;
   telefono: string;
   totalVisitas: number;
+  notas?: string;
   ultimaVisita: string;
 }
 
@@ -433,6 +434,12 @@ export class NegocioService {
   }
   getHistorialCliente(nombre: string): Observable<Turno[]> {
     return this.http.get<Turno[]>(`${this.base}/clientes/${this.tenantId}/${encodeURIComponent(nombre)}/historial`);
+  }
+  getNotasCliente(nombre: string): Observable<{ notas: string }> {
+    return this.http.get<{ notas: string }>(`${this.base}/clientes/${this.tenantId}/${encodeURIComponent(nombre)}/notas`);
+  }
+  guardarNotasCliente(nombre: string, notas: string): Observable<void> {
+    return this.http.put<void>(`${this.base}/clientes/${this.tenantId}/${encodeURIComponent(nombre)}/notas`, { notas });
   }
 
   // Dashboard admin

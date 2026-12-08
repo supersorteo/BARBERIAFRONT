@@ -694,6 +694,15 @@
                       </tbody>
                     </table>
                   }
+                  <div class="cliente-nota-section">
+                    <label class="nota-label">Notas internas</label>
+                    <textarea class="nota-textarea" [(ngModel)]="notaClienteEditando"
+                      rows="3" placeholder="Preferencias, alergias, observaciones..."></textarea>
+                    <button class="btn-guardar-nota" (click)="guardarNotaCliente(clienteExpandido!)"
+                      [disabled]="guardandoNota">
+                      @if (guardandoNota) { <span class="spinner-xs"></span> } @else { Guardar nota }
+                    </button>
+                  </div>
                 </div>
               }
             </div>
