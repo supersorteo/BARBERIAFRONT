@@ -127,10 +127,10 @@
       <!-- Ubicación -->
       @if (config.direccion) {
         <li class="nav-sb-item">
-          <button class="nav-ubicacion-btn" (click)="abrirModalMapa(); navOpen=false">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <a (click)="abrirModalMapa(); navOpen=false" style="cursor:pointer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             Ubicación
-          </button>
+          </a>
         </li>
       }
       <!-- CTA reserva -->
@@ -140,14 +140,6 @@
           Reservar turno
         </button>
       </li>
-      @if (panelAcceso.tipo === 'panel') {
-        <li class="nav-sb-item nav-sb-item-admin">
-          <a [routerLink]="panelAcceso.ruta" class="admin-link" (click)="navOpen=false">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            {{ panelAcceso.label }}
-          </a>
-        </li>
-      }
       <!-- Barber art image -->
       <li class="nav-sb-art" aria-hidden="true">
         <img src="images/admin-barber-sidebar.webp" alt="" width="300" height="400" loading="lazy" decoding="async">

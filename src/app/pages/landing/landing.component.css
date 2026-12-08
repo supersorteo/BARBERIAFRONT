@@ -276,19 +276,6 @@
   transform: translateY(-1px);
 }
 .nav-sb-reservar-btn svg { color: #0c0d0e; display: block; }
-/* Botón Ubicación (navbar) */
-.nav-ubicacion-btn {
-  display: flex; align-items: center; gap: 5px;
-  background: transparent;
-  border: 1px solid rgba(196,148,32,.4);
-  border-radius: 6px;
-  color: var(--gold-light, #c9a03a);
-  cursor: pointer; font-size: .82rem; font-weight: 600;
-  padding: 5px 11px; letter-spacing: .01em;
-  transition: background .2s, border-color .2s;
-  white-space: nowrap;
-}
-.nav-ubicacion-btn:hover { background: rgba(196,148,32,.12); border-color: rgba(196,148,32,.7); }
 .nav-close { display: none; }
 .nav-overlay { display: none; }
 /* En desktop: nav-sb-item es li normal de navbar, sin íconos */
