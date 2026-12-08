@@ -200,7 +200,7 @@
           }
         </span>
         @if (mostrarLinkReactivacion) {
-          <a [href]="'/' + usuario?.tenantId" class="strip-link-renovar">Renovar suscripción →</a>
+          <button class="strip-link-renovar" type="button" (click)="abrirModalReactivacion()">Renovar suscripción →</button>
         }
         @if (zonaVencimiento === 'amarillo') {
           <button class="strip-dismiss" (click)="dismissStrip()" aria-label="Cerrar aviso">×</button>
@@ -2366,6 +2366,69 @@
         Accedés con las credenciales del barbero seleccionado
       </div>
 
+    </div>
+  </div>
+}
+
+<!-- ─── MODAL: Renovar suscripción ─── -->
+@if (modalReactivacionAbierto) {
+  <div class="modal-activacion-backdrop" (click)="cerrarModalReactivacion()">
+    <div class="modal-activacion modal-reactivacion" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <button class="modal-close-x" type="button" (click)="cerrarModalReactivacion()" aria-label="Cerrar">×</button>
+      <h2>Renovar suscripción</h2>
+
+      @if (!opcionPagoElegida) {
+        <p class="reac-desc">Elegí cómo querés pagar para continuar:</p>
+        <div class="reac-opciones">
+          <button class="reac-opcion" type="button" (click)="opcionPagoElegida='online'">
+            <span class="reac-icon">💳</span>
+            <span>Pago online</span>
+            <small>Próximamente</small>
+          </button>
+          <button class="reac-opcion" type="button" (click)="opcionPagoElegida='whatsapp'">
+            <span class="reac-icon">💬</span>
+            <span>WhatsApp / Transferencia</span>
+            <small>Disponible ahora</small>
+          </button>
+        </div>
+      }
+
+      @if (opcionPagoElegida === 'online') {
+        <div class="reac-paso">
+          <p>El pago online estará disponible pronto.<br>Por ahora, coordiná por WhatsApp.</p>
+          <button class="btn-link-reac" type="button" (click)="opcionPagoElegida=''">← Volver</button>
+        </div>
+      }
+
+      @if (opcionPagoElegida === 'whatsapp') {
+        <div class="reac-paso">
+          <p>Escribinos y coordinamos el pago. Te enviamos el código de renovación.</p>
+          <a [href]="waReactivacionUrl()" target="_blank" rel="noopener noreferrer" class="btn-wa-reac">
+            Escribir por WhatsApp →
+          </a>
+          <div class="reac-codigo-section">
+            <label class="reac-codigo-label">¿Ya tenés tu código?</label>
+            <input type="text" class="reac-codigo-input"
+              [(ngModel)]="codigoReactivacion"
+              placeholder="8 caracteres"
+              maxlength="8"
+              (input)="codigoReactivacion=$any($event.target).value.toUpperCase()">
+            @if (errorReactivacion) {
+              <span class="field-error">{{ errorReactivacion }}</span>
+            }
+            <button class="btn-activar-codigo" type="button"
+              (click)="activarReactivacion()"
+              [disabled]="activandoReactivacion || codigoReactivacion.length < 8">
+              @if (activandoReactivacion) {
+                <span class="spinner-xs"></span>
+              } @else {
+                Activar código
+              }
+            </button>
+          </div>
+          <button class="btn-link-reac" type="button" (click)="opcionPagoElegida=''">← Volver</button>
+        </div>
+      }
     </div>
   </div>
 }

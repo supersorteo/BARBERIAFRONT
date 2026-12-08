@@ -2924,3 +2924,68 @@
   line-height: 1;
 }
 .strip-dismiss:hover { opacity: 1; }
+.strip-link-renovar {
+  background: none; border: none; cursor: pointer;
+  color: inherit; font: inherit; text-decoration: underline;
+  padding: 0; white-space: nowrap;
+}
+
+/* ── Modal renovar suscripción ──────────────────────────────────── */
+.modal-activacion-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.72);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999; padding: 20px;
+  animation: fadeInBackdropAdm .2s ease;
+}
+.modal-activacion {
+  background: #141414; border: 1px solid #2a2a2a; border-radius: 16px;
+  padding: 32px 28px; width: 100%; max-width: 380px; position: relative;
+  animation: slideUpModalAdm .22s ease;
+}
+.modal-activacion h2 { color: #fff; font-size: 1.3rem; margin: 0 0 20px; text-align: center; }
+.modal-close-x {
+  position: absolute; top: 12px; right: 14px;
+  background: none; border: none; color: #888; font-size: 1.4rem;
+  cursor: pointer; line-height: 1; padding: 4px 8px;
+}
+.modal-close-x:hover { color: #fff; }
+.modal-reactivacion { max-width: 420px; }
+.reac-desc { color: #ccc; text-align: center; margin-bottom: 20px; }
+.reac-opciones { display: flex; gap: 12px; margin-bottom: 8px; }
+.reac-opcion {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  gap: 6px; padding: 18px 12px; background: #1e1e1e; border: 1px solid #333;
+  border-radius: 12px; color: #fff; cursor: pointer; transition: border-color .2s, background .2s;
+  font-size: .9rem;
+}
+.reac-opcion:hover { border-color: var(--color-primario, #c9a84c); background: #232323; }
+.reac-opcion .reac-icon { font-size: 1.6rem; }
+.reac-opcion small { color: #888; font-size: .75rem; }
+.reac-paso { display: flex; flex-direction: column; gap: 14px; }
+.reac-paso p { color: #ccc; text-align: center; margin: 0; }
+.btn-wa-reac {
+  display: block; text-align: center; background: #25d366; color: #000;
+  font-weight: 700; padding: 12px; border-radius: 10px; text-decoration: none;
+  transition: background .2s;
+}
+.btn-wa-reac:hover { background: #1db954; }
+.reac-codigo-section { display: flex; flex-direction: column; gap: 8px; }
+.reac-codigo-label { color: #aaa; font-size: .85rem; }
+.reac-codigo-input {
+  background: #1a1a1a; border: 1px solid #333; border-radius: 8px;
+  color: #fff; padding: 10px 14px; font-size: 1rem; text-align: center;
+  letter-spacing: 4px; font-weight: 700; width: 100%; box-sizing: border-box;
+}
+.reac-codigo-input:focus { outline: none; border-color: var(--color-primario, #c9a84c); }
+.btn-activar-codigo {
+  background: var(--color-primario, #c9a84c); color: #000; border: none;
+  border-radius: 10px; padding: 12px; font-weight: 700; cursor: pointer; transition: background .2s;
+  width: 100%;
+}
+.btn-activar-codigo:disabled { background: #555; color: #888; cursor: not-allowed; }
+.btn-link-reac { background: none; border: none; color: #888; cursor: pointer; font-size: .85rem; text-align: center; }
+.btn-link-reac:hover { color: #ccc; }
+.field-error { color: #f87171; font-size: .82rem; }
+@keyframes fadeInBackdropAdm { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUpModalAdm { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+@media (max-width: 480px) { .reac-opciones { flex-direction: column; } }

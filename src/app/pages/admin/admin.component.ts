@@ -95,6 +95,54 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
 
   dismissStrip() { this.stripDismissed = true; }
 
+  // ── Modal renovación suscripción ─────────────────────────────────
+  modalReactivacionAbierto = false;
+  opcionPagoElegida = '';
+  codigoReactivacion = '';
+  errorReactivacion = '';
+  activandoReactivacion = false;
+
+  abrirModalReactivacion(): void {
+    this.modalReactivacionAbierto = true;
+    this.opcionPagoElegida = '';
+    this.codigoReactivacion = '';
+    this.errorReactivacion = '';
+    this.activandoReactivacion = false;
+  }
+
+  cerrarModalReactivacion(): void {
+    this.modalReactivacionAbierto = false;
+    this.opcionPagoElegida = '';
+    this.codigoReactivacion = '';
+    this.errorReactivacion = '';
+    this.activandoReactivacion = false;
+  }
+
+  waReactivacionUrl(): string {
+    const slug = this.usuario?.tenantId ?? '';
+    const nombre = this.negocio.config()?.nombre ?? slug;
+    const msg = encodeURIComponent(
+      `Hola, necesito renovar la suscripción de mi barbería: ${nombre} (${slug})`
+    );
+    return `https://wa.me/59896909509?text=${msg}`;
+  }
+
+  activarReactivacion(): void {
+    if (this.activandoReactivacion) return;
+    const slug = this.usuario?.tenantId;
+    if (!slug) return;
+    this.activandoReactivacion = true;
+    this.errorReactivacion = '';
+    this.negocio.renovarSuscripcion(slug, this.codigoReactivacion).subscribe({
+      next: () => window.location.reload(),
+      error: (e: { error?: { mensaje?: string } }) => {
+        this.errorReactivacion = e.error?.mensaje || 'Código inválido o vencido';
+        this.activandoReactivacion = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
   // Clientes
   clientes: ClienteResumen[] = [];
   clientesFiltro = '';
