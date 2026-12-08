@@ -103,6 +103,12 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   heroBgLoaded = false;
   reservaModalOpen = false;
 
+  // Mapa modal
+  modalMapaAbierto = false;
+  mapaCargado = false;
+  mapaError = false;
+  private leafletMap: any = null;
+
   config: NegocioConfig = {
     nombre: 'El Corte',
     tagline: 'Barbería Premium · Montevideo',
@@ -379,6 +385,58 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   encodeDireccion(dir: string): string { return encodeURIComponent(dir); }
 
+  // ── Mapa modal ───────────────────────────────────────────────────
+  abrirModalMapa(): void {
+    this.modalMapaAbierto = true;
+    this.mapaCargado = false;
+    this.mapaError = false;
+    setTimeout(() => this.inicializarMapa(), 120);
+  }
+
+  cerrarModalMapa(): void {
+    this.modalMapaAbierto = false;
+    if (this.leafletMap) {
+      this.leafletMap.remove();
+      this.leafletMap = null;
+    }
+    this.mapaCargado = false;
+    this.cdr.detectChanges();
+  }
+
+  private async inicializarMapa(): Promise<void> {
+    const dir = this.config?.direccion;
+    if (!dir) { this.mapaError = true; this.cdr.detectChanges(); return; }
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(dir)}&format=json&limit=1`;
+      const res = await fetch(url, { headers: { 'Accept-Language': 'es' } });
+      const data = await res.json();
+      if (!data.length) { this.mapaError = true; this.cdr.detectChanges(); return; }
+      const { lat, lon } = data[0];
+      const container = document.getElementById('landing-mapa-leaflet');
+      if (!container) return;
+      const L = await import('leaflet');
+      this.leafletMap = L.map(container).setView([+lat, +lon], 15);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(this.leafletMap);
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="mapa-pin-custom">📍</div>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 32]
+      });
+      L.marker([+lat, +lon], { icon })
+        .addTo(this.leafletMap)
+        .bindPopup(`<strong>${this.config.nombre}</strong><br>${dir}`)
+        .openPopup();
+      this.mapaCargado = true;
+      this.cdr.detectChanges();
+    } catch {
+      this.mapaError = true;
+      this.cdr.detectChanges();
+    }
+  }
+
   ngOnDestroy() {
     ScrollTrigger.getAll().forEach(t => t.kill());
     clearInterval(this.carouselTimer);
@@ -386,6 +444,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     document.body.style.overflow = '';
     this.barberosSub?.unsubscribe();
     this.galeriaSub?.unsubscribe();
+    if (this.leafletMap) { this.leafletMap.remove(); this.leafletMap = null; }
   }
 
   // ── Demo welcome carousel ────────────────────────────────────────

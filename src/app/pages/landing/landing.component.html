@@ -124,6 +124,15 @@
         </a>
       </li>
       <li class="nav-sb-divider"></li>
+      <!-- Ubicación -->
+      @if (config.direccion) {
+        <li class="nav-sb-item">
+          <button class="nav-ubicacion-btn" (click)="abrirModalMapa(); navOpen=false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Ubicación
+          </button>
+        </li>
+      }
       <!-- CTA reserva -->
       <li class="nav-sb-cta">
         <button class="nav-sb-reservar-btn" (click)="navOpen=false; abrirReservaModal()">
@@ -741,14 +750,7 @@
               <span class="footer-contact-icon">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </span>
-              <div class="footer-addr">
-                <span>{{ config.direccion }}</span>
-                <a class="footer-maps-link"
-                   [href]="'https://www.google.com/maps/search/?api=1&query=' + encodeDireccion(config.direccion)"
-                   target="_blank" rel="noopener noreferrer">
-                  Cómo llegar →
-                </a>
-              </div>
+              <span>{{ config.direccion }}</span>
             </li>
           }
           @if (config.telefono) {
@@ -818,4 +820,40 @@
   <a [routerLink]="panelAcceso.ruta" class="panel-fab-ghost" [title]="panelAcceso.label" [attr.aria-label]="panelAcceso.label">
     <span>🔐</span>
   </a>
+}
+
+<!-- ═══════════════ MODAL MAPA ══════════════════════════════════ -->
+@if (modalMapaAbierto) {
+  <div class="mapa-backdrop" (click)="cerrarModalMapa()" role="presentation">
+    <div class="mapa-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Ubicación de la barbería">
+      <div class="mapa-modal-header">
+        <div class="mapa-modal-info">
+          <div class="mapa-modal-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            {{ config.nombre }}
+          </div>
+          <span class="mapa-modal-addr">{{ config.direccion }}</span>
+        </div>
+        <button class="mapa-close-btn" (click)="cerrarModalMapa()" aria-label="Cerrar mapa">×</button>
+      </div>
+      <div class="mapa-modal-body">
+        @if (mapaError) {
+          <div class="mapa-error">No se pudo encontrar esta dirección en el mapa.</div>
+        } @else if (!mapaCargado) {
+          <div class="mapa-loading">
+            <span class="mapa-loading-spinner"></span>
+            Cargando mapa...
+          </div>
+        }
+        <div id="landing-mapa-leaflet" class="mapa-container" [style.opacity]="mapaCargado ? '1' : '0'"></div>
+      </div>
+      <div class="mapa-modal-footer">
+        <a [href]="'https://www.google.com/maps/search/?api=1&query=' + encodeDireccion(config.direccion)"
+           target="_blank" rel="noopener noreferrer" class="mapa-external-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir en Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
 }

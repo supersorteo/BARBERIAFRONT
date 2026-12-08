@@ -952,8 +952,16 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   guardarNotaCliente(nombre: string): void {
     this.guardandoNota = true;
     this.negocio.guardarNotasCliente(nombre, this.notaClienteEditando).subscribe({
-      next: () => { this.guardandoNota = false; this.cdr.detectChanges(); },
-      error: () => { this.guardandoNota = false; this.cdr.detectChanges(); }
+      next: () => {
+        this.guardandoNota = false;
+        this.alert.success('Nota guardada', '');
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.guardandoNota = false;
+        this.alert.error('Error al guardar', 'Intentá de nuevo.');
+        this.cdr.detectChanges();
+      }
     });
   }
 
