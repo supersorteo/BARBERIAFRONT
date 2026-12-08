@@ -18,6 +18,84 @@
   </div>
 }
 
+@if (tenantVencido) {
+  <div class="tenant-bloqueado-screen">
+    <div class="tb-card">
+      <div class="tb-logo">{{ tenantNombreVencido || 'Corteo' }}</div>
+      <div class="tb-icon-lock">🔒</div>
+      <h1>Suscripción vencida</h1>
+      <p>El período de prueba de esta barbería ha finalizado.</p>
+      <p class="tb-sub">¿Sos el dueño?</p>
+      <button class="btn-reactivar" (click)="abrirModalReactivacion()">Reactivar ahora</button>
+    </div>
+  </div>
+}
+
+@if (modalReactivacionAbierto) {
+  <div class="modal-activacion-backdrop" (click)="cerrarModalReactivacion()">
+    <div class="modal-activacion modal-reactivacion" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <button class="modal-close-x" (click)="cerrarModalReactivacion()" aria-label="Cerrar">×</button>
+      <h2>Reactivar suscripción</h2>
+      @if (tenantNombreVencido) {
+        <p class="reac-negocio">{{ tenantNombreVencido }}</p>
+      }
+
+      @if (!opcionPagoElegida) {
+        <p class="reac-desc">Elegí cómo querés pagar para continuar:</p>
+        <div class="reac-opciones">
+          <button class="reac-opcion" (click)="opcionPagoElegida='online'">
+            <span class="reac-icon">💳</span>
+            <span>Pago online</span>
+            <small>Próximamente</small>
+          </button>
+          <button class="reac-opcion" (click)="opcionPagoElegida='whatsapp'">
+            <span class="reac-icon">💬</span>
+            <span>WhatsApp / Transferencia</span>
+            <small>Disponible ahora</small>
+          </button>
+        </div>
+      }
+
+      @if (opcionPagoElegida === 'online') {
+        <div class="reac-paso">
+          <p>El pago online estará disponible pronto.<br>Por ahora, coordiná por WhatsApp.</p>
+          <button class="btn-link-reac" (click)="opcionPagoElegida=''">← Volver</button>
+        </div>
+      }
+
+      @if (opcionPagoElegida === 'whatsapp') {
+        <div class="reac-paso">
+          <p>Escribinos y coordinamos el pago. Te enviamos el código de reactivación.</p>
+          <a [href]="waReactivacionUrl()" target="_blank" rel="noopener" class="btn-wa-reac">
+            Escribir por WhatsApp →
+          </a>
+          <div class="reac-codigo-section">
+            <label class="reac-codigo-label">¿Ya tenés tu código?</label>
+            <input type="text" class="reac-codigo-input"
+              [(ngModel)]="codigoReactivacion"
+              placeholder="8 caracteres"
+              maxlength="8"
+              (input)="codigoReactivacion=$any($event.target).value.toUpperCase()">
+            @if (errorReactivacion) {
+              <span class="field-error">{{ errorReactivacion }}</span>
+            }
+            <button class="btn-activar-codigo"
+              (click)="activarReactivacion()"
+              [disabled]="activandoReactivacion || codigoReactivacion.length < 8">
+              @if (activandoReactivacion) {
+                <span class="spinner-xs"></span>
+              } @else {
+                Activar código
+              }
+            </button>
+          </div>
+          <button class="btn-link-reac" (click)="opcionPagoElegida=''">← Volver</button>
+        </div>
+      }
+    </div>
+  </div>
+}
+
 @if (slugActual === DEMO_SLUG && welcomeCarouselOpen) {
   <div class="welcome-carousel-backdrop" role="presentation">
     <section class="welcome-carousel" role="dialog" aria-modal="true" aria-labelledby="welcome-carousel-title">

@@ -371,6 +371,57 @@
 }
 .exito-redirect { color: #3e3c5a; font-size: .76rem; margin: .6rem 0 0; text-align: center; }
 
+/* ── BOTÓN WHATSAPP CONTACTO ─────────────────────────────────── */
+.btn-wa-contacto {
+  align-items: center;
+  background: rgba(37,211,102,.1);
+  border: 1px solid rgba(37,211,102,.3);
+  border-radius: 10px;
+  color: #25d366;
+  display: flex;
+  font-size: .88rem;
+  font-weight: 600;
+  gap: .55rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+  padding: .75rem 1.25rem;
+  text-decoration: none;
+  transition: background .18s, border-color .18s;
+  width: 100%;
+}
+.btn-wa-contacto:hover { background: rgba(37,211,102,.18); border-color: rgba(37,211,102,.5); }
+
+/* ── SELECTOR DE PAÍS ────────────────────────────────────────── */
+.reg-pais-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+.reg-pais-opt {
+  align-items: center;
+  background: rgba(255,255,255,.04);
+  border: 1.5px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  color: var(--text-primary, #e8e6f0);
+  cursor: pointer;
+  display: flex;
+  font-size: 1.1rem;
+  font-weight: 600;
+  gap: 1rem;
+  padding: 1.1rem 1.5rem;
+  text-align: left;
+  transition: background .18s, border-color .18s, transform .12s;
+  width: 100%;
+}
+.reg-pais-opt:hover {
+  background: rgba(196,148,32,.1);
+  border-color: rgba(196,148,32,.4);
+  transform: translateY(-1px);
+}
+.reg-pais-bandera { font-size: 2rem; line-height: 1; }
+.reg-pais-nombre  { font-size: 1.1rem; }
+
 /* ── SPINNER ─────────────────────────────────────────────────────── */
 .spinner {
   animation: spin .7s linear infinite;
@@ -580,6 +631,17 @@
   margin-top: 4px;
   display: block;
   padding-left: 2px;
+}
+
+/* ── Aviso prueba gratuita ─────────────────────────────────── */
+.reg-trial-aviso {
+  background: rgba(201, 168, 76, .1);
+  border: 1px solid rgba(201, 168, 76, .3);
+  border-radius: 8px;
+  color: #c9a84c;
+  font-size: .82rem;
+  margin: .5rem 0 1rem;
+  padding: .55rem .85rem;
 }
 
 /* ── PAGO OK ─────────────────────────────────────────────────── */

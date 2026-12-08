@@ -69,6 +69,32 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     { key: 'mes',    label: 'Mes'    },
   ];
 
+  diasHastaVencimiento: number | null = null;
+  diasTotalesPeriodo: number = 14;
+  esTrial: boolean = false;
+  planNombre: string = '';
+  stripDismissed = false;
+
+  get zonaVencimiento(): 'verde' | 'amarillo' | 'naranja' | 'rojo' | null {
+    const d = this.diasHastaVencimiento;
+    if (d === null || d === undefined) return null;
+    if (d > 10) return 'verde';
+    if (d > 3) return 'amarillo';
+    if (d > 0) return 'naranja';
+    return 'rojo'; // 0 = vence hoy
+  }
+
+  get mostrarLinkReactivacion(): boolean {
+    return this.diasHastaVencimiento !== null && this.diasHastaVencimiento <= 7;
+  }
+
+  get pctUsado(): number {
+    if (this.diasHastaVencimiento === null || !this.diasTotalesPeriodo) return 0;
+    return Math.round(((this.diasTotalesPeriodo - this.diasHastaVencimiento) / this.diasTotalesPeriodo) * 100);
+  }
+
+  dismissStrip() { this.stripDismissed = true; }
+
   // Clientes
   clientes: ClienteResumen[] = [];
   clientesFiltro = '';
@@ -324,6 +350,12 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
         );
         this.configForm = { ...this.configForm, ...noVacios };
         this._syncWaLocal();
+        if (c.diasRestantes !== undefined) {
+          this.diasHastaVencimiento = c.diasRestantes;
+          this.diasTotalesPeriodo = c.diasTotalesPeriodo ?? 14;
+          this.esTrial = c.esTrial ?? false;
+          this.planNombre = c.planNombre ?? '';
+        }
         this.cargandoConfig = false;
         this.cdr.detectChanges();
       },

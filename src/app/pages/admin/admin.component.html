@@ -176,6 +176,38 @@
       </div>
     </header>
 
+    @if (diasHastaVencimiento !== null && zonaVencimiento === 'verde') {
+      <div class="plan-chip">
+        <span class="plan-chip__nombre">{{ planNombre }}</span>
+        <span class="plan-chip__dias">{{ diasHastaVencimiento }} días restantes</span>
+        <div class="plan-chip__barra">
+          <div class="plan-chip__progreso" [style.width]="pctUsado + '%'"></div>
+        </div>
+      </div>
+    }
+
+    @if (diasHastaVencimiento !== null && zonaVencimiento !== 'verde' && !stripDismissed) {
+      <div class="suscripcion-strip" [class]="'suscripcion-strip--' + zonaVencimiento">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span>
+          @if (diasHastaVencimiento === 0) {
+            Tu {{ planNombre }} <strong>vence hoy</strong>.
+          } @else {
+            Tu {{ planNombre }} vence en <strong>{{ diasHastaVencimiento }} día{{ diasHastaVencimiento !== 1 ? 's' : '' }}</strong>.
+          }
+        </span>
+        @if (mostrarLinkReactivacion) {
+          <a [href]="'/' + usuario?.tenantId" class="strip-link-renovar">Renovar suscripción →</a>
+        }
+        @if (zonaVencimiento === 'amarillo') {
+          <button class="strip-dismiss" (click)="dismissStrip()" aria-label="Cerrar aviso">×</button>
+        }
+      </div>
+    }
+
     <!-- CONTENT AREA -->
     <div class="admin-content-area">
 

@@ -6,13 +6,13 @@ import { environment } from '../environments/environment';
 const BASE = environment.apiBase.replace('/api/v1', '') + '/api/superadmin';
 const BASE_V1 = environment.apiBase.replace('/api/v1', '') + '/api/v1';
 
-export interface TenantResumen { slug: string; nombre: string; activo: boolean; adminUsername: string; fechaRegistro: string | null; fechaVencimientoSuscripcion: string | null; }
+export interface TenantResumen { slug: string; nombre: string; activo: boolean; adminUsername: string; fechaRegistro: string | null; fechaVencimientoSuscripcion: string | null; planTipo: string | null; }
 export interface DemoBarbero { id: number; nombre: string; especialidad: string | null; foto: string | null; activo: boolean; horarios: { diaSemana: number; horaInicio: string; horaFin: string }[]; }
 export interface DemoServicio { id: number; nombre: string; descripcion: string | null; precio: number; duracionMinutos: number | null; emoji: string | null; categoria: string | null; imagenUrl: string | null; imagenUrl2: string | null; imagenUrl3: string | null; activo: boolean; }
 export interface DemoGaleria { id: number; titulo: string; descripcion: string | null; imagenUrl: string | null; categoria: string | null; servicioId: number | null; activo: boolean; }
 export interface DemoCategoria { id: number; nombre: string; emoji: string | null; imagenUrl: string | null; orden: number; activo: boolean; }
 export interface Resumen { totalTenants: number; tenantActivos: number; totalAdmins: number; codigosDisponibles: number; }
-export type TipoCodigo = 'PLAN_EMPRENDEDOR' | 'PLAN_PROFESIONAL';
+export type TipoCodigo = 'PLAN_TRIAL' | 'PLAN_EMPRENDEDOR' | 'PLAN_PROFESIONAL';
 export interface CodigoItem { codigo: string; tipo: TipoCodigo | null; usado: boolean; usadoPorUsername: string | null; usadoAt: string | null; fechaVencimiento: string | null; creadoAt: string; }
 export interface PlanPrecio { tipo: TipoCodigo; precioUsd: number; precioUyu: number; precioArs: number; }
 export interface TasaCambio { tasaUyu: number; tasaArs: number; actualizadoEn: string; }
@@ -87,8 +87,8 @@ export class SuperAdminService {
     return this.http.patch<{ username: string; password: string }>(`${BASE}/tenants/${slug}/reset-password`, body);
   }
 
-  actualizarSuscripcion(slug: string, fechaInicio: string, tipoPlan: TipoCodigo): Observable<TenantResumen> {
-    return this.http.patch<TenantResumen>(`${BASE}/tenants/${slug}/suscripcion`, { fechaInicio, tipoPlan });
+  actualizarSuscripcion(slug: string, fechaVencimiento: string, tipoPlan: TipoCodigo): Observable<TenantResumen> {
+    return this.http.patch<TenantResumen>(`${BASE}/tenants/${slug}/suscripcion`, { fechaVencimiento, tipoPlan });
   }
 
   resetDemo(): Observable<{ reset: boolean }> {

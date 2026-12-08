@@ -163,6 +163,7 @@
         <div class="sa-gen-field">
           <label class="sa-gen-label">Tipo de plan</label>
           <select class="sa-input sa-select" [(ngModel)]="tipoGeneracion">
+            <option value="PLAN_TRIAL">Prueba gratuita — 14 días (TRL-XXXXX)</option>
             <option value="PLAN_EMPRENDEDOR">Emprendedor (EMP-XXXXX)</option>
             <option value="PLAN_PROFESIONAL">Profesional &nbsp;(PRO-XXXXX)</option>
           </select>
@@ -197,6 +198,7 @@
           <select class="sa-input sa-select sa-select--filter" [(ngModel)]="filtroTipo" (ngModelChange)="onFiltroChange()">
             <option value="todos">Todos los códigos</option>
             <option value="disponibles">Solo disponibles</option>
+            <option value="PLAN_TRIAL">Prueba gratuita</option>
             <option value="PLAN_EMPRENDEDOR">Emprendedor</option>
             <option value="PLAN_PROFESIONAL">Profesional</option>
           </select>
@@ -345,6 +347,7 @@
                 <th>Admin</th>
                 <th>Registro</th>
                 <th>Vencimiento</th>
+                <th>Plan</th>
                 <th>Estado</th>
                 <th></th>
               </tr>
@@ -379,6 +382,11 @@
                     } @else {
                       <span class="sa-venc-badge sa-venc-badge--null">—</span>
                     }
+                  </td>
+                  <td>
+                    <span class="sa-plan-badge sa-plan-badge--{{ (t.planTipo ?? 'PLAN_TRIAL').toLowerCase() }}">
+                      {{ etiquetaPlan(t.planTipo) }}
+                    </span>
                   </td>
                   <td>
                     <span class="sa-badge" [class.sa-badge--active]="t.activo" [class.sa-badge--inactive]="!t.activo">
@@ -1626,8 +1634,14 @@
         </button>
       </div>
       <div class="sa-modal-body">
+        <div class="sa-modal-info-row">
+          <span class="sa-modal-info-label">Plan actual</span>
+          <span class="sa-plan-badge sa-plan-badge--{{ (editModal.tenant.planTipo ?? 'PLAN_TRIAL').toLowerCase() }}">
+            {{ etiquetaPlan(editModal.tenant.planTipo) }}
+          </span>
+        </div>
         <div class="sa-modal-field">
-          <label class="sa-gen-label">Fecha de inicio de suscripción</label>
+          <label class="sa-gen-label">Fecha de registro</label>
           <input class="sa-input" type="date"
             [(ngModel)]="editModal.fechaInicio"
             (ngModelChange)="onEditFechaChange()" />
@@ -1635,8 +1649,9 @@
         <div class="sa-modal-field">
           <label class="sa-gen-label">Plan</label>
           <select class="sa-input sa-select" [(ngModel)]="editModal.tipoPlan" (ngModelChange)="onEditFechaChange()">
-            <option value="PLAN_EMPRENDEDOR">Emprendedor</option>
-            <option value="PLAN_PROFESIONAL">Profesional</option>
+            <option value="PLAN_TRIAL">Trial (14 días)</option>
+            <option value="PLAN_EMPRENDEDOR">Emprendedor (1 mes)</option>
+            <option value="PLAN_PROFESIONAL">Profesional (1 mes)</option>
           </select>
         </div>
         <div class="sa-edit-calc">

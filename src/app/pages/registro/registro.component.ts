@@ -4,11 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
-import { ActivacionModalComponent } from '../../components/activacion-modal/activacion-modal.component';
 import { AuthService } from '../../auth.service';
 import { TenantContextService } from '../../tenant-context.service';
-import { BORRADOR_REGISTRO_KEY, CODIGO_PAGO_KEY, ESPERANDO_CODIGO_KEY } from '../../pago.service';
-import { FEATURES_PLAN, etiquetaPlan } from '../../pagos-opciones';
+import { FEATURES_PLAN, etiquetaPlan, PAISES } from '../../pagos-opciones';
 import type { PlanTipo } from '../../pago.service';
 
 interface RegistroResponse {
@@ -21,15 +19,17 @@ interface RegistroResponse {
 @Component({
   selector: 'app-registro',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, ActivacionModalComponent],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './registro.component.html',
   styleUrl: './registro.component.css'
 })
 export class RegistroComponent implements OnInit {
-  vista: 'plan' | 'form' | 'exito' = 'plan';
+  vista: 'pais' | 'plan' | 'form' | 'exito' = 'pais';
+  paisSeleccionado: 'UY' | 'AR' = 'UY';
   planPreseleccionado: 'EMPRENDEDOR' | 'PROFESIONAL' | null = null;
+  planObjetivo = '';
   readonly FEATURES_PLAN = FEATURES_PLAN;
-  form = { nombreNegocio: '', adminNombre: '', email: '', username: '', password: '', confirmar: '', codigoInvitacion: '' };
+  form = { nombreNegocio: '', adminNombre: '', email: '', username: '', password: '', confirmar: '' };
   aceptaTerminos = false;
   slugPreview = '';
   loading = false;
@@ -38,9 +38,6 @@ export class RegistroComponent implements OnInit {
   showPass    = false;
   showConfirm = false;
   contador    = 3;
-  mostrarModalActivacion = false;
-  codigoListo = false;
-  esperandoCodigo = false;
 
   private readonly apiUrl = environment.apiBase.replace('/api/v1', '') + '/api/registro';
 
@@ -87,9 +84,7 @@ export class RegistroComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private auth: AuthService,
     private tenantCtx: TenantContextService
-  ) {
-    this.restaurarPagoYBorrador();
-  }
+  ) {}
 
   ngOnInit(): void {
     const plan = this.route.snapshot.queryParams['plan'] as string | undefined;
@@ -97,14 +92,23 @@ export class RegistroComponent implements OnInit {
       const stripped = plan.toUpperCase().replace('PLAN_', '');
       if (stripped === 'EMPRENDEDOR' || stripped === 'PROFESIONAL') {
         this.planPreseleccionado = stripped as 'EMPRENDEDOR' | 'PROFESIONAL';
-        this.vista = 'form';
+        this.planObjetivo = 'PLAN_' + stripped;
       }
     }
+    this.vista = 'pais';
   }
 
-  get planInicialParaModal(): string | null {
-    if (!this.planPreseleccionado) return null;
-    return this.planPreseleccionado === 'EMPRENDEDOR' ? 'PLAN_EMPRENDEDOR' : 'PLAN_PROFESIONAL';
+  elegirPais(pais: 'UY' | 'AR'): void {
+    this.paisSeleccionado = pais;
+    this.vista = this.planPreseleccionado ? 'form' : 'plan';
+  }
+
+  get waContactoUrl(): string {
+    const pais = PAISES.find(p => p.id === this.paisSeleccionado) ?? PAISES[1];
+    const msg = encodeURIComponent(
+      `Hola, acabo de registrar mi barbería en Corteo y quiero que me activen la cuenta.\n\nPaís: ${pais.nombre}\nNegocio: ${this.resultado?.slug ?? ''}`
+    );
+    return `https://wa.me/${pais.telefonoWhatsapp}?text=${msg}`;
   }
 
   get nombrePlanSeleccionado(): string {
@@ -121,6 +125,7 @@ export class RegistroComponent implements OnInit {
 
   elegirPlan(tipo: 'EMPRENDEDOR' | 'PROFESIONAL'): void {
     this.planPreseleccionado = tipo;
+    this.planObjetivo = 'PLAN_' + tipo;
     this.vista = 'form';
   }
 
@@ -130,63 +135,6 @@ export class RegistroComponent implements OnInit {
     } else {
       this.router.navigate(['/']);
     }
-  }
-
-  guardarBorrador(): void {
-    try {
-      sessionStorage.setItem(BORRADOR_REGISTRO_KEY, JSON.stringify({
-        nombreNegocio: this.form.nombreNegocio,
-        adminNombre: this.form.adminNombre,
-        username: this.form.username
-      }));
-    } catch { /* storage bloqueado */ }
-  }
-
-  private restaurarPagoYBorrador(): void {
-    try {
-      const codigo = sessionStorage.getItem(CODIGO_PAGO_KEY);
-      if (codigo) {
-        this.form.codigoInvitacion = codigo;
-        this.codigoListo = true;
-      }
-      this.esperandoCodigo = !codigo && sessionStorage.getItem(ESPERANDO_CODIGO_KEY) === '1';
-      this.mostrarModalActivacion = this.esperandoCodigo;
-      const borrador = sessionStorage.getItem(BORRADOR_REGISTRO_KEY);
-      if (borrador) {
-        const d = JSON.parse(borrador);
-        this.form.nombreNegocio = String(d?.nombreNegocio ?? '').slice(0, 60);
-        this.form.adminNombre = String(d?.adminNombre ?? '').slice(0, 60);
-        this.form.username = String(d?.username ?? '').slice(0, 30);
-        this.onNombreChange();
-      }
-    } catch { /* storage bloqueado o borrador corrupto */ }
-  }
-
-  private limpiarPago(): void {
-    try {
-      sessionStorage.removeItem(CODIGO_PAGO_KEY);
-      sessionStorage.removeItem(BORRADOR_REGISTRO_KEY);
-      sessionStorage.removeItem(ESPERANDO_CODIGO_KEY);
-    } catch { /* storage bloqueado */ }
-  }
-
-  get pasoInicialModal(): 'pais' | 'codigo' {
-    return this.codigoListo || this.esperandoCodigo ? 'codigo' : 'pais';
-  }
-
-  get codigoInicialModal(): string {
-    return this.codigoListo ? this.form.codigoInvitacion : '';
-  }
-
-  marcarEsperandoCodigo(): void {
-    this.esperandoCodigo = true;
-    try { sessionStorage.setItem(ESPERANDO_CODIGO_KEY, '1'); } catch { /* storage bloqueado */ }
-  }
-
-  cerrarModal(): void {
-    this.mostrarModalActivacion = false;
-    this.esperandoCodigo = false;
-    try { sessionStorage.removeItem(ESPERANDO_CODIGO_KEY); } catch { /* storage bloqueado */ }
   }
 
   onNombreChange(): void {
@@ -223,52 +171,27 @@ export class RegistroComponent implements OnInit {
     return null;
   }
 
-  private validar(): string | null {
-    if (!this.form.codigoInvitacion.trim())
-      return 'Ingresá el código de activación para continuar.';
-    return this.validarSinCodigo();
-  }
-
   onClickRegistrar(): void {
     ['nombreNegocio', 'adminNombre', 'email', 'username', 'password', 'confirmar']
       .forEach(f => this.tocado[f] = true);
     const err = this.validarSinCodigo();
-    if (err) {
-      this.error = !this.aceptaTerminos ? err : '';
-      return;
-    }
+    if (err) { this.error = err; return; }
     this.error = '';
-    this.mostrarModalActivacion = true;
-  }
-
-  onCodigoConfirmado(codigo: string): void {
-    this.cerrarModal();
-    this.form.codigoInvitacion = codigo;
-    const err = this.validarSinCodigo();
-    if (err) {
-      this.codigoListo = true;
-      try { sessionStorage.setItem(CODIGO_PAGO_KEY, codigo); } catch { /* storage bloqueado */ }
-      this.error = err;
-      return;
-    }
     this.submit();
   }
 
   private submit(): void {
-    const err = this.validar();
-    if (err) { this.error = err; return; }
     this.loading = true;
     this.error = '';
     this.http.post<RegistroResponse>(this.apiUrl, {
-      nombreNegocio:    this.form.nombreNegocio,
-      adminNombre:      this.form.adminNombre,
-      email:            this.form.email,
-      username:         this.form.username,
-      password:         this.form.password,
-      codigoInvitacion: this.form.codigoInvitacion
+      nombreNegocio: this.form.nombreNegocio.trim(),
+      adminNombre:   this.form.adminNombre.trim(),
+      email:         this.form.email.trim(),
+      username:      this.form.username,
+      password:      this.form.password,
+      planObjetivo:  this.planObjetivo || null
     }).subscribe({
       next: (res) => {
-        this.limpiarPago();
         this.resultado = res;
         this.vista     = 'exito';
         this.loading   = false;
@@ -282,11 +205,6 @@ export class RegistroComponent implements OnInit {
       },
       error: (e) => {
         this.error   = e?.error?.message ?? e?.error?.error ?? 'Ocurrió un error. Intentá de nuevo.';
-        if (e?.status === 403 && this.codigoListo) {
-          this.limpiarPago();
-          this.codigoListo = false;
-          this.form.codigoInvitacion = '';
-        }
         this.loading = false;
         this.cdr.detectChanges();
       }
@@ -304,7 +222,6 @@ export class RegistroComponent implements OnInit {
     this.cdr.detectChanges();
     this.auth.login(this.form.username, this.form.password, slug).subscribe({
       next: () => {
-        this.limpiarPago();
         this.tenantCtx.setSlug(slug);
         this.router.navigate(['/', slug, 'admin'], { replaceUrl: true });
       },

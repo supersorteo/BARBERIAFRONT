@@ -270,6 +270,15 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   private galeriaSub?: Subscription;
   tenantInactivo = false;
   tenantNoExiste = false;
+  tenantVencido = false;
+  tenantNombreVencido = '';
+
+  // Modal de reactivación
+  modalReactivacionAbierto = false;
+  opcionPagoElegida = '';
+  codigoReactivacion = '';
+  errorReactivacion = '';
+  activandoReactivacion = false;
 
   ngOnInit() {
     this.phoneValidator.loadCodes();
@@ -301,7 +310,10 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
         this.cdr.detectChanges();
       },
       error: (err) => {
-        if (err?.error?.code === 'TENANT_INACTIVE') {
+        if (err?.error?.code === 'SUBSCRIPTION_EXPIRED') {
+          this.tenantVencido = true;
+          this.tenantNombreVencido = err?.error?.nombre || '';
+        } else if (err?.error?.code === 'TENANT_INACTIVE') {
           this.tenantInactivo = true;
         } else if (err?.status === 404) {
           this.tenantNoExiste = true;
@@ -384,6 +396,38 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   encodeDireccion(dir: string): string { return encodeURIComponent(dir); }
+
+  // ── Modal reactivación suscripción ──────────────────────────────
+  abrirModalReactivacion(): void { this.modalReactivacionAbierto = true; }
+
+  cerrarModalReactivacion(): void {
+    this.modalReactivacionAbierto = false;
+    this.opcionPagoElegida = '';
+    this.codigoReactivacion = '';
+    this.errorReactivacion = '';
+    this.activandoReactivacion = false;
+  }
+
+  waReactivacionUrl(): string {
+    const msg = encodeURIComponent(
+      `Hola, necesito reactivar la suscripción de mi barbería${this.tenantNombreVencido ? ': ' + this.tenantNombreVencido : ''} (${this.slugActual})`
+    );
+    return `https://wa.me/59899123456?text=${msg}`;
+  }
+
+  activarReactivacion(): void {
+    if (this.activandoReactivacion) return;
+    this.activandoReactivacion = true;
+    this.errorReactivacion = '';
+    this.negocio.renovarSuscripcion(this.slugActual, this.codigoReactivacion).subscribe({
+      next: () => window.location.reload(),
+      error: (e: { error?: { mensaje?: string } }) => {
+        this.errorReactivacion = e.error?.mensaje || 'Código inválido o vencido';
+        this.activandoReactivacion = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
 
   // ── Mapa modal ───────────────────────────────────────────────────
   abrirModalMapa(): void {

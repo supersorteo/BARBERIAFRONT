@@ -119,6 +119,11 @@ export interface NegocioConfig {
   heroBgUrl?: string;
   moneda?: string;
   paisCodigo?: string;
+  diasRestantes?: number;
+  diasTotalesPeriodo?: number;
+  esTrial?: boolean;
+  planNombre?: string;
+  planObjetivo?: string;
 }
 
 export interface Categoria {
@@ -504,6 +509,10 @@ export class NegocioService {
     );
     const cached = this.readConfigCache();
     return cached ? concat(of(cached), http$) : http$;
+  }
+
+  renovarSuscripcion(slug: string, codigo: string): Observable<{ mensaje: string }> {
+    return this.http.post<{ mensaje: string }>(`${this.base}/registro/renovar`, { slug, codigo });
   }
 
   updateConfig(c: NegocioConfig): Observable<NegocioConfig> {

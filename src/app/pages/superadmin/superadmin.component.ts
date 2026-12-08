@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
-import { forkJoin, Subject, takeUntil } from 'rxjs';
+import { forkJoin, Subject, takeUntil, timer } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -21,6 +21,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   allowNavigation = false;
   private manifestLink: HTMLLinkElement | null = null;
   private reload$ = new Subject<void>();
+  private destroy$ = new Subject<void>();
   resumen: Resumen | null = null;
   tenants: TenantResumen[] = [];
   codigos: CodigoItem[] = [];
@@ -190,6 +191,8 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
 
   ngOnDestroy(): void {
     if (this.manifestLink) this.manifestLink.href = '/manifest.webmanifest';
+    this.destroy$.next();
+    this.destroy$.complete();
     this.reload$.next();
     this.reload$.complete();
   }
@@ -197,7 +200,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   ngOnInit(): void {
     this.manifestLink = document.querySelector('link[rel="manifest"]');
     if (this.manifestLink) this.manifestLink.href = '/manifest-admin.webmanifest';
-    this.cargar();
+    timer(0, 30000).pipe(takeUntil(this.destroy$)).subscribe(() => this.cargar());
     // Guardar de dónde vino el super admin para poder volver al salir
     const prevUrl = this.router.lastSuccessfulNavigation()?.previousNavigation?.finalUrl?.toString();
     if (prevUrl && prevUrl !== '/superadmin') {
@@ -254,6 +257,14 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     this.cargarDemoGaleria();
     this.cargardemoCategorias();
     this.cargarDemoConfig();
+  }
+
+  actualizarManual(): void { this.cargar(); }
+
+  etiquetaPlan(planTipo: string | null): string {
+    if (!planTipo || planTipo === 'PLAN_TRIAL') return 'Trial';
+    if (planTipo === 'PLAN_EMPRENDEDOR') return 'Emprendedor';
+    return 'Profesional';
   }
 
   abrirPreciosModal(): void {
@@ -579,6 +590,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
 
   labelTipo(tipo: string | null): string {
     const map: Record<string, string> = {
+      PLAN_TRIAL: 'Prueba gratuita',
       PLAN_EMPRENDEDOR: 'Emprendedor',
       PLAN_PROFESIONAL: 'Profesional',
       // legacy por si hay códigos migrados con tipo viejo en caché
@@ -646,7 +658,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   abrirEditModal(t: TenantResumen): void {
     const hoy = this.hoy;
     const fechaInicio = t.fechaRegistro ?? hoy;
-    const tipoPlan = this.derivarPlan(t.fechaRegistro, t.fechaVencimientoSuscripcion);
+    const tipoPlan: TipoCodigo = (t.planTipo as TipoCodigo) ?? 'PLAN_TRIAL';
     this.editModal = {
       tenant: t,
       fechaInicio,
@@ -657,9 +669,23 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     this.cdr.detectChanges();
   }
 
-  private derivarPlan(fechaRegistro: string | null, fechaVenc: string | null): TipoCodigo {
-    // Ambos planes tienen 1 mes; sin planTipo expuesto en el resumen
-    // el superadmin puede seleccionarlo manualmente en el modal.
+  onEditFechaChange(): void {
+    if (!this.editModal) return;
+    this.editModal.fechaVencCalc = this.calcVencimiento(this.editModal.fechaInicio, this.editModal.tipoPlan);
+    this.cdr.detectChanges();
+  }
+
+  private calcVencimiento(fechaInicio: string, tipoPlan: TipoCodigo): string {
+    const d = new Date(fechaInicio + 'T12:00:00');
+    if (tipoPlan === 'PLAN_TRIAL') {
+      d.setDate(d.getDate() + 14);
+    } else {
+      d.setMonth(d.getMonth() + 1);
+    }
+    return d.toISOString().slice(0, 10);
+  }
+
+  private derivarPlan(_fechaRegistro: string | null, _fechaVenc: string | null): TipoCodigo {
     return 'PLAN_EMPRENDEDOR';
   }
 
@@ -669,24 +695,11 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     this.cdr.detectChanges();
   }
 
-  onEditFechaChange(): void {
-    if (!this.editModal) return;
-    this.editModal.fechaVencCalc = this.calcVencimiento(this.editModal.fechaInicio, this.editModal.tipoPlan);
-    this.cdr.detectChanges();
-  }
-
-  private calcVencimiento(fechaInicio: string, tipoPlan: TipoCodigo): string {
-    const mesesMap: Record<TipoCodigo, number> = { PLAN_EMPRENDEDOR: 1, PLAN_PROFESIONAL: 1 };
-    const d = new Date(fechaInicio + 'T12:00:00');
-    d.setMonth(d.getMonth() + (mesesMap[tipoPlan] ?? 1));
-    return d.toISOString().slice(0, 10);
-  }
-
   guardarSuscripcion(): void {
     if (!this.editModal || this.editModal.guardando) return;
     this.editModal.guardando = true;
-    const { tenant, fechaInicio, tipoPlan } = this.editModal;
-    this.sa.actualizarSuscripcion(tenant.slug, fechaInicio, tipoPlan).subscribe({
+    const { tenant, fechaVencCalc, tipoPlan } = this.editModal;
+    this.sa.actualizarSuscripcion(tenant.slug, fechaVencCalc, tipoPlan).subscribe({
       next: (updated) => {
         const idx = this.tenants.findIndex(x => x.slug === updated.slug);
         if (idx >= 0) this.tenants[idx] = updated;
