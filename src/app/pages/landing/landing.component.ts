@@ -425,9 +425,15 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
         iconSize: [32, 32],
         iconAnchor: [16, 32]
       });
+      const popup = document.createElement('div');
+      const strong = document.createElement('strong');
+      strong.textContent = this.config.nombre ?? '';
+      popup.appendChild(strong);
+      popup.appendChild(document.createElement('br'));
+      popup.appendChild(document.createTextNode(dir));
       L.marker([+lat, +lon], { icon })
         .addTo(this.leafletMap)
-        .bindPopup(`<strong>${this.config.nombre}</strong><br>${dir}`)
+        .bindPopup(popup)
         .openPopup();
       this.mapaCargado = true;
       this.cdr.detectChanges();
