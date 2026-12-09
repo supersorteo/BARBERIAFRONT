@@ -462,9 +462,22 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     const dir = this.config?.direccion;
     if (!dir) { this.mapaError = true; this.cdr.detectChanges(); return; }
     try {
-      const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(dir)}&format=json&limit=1`;
-      const res = await fetch(url, { headers: { 'Accept-Language': 'es' } });
-      const data = await res.json();
+      const dirLimpia = dir.trim().replace(/\s*,\s*/g, ', ');
+      const partes = dirLimpia.split(',').map(p => p.trim()).filter(Boolean);
+      let data: any[] = [];
+
+      const buscar = async (q: string) => {
+        const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=1`;
+        const r = await fetch(url, { headers: { 'Accept-Language': 'es' } });
+        return r.json();
+      };
+
+      data = await buscar(dirLimpia);
+
+      if (!data.length && partes.length > 1) {
+        data = await buscar(partes.slice(1).join(', '));
+      }
+
       if (!data.length) { this.mapaError = true; this.cdr.detectChanges(); return; }
       const { lat, lon } = data[0];
       const container = document.getElementById('landing-mapa-leaflet');
