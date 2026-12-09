@@ -65,7 +65,7 @@
           {{ (configForm.nombre || 'C').charAt(0).toUpperCase() }}
         }
       </div>
-      <div class="sb-brand-name"><strong>{{ configForm.nombre || 'Mi barbería' }}</strong><span>Panel de administración</span></div>
+      <div class="sb-brand-name"><strong>{{ configForm.nombre || 'Mi negocio' }}</strong><span>Panel de administración</span></div>
       <button class="sb-close" (click)="sidebarOpen=false" aria-label="Cerrar menú">×</button>
     </div>
 
@@ -98,7 +98,7 @@
       <button id="admin-tab-barberos" class="sb-nav-btn" [class.active]="tabActiva==='barberos'"
               (click)="tabActiva='barberos'; sidebarOpen=false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span class="sb-label">Barberos</span>
+        <span class="sb-label">Profesionales</span>
       </button>
       <button class="sb-nav-btn" [class.active]="tabActiva==='bloqueos'"
               (click)="tabActiva='bloqueos'; sidebarOpen=false">
@@ -165,7 +165,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
           <span class="atp-btn-label">Tour</span>
         </button>
-        <button class="atp-btn" (click)="irAlSitio()" title="Ver mi barbería">
+        <button class="atp-btn" (click)="irAlSitio()" title="Ver mi sitio">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           <span class="atp-btn-label">Ver sitio</span>
         </button>
@@ -239,7 +239,7 @@
     <div class="admin-tab-panel dash-panel">
 
       <div class="dash-heading">
-        <div><span class="dash-eyebrow">TU BARBERÍA, EN UN VISTAZO</span><h1>Resumen del negocio</h1><p>Reservas, equipo y resultados en un solo lugar.</p></div>
+        <div><span class="dash-eyebrow">TU NEGOCIO, EN UN VISTAZO</span><h1>Resumen del negocio</h1><p>Reservas, equipo y resultados en un solo lugar.</p></div>
         <div class="btn-group-admin"><button class="btn-cancel-admin" (click)="tabActiva='agenda'">Ver agenda</button><button class="btn-primary-admin" (click)="abrirModalReserva()"><span aria-hidden="true">+</span> Nueva reserva</button></div>
       </div>
 
@@ -371,7 +371,7 @@
                 <div class="dash-card-header">
                   <span class="dash-card-title">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    Rendimiento por barbero
+                    Rendimiento por profesional
                   </span>
                   <span class="dash-card-meta">{{ dashboardHoy.fecha }}</span>
                 </div>
@@ -518,7 +518,7 @@
                 <div class="dash-card-header">
                   <span class="dash-card-title">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    Rendimiento barberos
+                    Rendimiento profesionales
                   </span>
                 </div>
                 <div class="bpc-list">
@@ -900,12 +900,12 @@
 
       <div class="action-bar mb-4">
         <div>
-          <h3 class="section-title">Equipo de barberos</h3>
-          <span class="count-badge">{{ barberos.length }} barbero(s)</span>
+          <h3 class="section-title">Equipo de profesionales</h3>
+          <span class="count-badge">{{ barberos.length }} profesional(es)</span>
         </div>
         <button class="btn-primary-admin" (click)="abrirModalNuevoBarbero()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Nuevo barbero
+          Nuevo profesional
         </button>
       </div>
 
@@ -934,7 +934,7 @@
 
       <!-- Barberos grid -->
       @if (barberos.length === 0) {
-        <div class="empty-state"><span class="empty-state-icon">💈</span>No hay barberos registrados.</div>
+        <div class="empty-state"><span class="empty-state-icon">💈</span>No hay profesionales registrados.</div>
       } @else {
         <div class="bpr-grid">
           @for (b of barberos; track b.id) {
@@ -957,7 +957,7 @@
                 </div>
                 <div class="bpr-info">
                   <div class="bpr-name">{{ b.nombre }}</div>
-                  <div class="bpr-role">{{ b.especialidad || 'Barbero' }}</div>
+                  <div class="bpr-role">{{ b.especialidad || 'Profesional' }}</div>
                   <div class="bpr-badges">
                     <span class="bpr-badge" [class.bpr-badge--on]="b.activo" [class.bpr-badge--off]="!b.activo">
                       @if (b.activo) {

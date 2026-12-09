@@ -37,8 +37,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         const slug = auth.getUser()?.tenantId;
         auth.logout();
         alert.error(
-          'Barbería desactivada',
-          'Tu barbería fue desactivada. Contactá al administrador de la plataforma.'
+          'Negocio desactivado',
+          'Tu negocio fue desactivado. Contactá al administrador de la plataforma.'
         ).then(() => {
           router.navigate([slug ? `/${slug}/login` : '/login']);
         });

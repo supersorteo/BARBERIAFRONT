@@ -111,7 +111,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   config: NegocioConfig = {
     nombre: 'El Corte',
-    tagline: 'Barbería Premium · Montevideo',
+    tagline: 'Negocio Premium · Montevideo',
     heroTitulo1: 'El arte del',
     heroTitulo2: 'corte perfecto',
     heroDesc: 'Reservá tu turno online en segundos. Sin llamadas, sin esperas. Tu barbero favorito, siempre disponible.',

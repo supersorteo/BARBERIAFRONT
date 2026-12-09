@@ -103,7 +103,7 @@ export class ActivacionModalComponent implements OnInit {
   }
 
   get subtitulo(): string {
-    if (this.paso === 'codigo' && this.codigoCargado) return 'Confirmalo para crear tu barbería';
+    if (this.paso === 'codigo' && this.codigoCargado) return 'Confirmalo para crear tu negocio';
     switch (this.paso) {
       case 'pais': return 'Así te mostramos los precios y formas de pago disponibles';
       case 'plan': return 'Elegí el plan que se adapta a tu negocio';

@@ -2,8 +2,8 @@
   <div class="tenant-inactivo-overlay">
     <div class="ti-content">
       <div class="ti-icono">✂️</div>
-      <h2 class="ti-titulo">Barbería no disponible</h2>
-      <p class="ti-desc">Esta barbería está temporalmente inactiva.<br>Si sos el dueño, contactá al administrador de la plataforma.</p>
+      <h2 class="ti-titulo">Negocio no disponible</h2>
+      <p class="ti-desc">Este negocio está temporalmente inactivo.<br>Si sos el dueño, contactá al administrador de la plataforma.</p>
     </div>
   </div>
 }
@@ -12,7 +12,7 @@
   <div class="tenant-inactivo-overlay">
     <div class="ti-content">
       <div class="ti-icono">🔍</div>
-      <h2 class="ti-titulo">Barbería no encontrada</h2>
+      <h2 class="ti-titulo">Negocio no encontrado</h2>
       <p class="ti-desc">Esta dirección no existe o fue eliminada.<br><a href="/barberia-demo" class="ti-link">Ver la demo →</a></p>
     </div>
   </div>
@@ -24,7 +24,7 @@
       <div class="ti-icono">✂️</div>
       <h2 class="ti-titulo">Agenda no disponible</h2>
       <p class="ti-desc">
-        Esta barbería no está disponible en este momento.<br>
+        Este negocio no está disponible en este momento.<br>
         Si querés reservar un turno, volvé más tarde.
       </p>
       <p class="ti-disculpa">Disculpá los inconvenientes.</p>
@@ -142,11 +142,11 @@
       </span>
       <div class="demo-cta-copy">
         <p class="demo-cta-title">¿Te gusta lo que ves?</p>
-        <p class="demo-cta-sub">Esto puede ser tu barbería — turnos online, agenda y asistente IA incluidos.</p>
+        <p class="demo-cta-sub">Esto puede ser tu negocio — turnos online, agenda y asistente IA incluidos.</p>
       </div>
       <a routerLink="/registro" class="demo-cta-action">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-        Registrá tu barbería
+        Registrá tu negocio
       </a>
     </div>
     <button class="demo-cta-dismiss" type="button" (click)="demoBannerDismissed = true" title="Cerrar">
@@ -490,7 +490,7 @@
               }
               <div class="barber-divider"></div>
               <a (click)="reservaForm.barberoId = '' + b.id; abrirReservaModal()" class="barber-cta" style="cursor:pointer">
-                Reservar con este barbero →
+                Reservar con este profesional →
               </a>
             </div>
           </div>
@@ -680,9 +680,9 @@
           </div>
           @if (barberos.length > 0) {
             <div class="col-12 col-sm-6">
-              <label class="form-label">Barbero <span style="color:var(--text-muted)">(opcional)</span></label>
+              <label class="form-label">Profesional <span style="color:var(--text-muted)">(opcional)</span></label>
               <select class="form-select form-dark" [(ngModel)]="reservaForm.barberoId" (change)="onFechaOServicioCambia()">
-                <option value="">— Cualquier barbero —</option>
+                <option value="">— Cualquier profesional —</option>
                 @for (b of barberos; track b.id) {
                   <option [value]="b.id">{{ b.nombre }}</option>
                 }
@@ -859,7 +859,7 @@
         {{ config.nombre }}
       </div>
       <div>© 2026 {{ config.nombre }} · Reservas online disponibles 24/7</div>
-      <a routerLink="/registro" class="footer-powered-badge" title="Creá tu barbería online con Corteo">
+      <a routerLink="/registro" class="footer-powered-badge" title="Creá tu negocio online con Corteo">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
         Reservas por <strong>Corteo</strong>
       </a>
@@ -896,7 +896,7 @@
 <!-- ═══════════════ MODAL MAPA ══════════════════════════════════ -->
 @if (modalMapaAbierto) {
   <div class="mapa-backdrop" (click)="cerrarModalMapa()" role="presentation">
-    <div class="mapa-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Ubicación de la barbería">
+    <div class="mapa-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Ubicación del negocio">
       <div class="mapa-modal-header">
         <div class="mapa-modal-info">
           <div class="mapa-modal-title">

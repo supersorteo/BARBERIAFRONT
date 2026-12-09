@@ -27,19 +27,19 @@
       <div class="ch-hero-copy">
         <div class="ch-hero-badge">
           <span class="ch-badge-dot"></span>
-          Sistema de turnos para barberías
+          Sistema de turnos para tu negocio
         </div>
 
         <img class="ch-hero-sprite" src="/icons/pelusin-silla-celular-sprite.webp" alt="Pelusin saliendo de un celular con una silla de barbería">
 
         <h1 class="ch-hero-title">
-          <span class="ch-title-line">Tu barbería</span>
+          <span class="ch-title-line">Tu negocio</span>
           <span class="ch-title-line ch-title-accent">en la palma</span>
           <span class="ch-title-line">de tu cliente</span>
         </h1>
 
         <p class="ch-hero-desc">
-          Reservas online 24/7, agenda digital para cada barbero y asistente IA incluido.
+          Reservas online 24/7, agenda digital para cada profesional y asistente IA incluido.
           Sin idas y vueltas, sin turnos perdidos.
         </p>
 
@@ -129,8 +129,8 @@
     <div class="container">
       <div class="ch-section-header">
         <span class="ch-section-tag">Funcionalidades</span>
-        <h2 class="ch-section-title">Todo lo que tu barbería necesita</h2>
-        <p class="ch-section-desc">Un sistema completo pensado para barberías reales, no para grandes empresas.</p>
+        <h2 class="ch-section-title">Todo lo que tu negocio necesita</h2>
+        <p class="ch-section-desc">Un sistema completo pensado para negocios reales, no para grandes empresas.</p>
       </div>
 
       <div class="ch-features-grid">
@@ -146,8 +146,8 @@
           <div class="ch-feat-icon">
             <img class="ch-feat-img" src="/icons/feature-agenda-barbero-sprite.webp" alt="Agenda de turnos por barbero">
           </div>
-          <h3 class="ch-feat-title">Agenda por barbero</h3>
-          <p class="ch-feat-desc">Cada barbero ve solo sus turnos, bloquea sus horarios y gestiona su día desde el teléfono.</p>
+          <h3 class="ch-feat-title">Agenda por profesional</h3>
+          <p class="ch-feat-desc">Cada profesional ve solo sus turnos, bloquea sus horarios y gestiona su día desde el teléfono.</p>
         </div>
 
         <div class="ch-feat-card ch-feat-card--highlight">
@@ -164,7 +164,7 @@
             <img class="ch-feat-img" src="/icons/feature-dashboard-sprite.webp" alt="Dashboard en tiempo real">
           </div>
           <h3 class="ch-feat-title">Dashboard en tiempo real</h3>
-          <p class="ch-feat-desc">Ingresos del día, turnos por barbero, servicios más pedidos. Todo en un panel limpio y sin complicaciones.</p>
+          <p class="ch-feat-desc">Ingresos del día, turnos por profesional, servicios más pedidos. Todo en un panel limpio y sin complicaciones.</p>
         </div>
 
         <div class="ch-feat-card">
@@ -172,15 +172,15 @@
             <img class="ch-feat-img" src="/icons/feature-pagina-sprite.webp" alt="Página propia de la barbería">
           </div>
           <h3 class="ch-feat-title">Tu página propia</h3>
-          <p class="ch-feat-desc">Cada barbería tiene su URL personalizada con logo, colores, servicios, galería y precios.</p>
+          <p class="ch-feat-desc">Cada negocio tiene su URL personalizada con logo, colores, servicios, galería y precios.</p>
         </div>
 
         <div class="ch-feat-card">
           <div class="ch-feat-icon">
             <img class="ch-feat-img" src="/icons/feature-multi-barbero-sprite.webp" alt="Múltiples barberos conectados">
           </div>
-          <h3 class="ch-feat-title">Multi-barbero</h3>
-          <p class="ch-feat-desc">Hasta 15 barberos, cada uno con su horario, sus bloqueos y sus turnos separados.</p>
+          <h3 class="ch-feat-title">Multi-profesional</h3>
+          <p class="ch-feat-desc">Hasta 15 profesionales, cada uno con su horario, sus bloqueos y sus turnos separados.</p>
         </div>
       </div>
     </div>
@@ -193,7 +193,7 @@
 
         <div class="ch-ia-text">
           <span class="ch-ia-eyebrow">Incluido en todos los planes</span>
-          <h2 class="ch-ia-title">Tu barbería nunca duerme</h2>
+          <h2 class="ch-ia-title">Tu negocio nunca duerme</h2>
           <p class="ch-ia-desc">
             Pelusín, el asistente con IA, atiende a tus clientes a cualquier hora:
             responde preguntas sobre servicios, horarios y precios, y los lleva
@@ -295,11 +295,11 @@
               <p class="ch-plan-alt">${{ plan.precioUyu | number:'1.0-0' }} UYU · ${{ plan.precioArs | number:'1.0-0' }} ARS</p>
               <ul class="ch-plan-features">
                 @if (plan.tipo?.includes('EMPRENDEDOR')) {
-                  <li>Hasta 6 barberos</li>
+                  <li>Hasta 6 profesionales</li>
                   <li>Hasta 12 servicios</li>
                   <li>Hasta 10 fotos en galería</li>
                 } @else {
-                  <li>Hasta 15 barberos</li>
+                  <li>Hasta 15 profesionales</li>
                   <li>Hasta 25 servicios</li>
                   <li>Fotos ilimitadas en galería</li>
                 }
@@ -330,7 +330,7 @@
         Disponible ahora
       </div>
       <h2 class="ch-cta-title">Empezá hoy</h2>
-      <p class="ch-cta-desc">Usá tu código de activación y tenés tu barbería online en menos de 5 minutos.</p>
+      <p class="ch-cta-desc">Usá tu código de activación y tenés tu negocio online en menos de 5 minutos.</p>
       <div class="ch-cta-actions">
         <button class="ch-btn-primary ch-btn-lg" (click)="scrollToPlanes()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
@@ -351,14 +351,14 @@
       <div class="ch-faq-item" [class.open]="faqAbierto === 0" (click)="toggleFaq(0)">
         <div class="ch-faq-q"><span>¿Hay período de prueba gratuito?</span><span class="ch-faq-arrow">▾</span></div>
         @if (faqAbierto === 0) {
-          <div class="ch-faq-a">La demo pública en <strong>corteo-app.vercel.app/barberia-demo</strong> es gratuita y permanente: podés probar el sistema completo sin límite de tiempo. Para abrir <em>tu propia barbería</em> con tu nombre, tu dominio y tu configuración, necesitás un código de activación.</div>
+          <div class="ch-faq-a">La demo pública en <strong>corteo-app.vercel.app/barberia-demo</strong> es gratuita y permanente: podés probar el sistema completo sin límite de tiempo. Para abrir <em>tu propio negocio</em> con tu nombre, tu dominio y tu configuración, necesitás un código de activación.</div>
         }
       </div>
 
       <div class="ch-faq-item" [class.open]="faqAbierto === 1" (click)="toggleFaq(1)">
         <div class="ch-faq-q"><span>¿Cómo consigo el código de activación?</span><span class="ch-faq-arrow">▾</span></div>
         @if (faqAbierto === 1) {
-          <div class="ch-faq-a">Escribinos por Instagram o WhatsApp para coordinar la activación. Te explicamos los planes disponibles y el método de pago. Una vez que abonás, recibís el código de activación para configurar tu barbería.</div>
+          <div class="ch-faq-a">Escribinos por Instagram o WhatsApp para coordinar la activación. Te explicamos los planes disponibles y el método de pago. Una vez que abonás, recibís el código de activación para configurar tu negocio.</div>
         }
       </div>
 
@@ -369,7 +369,7 @@
             <table class="ch-faq-table">
               <thead><tr><th>Característica</th><th>Básico</th><th>Profesional</th></tr></thead>
               <tbody>
-                <tr><td>Barberos</td><td>Hasta 6</td><td>Hasta 15</td></tr>
+                <tr><td>Profesionales</td><td>Hasta 6</td><td>Hasta 15</td></tr>
                 <tr><td>Servicios</td><td>Hasta 10</td><td>Ilimitados</td></tr>
                 <tr><td>Asistente IA (Pelusín)</td><td>✓</td><td>✓</td></tr>
                 <tr><td>Dashboard de rendimiento</td><td>✓</td><td>✓</td></tr>
@@ -399,7 +399,7 @@
       <div class="ch-faq-item" [class.open]="faqAbierto === 5" (click)="toggleFaq(5)">
         <div class="ch-faq-q"><span>¿Cómo cancela o reprograma el cliente?</span><span class="ch-faq-arrow">▾</span></div>
         @if (faqAbierto === 5) {
-          <div class="ch-faq-a">Por ahora, el cliente se comunica con la barbería por WhatsApp o teléfono para cancelar o cambiar el horario. El admin cancela o reasigna el turno desde el panel en segundos.</div>
+          <div class="ch-faq-a">Por ahora, el cliente se comunica con el negocio por WhatsApp o teléfono para cancelar o cambiar el horario. El admin cancela o reasigna el turno desde el panel en segundos.</div>
         }
       </div>
 
@@ -413,7 +413,7 @@
       <div class="ch-faq-item" [class.open]="faqAbierto === 7" (click)="toggleFaq(7)">
         <div class="ch-faq-q"><span>¿Puedo usar mi propio dominio?</span><span class="ch-faq-arrow">▾</span></div>
         @if (faqAbierto === 7) {
-          <div class="ch-faq-a">Por ahora la URL de cada barbería es <code>corteo-app.vercel.app/tu-negocio</code>. El soporte de dominio propio es una mejora planificada.</div>
+          <div class="ch-faq-a">Por ahora la URL de cada negocio es <code>corteo-app.vercel.app/tu-negocio</code>. El soporte de dominio propio es una mejora planificada.</div>
         }
       </div>
 
@@ -422,7 +422,7 @@
       <div class="ch-faq-item" [class.open]="faqAbierto === 8" (click)="toggleFaq(8)">
         <div class="ch-faq-q"><span>¿Quiénes están detrás de Corteo?</span><span class="ch-faq-arrow">▾</span></div>
         @if (faqAbierto === 8) {
-          <div class="ch-faq-a">Corteo es un proyecto independiente desarrollado en Uruguay por un equipo pequeño con experiencia en desarrollo de software. Nació para resolver el problema real de la gestión de turnos en barberías locales.</div>
+          <div class="ch-faq-a">Corteo es un proyecto independiente desarrollado en Uruguay por un equipo pequeño con experiencia en desarrollo de software. Nació para resolver el problema real de la gestión de turnos en negocios locales.</div>
         }
       </div>
 
@@ -449,7 +449,7 @@
       <span class="ch-footer-logo">
         <img src="logos/logo-white.webp" alt="Corteo" class="ch-footer-logo-img">
       </span>
-      <span class="ch-footer-copy">© 2026 Corteo · Sistema de turnos para barberías</span>
+      <span class="ch-footer-copy">© 2026 Corteo · Sistema de turnos para tu negocio</span>
     </div>
   </footer>
 
