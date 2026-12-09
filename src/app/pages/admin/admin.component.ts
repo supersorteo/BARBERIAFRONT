@@ -14,7 +14,7 @@ import { PhoneValidatorService } from '../../services/phone-validator.service';
 import { AdminAgendaComponent } from './agenda/admin-agenda.component';
 import { DEMO_SLUG } from '../../demo-credenciales';
 import { TenantContextService } from '../../tenant-context.service';
-import { PAISES, FEATURES_PLAN, NOMBRE_PROVEEDOR } from '../../pagos-opciones';
+import { PAISES, FEATURES_PLAN, NOMBRE_PROVEEDOR, precioProveedor, formatoPrecio } from '../../pagos-opciones';
 import { PagoService, PlanTipo, Proveedor } from '../../pago.service';
 
 interface FotoSlot { file: File | null; preview: string; url: string; }
@@ -92,7 +92,8 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
 
   get pctUsado(): number {
     if (this.diasHastaVencimiento === null || !this.diasTotalesPeriodo) return 0;
-    return Math.round(((this.diasTotalesPeriodo - this.diasHastaVencimiento) / this.diasTotalesPeriodo) * 100);
+    const restantes = Math.max(0, this.diasHastaVencimiento);
+    return Math.min(100, Math.round(((this.diasTotalesPeriodo - restantes) / this.diasTotalesPeriodo) * 100));
   }
 
   dismissStrip() { this.stripDismissed = true; }
@@ -105,6 +106,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly nombreProveedor = NOMBRE_PROVEEDOR;
   reacPagando = false;
   reacError = '';
+  reacPrecios: import('../../pago.service').PlanPrecioPublico[] = [];
   codigoReactivacion = '';
   errorReactivacion = '';
   activandoReactivacion = false;
@@ -116,6 +118,9 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     this.codigoReactivacion = '';
     this.errorReactivacion = '';
     this.activandoReactivacion = false;
+    if (this.reacPrecios.length === 0) {
+      this.pagos.getPlanPrecios().subscribe({ next: p => { this.reacPrecios = p; this.cdr.detectChanges(); }, error: () => {} });
+    }
   }
 
   cerrarModalReactivacion(): void {
@@ -138,6 +143,15 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
       `Hola, quiero renovar la suscripción de mi barbería: ${nombre} (${slug}). Plan: ${plan}.`
     );
     return `whatsapp://send?phone=${pais.telefonoWhatsapp}&text=${msg}`;
+  }
+
+  reacPrecioFormateado(planKey: 'EMPRENDEDOR' | 'PROFESIONAL'): string {
+    const tipo = planKey === 'PROFESIONAL' ? 'PLAN_PROFESIONAL' : 'PLAN_EMPRENDEDOR';
+    const pais = PAISES.find(p => p.id === (this.configForm?.paisCodigo ?? 'UY')) ?? PAISES[1];
+    const plan = this.reacPrecios.find(p => p.tipo === tipo);
+    if (!plan) return '';
+    const precio = precioProveedor(plan, pais.proveedoresOnline[0]);
+    return precio ? formatoPrecio(precio) : '';
   }
 
   get reacProveedoresOnline(): Proveedor[] {

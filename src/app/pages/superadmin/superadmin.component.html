@@ -409,8 +409,13 @@
                     </span>
                   </td>
                   <td>
-                    <span class="sa-badge" [class.sa-badge--active]="t.activo" [class.sa-badge--inactive]="!t.activo">
-                      {{ t.activo ? 'Activo' : 'Inactivo' }}
+                    <span class="sa-badge"
+                      [class.sa-badge--active]="t.activo && (!t.fechaVencimientoSuscripcion || t.fechaVencimientoSuscripcion >= hoy)"
+                      [class.sa-badge--exp]="t.activo && t.fechaVencimientoSuscripcion && t.fechaVencimientoSuscripcion < hoy"
+                      [class.sa-badge--inactive]="!t.activo">
+                      @if (!t.activo) { Inactivo }
+                      @else if (t.fechaVencimientoSuscripcion && t.fechaVencimientoSuscripcion < hoy) { Vencido }
+                      @else { Activo }
                     </span>
                   </td>
                   <td class="sa-td-actions">

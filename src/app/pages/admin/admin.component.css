@@ -3101,6 +3101,20 @@
   list-style: none; margin: 0; padding: 0;
 }
 .reac-plan-feats li::before { color: #c49420; content: '✓ '; }
+.reac-plan-price {
+  font-size: 1.1rem; font-weight: 700; color: #c49420;
+  margin: .2rem 0 .4rem;
+}
+.reac-plan-price small { font-size: .7rem; font-weight: 400; opacity: .75; margin-left: 2px; }
+.reac-btn-continuar {
+  width: 100%; margin-top: 1rem;
+  background: linear-gradient(135deg,#c9a03a,#f0d060);
+  color: #1a1625; border: none; border-radius: 8px;
+  padding: .65rem 1rem; font-size: .88rem; font-weight: 600;
+  cursor: pointer; font-family: inherit;
+  transition: opacity .15s;
+}
+.reac-btn-continuar:hover { opacity: .88; }
 .reac-plan-cta { color: #c49420; font-size: .78rem; font-weight: 600; margin-top: auto; padding-top: .4rem; }
 .reac-btn-volver {
   background: none; border: none; color: #56527a; cursor: pointer;

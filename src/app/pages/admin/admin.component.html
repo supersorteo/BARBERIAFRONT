@@ -193,7 +193,9 @@
           <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
         </svg>
         <span>
-          @if (diasHastaVencimiento === 0) {
+          @if (diasHastaVencimiento !== null && diasHastaVencimiento < 0) {
+            Tu {{ planNombre }} <strong>venció hace {{ -diasHastaVencimiento! }} día{{ -diasHastaVencimiento! !== 1 ? 's' : '' }}</strong>.
+          } @else if (diasHastaVencimiento === 0) {
             Tu {{ planNombre }} <strong>vence hoy</strong>.
           } @else {
             Tu {{ planNombre }} vence en <strong>{{ diasHastaVencimiento }} día{{ diasHastaVencimiento !== 1 ? 's' : '' }}</strong>.
@@ -2383,28 +2385,35 @@
         <div class="reac-plan-cards">
           <button type="button" class="reac-plan-opt"
             [class.reac-plan-opt--selected]="reacPlan === 'EMPRENDEDOR'"
-            (click)="reacPlan='EMPRENDEDOR'; reacVista='pago'">
+            (click)="reacPlan='EMPRENDEDOR'">
             <span class="reac-plan-name">Emprendedor</span>
+            @if (reacPrecioFormateado('EMPRENDEDOR')) {
+              <span class="reac-plan-price">{{ reacPrecioFormateado('EMPRENDEDOR') }}<small>/mes</small></span>
+            }
             <ul class="reac-plan-feats">
               <li>Hasta {{ REAC_FEATURES['PLAN_EMPRENDEDOR'].barberos }} barberos</li>
               <li>Hasta {{ REAC_FEATURES['PLAN_EMPRENDEDOR'].servicios }} servicios</li>
               <li>Hasta {{ REAC_FEATURES['PLAN_EMPRENDEDOR'].fotos }} fotos</li>
             </ul>
-            <span class="reac-plan-cta">Contratar →</span>
           </button>
           <button type="button" class="reac-plan-opt reac-plan-opt--pro"
             [class.reac-plan-opt--selected]="reacPlan === 'PROFESIONAL'"
-            (click)="reacPlan='PROFESIONAL'; reacVista='pago'">
+            (click)="reacPlan='PROFESIONAL'">
             <span class="reac-plan-badge">Recomendado</span>
             <span class="reac-plan-name">Profesional</span>
+            @if (reacPrecioFormateado('PROFESIONAL')) {
+              <span class="reac-plan-price">{{ reacPrecioFormateado('PROFESIONAL') }}<small>/mes</small></span>
+            }
             <ul class="reac-plan-feats">
               <li>Hasta {{ REAC_FEATURES['PLAN_PROFESIONAL'].barberos }} barberos</li>
               <li>Hasta {{ REAC_FEATURES['PLAN_PROFESIONAL'].servicios }} servicios</li>
               <li>Fotos ilimitadas</li>
             </ul>
-            <span class="reac-plan-cta">Contratar →</span>
           </button>
         </div>
+        <button class="reac-btn-continuar" type="button" (click)="reacVista='pago'">
+          Continuar con {{ reacPlan === 'PROFESIONAL' ? 'Profesional' : 'Emprendedor' }} →
+        </button>
         <button class="reac-btn-volver" type="button" (click)="cerrarModalReactivacion()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
           Cancelar
