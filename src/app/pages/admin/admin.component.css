@@ -2931,61 +2931,188 @@
 }
 
 /* ── Modal renovar suscripción ──────────────────────────────────── */
+/* ── MODAL REACTIVACIÓN — estilo registro card ─────────────────── */
 .modal-activacion-backdrop {
-  position: fixed; inset: 0; background: rgba(0,0,0,.72);
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.78);
   display: flex; align-items: center; justify-content: center;
   z-index: 9999; padding: 20px;
   animation: fadeInBackdropAdm .2s ease;
 }
 .modal-activacion {
-  background: #141414; border: 1px solid #2a2a2a; border-radius: 16px;
-  padding: 32px 28px; width: 100%; max-width: 380px; position: relative;
+  background: rgba(11,10,24,.95);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 18px;
+  box-shadow: 0 32px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(196,148,32,.06) inset;
+  padding: 36px 28px 28px;
+  width: 100%; max-width: 440px;
+  position: relative;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   animation: slideUpModalAdm .22s ease;
 }
-.modal-activacion h2 { color: #fff; font-size: 1.3rem; margin: 0 0 20px; text-align: center; }
+/* franja dorada superior */
+.modal-activacion::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #c9a03a 30%, #f0d060 50%, #c9a03a 70%, transparent 100%);
+  border-radius: 18px 18px 0 0;
+}
+.modal-activacion h2 {
+  color: #edeaf8; font-size: 1.25rem; font-weight: 700; margin: 0 0 6px; text-align: center;
+  font-family: 'Sora', system-ui, sans-serif;
+}
 .modal-close-x {
-  position: absolute; top: 12px; right: 14px;
-  background: none; border: none; color: #888; font-size: 1.4rem;
-  cursor: pointer; line-height: 1; padding: 4px 8px;
+  position: absolute; top: 14px; right: 16px;
+  background: none; border: none; color: #56527a; font-size: 1.4rem;
+  cursor: pointer; line-height: 1; padding: 4px 8px; transition: color .18s;
 }
-.modal-close-x:hover { color: #fff; }
-.modal-reactivacion { max-width: 420px; }
-.reac-desc { color: #ccc; text-align: center; margin-bottom: 20px; }
-.reac-opciones { display: flex; gap: 12px; margin-bottom: 8px; }
+.modal-close-x:hover { color: #edeaf8; }
+.modal-reactivacion { max-width: 460px; }
+
+/* desc */
+.reac-desc { color: #56527a; font-size: .82rem; text-align: center; margin: 0 0 20px; }
+
+/* opciones de pago */
+.reac-opciones { display: flex; flex-direction: column; gap: .85rem; }
 .reac-opcion {
-  flex: 1; display: flex; flex-direction: column; align-items: center;
-  gap: 6px; padding: 18px 12px; background: #1e1e1e; border: 1px solid #333;
-  border-radius: 12px; color: #fff; cursor: pointer; transition: border-color .2s, background .2s;
-  font-size: .9rem;
+  width: 100%; display: flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: rgba(255,255,255,.04);
+  border: 1.5px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  color: #edeaf8; cursor: pointer; text-align: left; font-family: inherit;
+  transition: background .18s, border-color .18s, transform .12s;
 }
-.reac-opcion:hover { border-color: var(--color-primario, #c9a84c); background: #232323; }
-.reac-opcion .reac-icon { font-size: 1.6rem; }
-.reac-opcion small { color: #888; font-size: .75rem; }
+.reac-opcion:hover {
+  background: rgba(196,148,32,.08);
+  border-color: rgba(196,148,32,.4);
+  transform: translateY(-1px);
+}
+.reac-opcion .reac-icon { font-size: 1.5rem; flex-shrink: 0; }
+.reac-opcion-info { display: flex; flex-direction: column; gap: 2px; }
+.reac-opcion-titulo { font-size: .9rem; font-weight: 600; }
+.reac-opcion-sub { color: #56527a; font-size: .75rem; }
+
+/* paso activo */
 .reac-paso { display: flex; flex-direction: column; gap: 14px; }
-.reac-paso p { color: #ccc; text-align: center; margin: 0; }
+.reac-paso p { color: #9896b0; text-align: center; margin: 0; font-size: .88rem; }
+
+/* botón WA */
 .btn-wa-reac {
-  display: block; text-align: center; background: #25d366; color: #000;
-  font-weight: 700; padding: 12px; border-radius: 10px; text-decoration: none;
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  background: #25d366; color: #000;
+  font-weight: 700; font-size: .92rem; padding: 13px;
+  border-radius: 10px; text-decoration: none;
   transition: background .2s;
 }
 .btn-wa-reac:hover { background: #1db954; }
+
+/* sección código */
 .reac-codigo-section { display: flex; flex-direction: column; gap: 8px; }
-.reac-codigo-label { color: #aaa; font-size: .85rem; }
+.reac-codigo-label { color: #56527a; font-size: .82rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
 .reac-codigo-input {
-  background: #1a1a1a; border: 1px solid #333; border-radius: 8px;
-  color: #fff; padding: 10px 14px; font-size: 1rem; text-align: center;
-  letter-spacing: 4px; font-weight: 700; width: 100%; box-sizing: border-box;
+  background: rgba(255,255,255,.04); border: 1.5px solid rgba(255,255,255,.1); border-radius: 8px;
+  color: #edeaf8; padding: 11px 14px; font-size: 1.05rem; text-align: center;
+  letter-spacing: 5px; font-weight: 700; width: 100%; box-sizing: border-box;
+  transition: border-color .2s, box-shadow .2s;
 }
-.reac-codigo-input:focus { outline: none; border-color: var(--color-primario, #c9a84c); }
+.reac-codigo-input:focus { outline: none; border-color: rgba(196,148,32,.5); box-shadow: 0 0 0 3px rgba(196,148,32,.1); }
+
+/* botón activar */
 .btn-activar-codigo {
-  background: var(--color-primario, #c9a84c); color: #000; border: none;
-  border-radius: 10px; padding: 12px; font-weight: 700; cursor: pointer; transition: background .2s;
+  background: #c49420; color: #07070f; border: none;
+  border-radius: 10px; padding: 13px; font-weight: 700; cursor: pointer;
+  font-size: .93rem; transition: background .2s, opacity .2s;
   width: 100%;
 }
-.btn-activar-codigo:disabled { background: #555; color: #888; cursor: not-allowed; }
-.btn-link-reac { background: none; border: none; color: #888; cursor: pointer; font-size: .85rem; text-align: center; }
-.btn-link-reac:hover { color: #ccc; }
+.btn-activar-codigo:hover:not(:disabled) { background: #d4a832; }
+.btn-activar-codigo:disabled { background: rgba(255,255,255,.08); color: #56527a; cursor: not-allowed; }
+
+/* volver */
+.btn-link-reac {
+  background: none; border: none; color: #56527a; cursor: pointer;
+  font-size: .82rem; font-family: inherit; text-align: center;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  transition: color .18s;
+}
+.btn-link-reac:hover { color: #c49420; }
+
 .field-error { color: #f87171; font-size: .82rem; }
+.spinner-xs {
+  display: inline-block; width: 14px; height: 14px;
+  border: 2px solid rgba(0,0,0,.3); border-top-color: #07070f;
+  border-radius: 50%; animation: spinXs .6s linear infinite; vertical-align: middle;
+}
+@keyframes spinXs { to { transform: rotate(360deg); } }
 @keyframes fadeInBackdropAdm { from { opacity: 0 } to { opacity: 1 } }
 @keyframes slideUpModalAdm { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
-@media (max-width: 480px) { .reac-opciones { flex-direction: column; } }
+
+/* ── Cards de país y plan (grid 2 col) ─────────────────────────── */
+.reac-plan-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .85rem;
+  margin-top: .5rem;
+}
+.reac-plan-opt {
+  background: rgba(255,255,255,.03);
+  border: 1.5px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: inherit;
+  gap: .5rem;
+  padding: 1.1rem 1rem;
+  position: relative;
+  text-align: left;
+  transition: border-color .2s, background .2s, transform .12s;
+}
+.reac-plan-opt:hover {
+  background: rgba(255,255,255,.06);
+  border-color: rgba(196,148,32,.5);
+  transform: translateY(-1px);
+}
+.reac-plan-opt--selected {
+  background: rgba(196,148,32,.07) !important;
+  border-color: #c49420 !important;
+}
+.reac-plan-opt--pro { border-color: rgba(196,148,32,.25); }
+.reac-plan-badge {
+  background: #c49420;
+  border-radius: 20px;
+  color: #0b0a18;
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding: .12rem .55rem;
+  position: absolute;
+  right: .65rem;
+  text-transform: uppercase;
+  top: .65rem;
+}
+.reac-pais-bandera { font-size: 1.75rem; line-height: 1; }
+.reac-plan-name { color: #edeaf8; font-size: .95rem; font-weight: 700; }
+.reac-plan-feats {
+  color: #9896b0; font-size: .75rem; line-height: 1.6;
+  list-style: none; margin: 0; padding: 0;
+}
+.reac-plan-feats li::before { color: #c49420; content: '✓ '; }
+.reac-plan-cta { color: #c49420; font-size: .78rem; font-weight: 600; margin-top: auto; padding-top: .4rem; }
+.reac-btn-volver {
+  background: none; border: none; color: #56527a; cursor: pointer;
+  font-size: .82rem; font-family: inherit;
+  display: flex; align-items: center; gap: 4px;
+  margin-top: 4px; padding: 0; transition: color .18s;
+}
+.reac-btn-volver:hover { color: #c49420; }
+.reac-opcion--disabled { opacity: .4; cursor: not-allowed; }
+.reac-opcion--disabled:hover {
+  transform: none;
+  border-color: rgba(255,255,255,.1);
+  background: rgba(255,255,255,.04);
+}
+@media (max-width: 420px) { .reac-plan-cards { grid-template-columns: 1fr; } }

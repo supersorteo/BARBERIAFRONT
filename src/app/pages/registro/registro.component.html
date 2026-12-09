@@ -64,67 +64,15 @@
       </div>
     }
 
-    <!-- SELECCIÓN DE PLAN -->
-    @if (vista === 'plan') {
-      <div class="registro-card plan-card">
+    <!-- FORMULARIO -->
+    @if (vista === 'form') {
+      <div class="registro-card">
 
         <div class="card-back">
           <button type="button" class="btn-volver" (click)="vista = 'pais'">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
             Volver
           </button>
-        </div>
-
-        <h1 class="card-title">Empezá gratis 14 días</h1>
-        <p class="card-sub">Sin tarjeta. Sin compromiso. Elegí qué características querés probar.</p>
-        <p class="reg-trial-aviso">Los 14 días son <strong>completamente gratis</strong>. Al vencer, podés contratar el plan que probaste o cancelar sin costo.</p>
-
-        <div class="plan-cards">
-
-          <button type="button" class="plan-opt"
-            [class.plan-opt--selected]="planPreseleccionado === 'EMPRENDEDOR'"
-            (click)="elegirPlan('EMPRENDEDOR')">
-            <span class="plan-opt-name">Emprendedor</span>
-            <ul class="plan-opt-feats">
-              <li>Hasta {{ FEATURES_PLAN['PLAN_EMPRENDEDOR'].barberos }} barberos</li>
-              <li>Hasta {{ FEATURES_PLAN['PLAN_EMPRENDEDOR'].servicios }} servicios</li>
-              <li>Hasta {{ FEATURES_PLAN['PLAN_EMPRENDEDOR'].fotos }} fotos</li>
-            </ul>
-            <span class="plan-opt-cta">Probar Emprendedor gratis →</span>
-          </button>
-
-          <button type="button" class="plan-opt plan-opt--pro"
-            [class.plan-opt--selected]="planPreseleccionado === 'PROFESIONAL'"
-            (click)="elegirPlan('PROFESIONAL')">
-            <span class="plan-opt-badge">Recomendado</span>
-            <span class="plan-opt-name">Profesional</span>
-            <ul class="plan-opt-feats">
-              <li>Hasta {{ FEATURES_PLAN['PLAN_PROFESIONAL'].barberos }} barberos</li>
-              <li>Hasta {{ FEATURES_PLAN['PLAN_PROFESIONAL'].servicios }} servicios</li>
-              <li>Fotos ilimitadas</li>
-            </ul>
-            <span class="plan-opt-cta">Probar Profesional gratis →</span>
-          </button>
-
-        </div>
-
-        <p class="plan-nota">¿No sabés cuál elegir? Arrancá con Emprendedor — es el más usado y podés cambiar al vencer el trial.</p>
-
-      </div>
-    }
-
-    <!-- FORMULARIO -->
-    @if (vista === 'form') {
-      <div class="registro-card">
-
-        <div class="card-back">
-          <button type="button" class="btn-volver" (click)="vista = planPreseleccionado ? 'pais' : 'plan'">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
-            Volver
-          </button>
-          @if (planPreseleccionado) {
-            <span class="plan-badge">{{ nombrePlanSeleccionado }}</span>
-          }
         </div>
 
         <h1 class="card-title">Registrar mi negocio</h1>

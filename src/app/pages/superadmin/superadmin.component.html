@@ -229,6 +229,13 @@
                   <span class="sa-code-exp">vence {{ c.fechaVencimiento | date:'dd/MM/yy' }}</span>
                 }
               }
+              <button class="sa-code-del-btn" type="button" (click)="eliminarCodigo(c.codigo)"
+                [disabled]="eliminandoCodigo === c.codigo" title="Eliminar código">
+                @if (eliminandoCodigo === c.codigo) { <span class="sa-spinner sa-spinner--sm"></span> }
+                @else {
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                }
+              </button>
             </div>
           }
         </div>
@@ -417,6 +424,18 @@
                     </button>
                     @if (t.slug !== DEMO_SLUG) {
                       <button
+                        class="sa-renew-btn"
+                        type="button"
+                        (click)="abrirRenovModal(t)"
+                        [disabled]="eliminandoSlug === t.slug || togglingSlug === t.slug"
+                        title="Generar código de renovación"
+                      >
+                        @if (generandoCodRenovacion === t.slug) { <span class="sa-spinner sa-spinner--sm"></span> }
+                        @else {
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                        }
+                      </button>
+                      <button
                         class="sa-toggle-btn"
                         [class.sa-toggle-btn--deactivate]="t.activo"
                         [class.sa-toggle-btn--activate]="!t.activo"
@@ -467,6 +486,34 @@
               <button class="sa-page-btn" [class.active]="paginaNegocios===$index+1" type="button" (click)="paginaNegocios=$index+1">{{ $index+1 }}</button>
             }
             <button class="sa-page-btn" type="button" (click)="paginaNegocios=paginaNegocios+1" [disabled]="paginaNegocios===totalPaginasNegocios">›</button>
+          </div>
+        }
+
+        <!-- Panel código de renovación generado -->
+        @if (codigoRenovacion) {
+          <div class="sa-cred-panel">
+            <div class="sa-cred-header">
+              <span class="sa-cred-icon">🔄</span>
+              <div>
+                <div class="sa-cred-title">Código de renovación — {{ codigoRenovacion.slug }}</div>
+                <div class="sa-cred-sub">Envialo al admin por WhatsApp. Vence el {{ codigoRenovacion.vence }}. Es de un solo uso.</div>
+              </div>
+              <button class="sa-cred-close" type="button" (click)="codigoRenovacion = null">✕</button>
+            </div>
+            <div class="sa-cred-fields">
+              <div class="sa-cred-row">
+                <span class="sa-cred-label">Plan</span>
+                <span class="sa-cred-value">{{ etiquetaPlan(codigoRenovacion.tipo) }}</span>
+              </div>
+              <div class="sa-cred-row">
+                <span class="sa-cred-label">Código</span>
+                <span class="sa-cred-value" style="font-family:monospace;font-size:1.2em;letter-spacing:0.1em">{{ codigoRenovacion.codigo }}</span>
+              </div>
+            </div>
+            <button class="sa-cred-copy" type="button" (click)="copiarCodRenovacion()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copiar código
+            </button>
           </div>
         }
 
@@ -1051,6 +1098,54 @@
         </div>
       </div>
 
+    </div>
+  </div>
+}
+
+<!-- Modal: generar código de renovación -->
+@if (renovModal) {
+  <div class="sa-modal-backdrop">
+    <div class="sa-modal-dialog sa-modal-dialog--sm">
+      <div class="sa-modal-header sa-modal-header--key">
+        <div class="sa-modal-header-left">
+          <div class="sa-modal-icon-badge sa-modal-icon-badge--key">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </div>
+          <div>
+            <div class="sa-modal-title">Código de renovación</div>
+            <div class="sa-modal-sub">{{ renovModal.tenant.nombre }}</div>
+          </div>
+        </div>
+        <button class="sa-modal-close" type="button" (click)="cerrarRenovModal()" [disabled]="!!generandoCodRenovacion">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sa-modal-body">
+        <div class="sa-reset-notice">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          El código vence en 3 días y es de un solo uso. Envialo al admin por WhatsApp.
+        </div>
+        <div class="sa-modal-field" style="margin-top:16px">
+          <label class="sa-modal-label">Plan a renovar</label>
+          <div class="sa-pass-mode-row" style="margin-top:8px">
+            <button class="sa-mode-btn" [class.active]="renovModal.planTipo === 'PLAN_EMPRENDEDOR'"
+              type="button" (click)="renovModal.planTipo = 'PLAN_EMPRENDEDOR'">
+              Emprendedor
+            </button>
+            <button class="sa-mode-btn" [class.active]="renovModal.planTipo === 'PLAN_PROFESIONAL'"
+              type="button" (click)="renovModal.planTipo = 'PLAN_PROFESIONAL'">
+              Profesional
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="sa-modal-footer">
+        <button class="sa-modal-cancel" type="button" (click)="cerrarRenovModal()" [disabled]="!!generandoCodRenovacion">Cancelar</button>
+        <button class="sa-modal-confirm" type="button" (click)="confirmarGenerarCodRenovacion()" [disabled]="!!generandoCodRenovacion">
+          @if (generandoCodRenovacion) { <span class="sa-spinner sa-spinner--sm"></span> Generando... }
+          @else { Generar código }
+        </button>
+      </div>
     </div>
   </div>
 }

@@ -2377,58 +2377,100 @@
       <button class="modal-close-x" type="button" (click)="cerrarModalReactivacion()" aria-label="Cerrar">×</button>
       <h2>Renovar suscripción</h2>
 
-      @if (!opcionPagoElegida) {
-        <p class="reac-desc">Elegí cómo querés pagar para continuar:</p>
+      <!-- PASO 1: Plan -->
+      @if (reacVista === 'plan') {
+        <p class="reac-desc">¿Qué plan querés contratar?</p>
+        <div class="reac-plan-cards">
+          <button type="button" class="reac-plan-opt"
+            [class.reac-plan-opt--selected]="reacPlan === 'EMPRENDEDOR'"
+            (click)="reacPlan='EMPRENDEDOR'; reacVista='pago'">
+            <span class="reac-plan-name">Emprendedor</span>
+            <ul class="reac-plan-feats">
+              <li>Hasta {{ REAC_FEATURES['PLAN_EMPRENDEDOR'].barberos }} barberos</li>
+              <li>Hasta {{ REAC_FEATURES['PLAN_EMPRENDEDOR'].servicios }} servicios</li>
+              <li>Hasta {{ REAC_FEATURES['PLAN_EMPRENDEDOR'].fotos }} fotos</li>
+            </ul>
+            <span class="reac-plan-cta">Contratar →</span>
+          </button>
+          <button type="button" class="reac-plan-opt reac-plan-opt--pro"
+            [class.reac-plan-opt--selected]="reacPlan === 'PROFESIONAL'"
+            (click)="reacPlan='PROFESIONAL'; reacVista='pago'">
+            <span class="reac-plan-badge">Recomendado</span>
+            <span class="reac-plan-name">Profesional</span>
+            <ul class="reac-plan-feats">
+              <li>Hasta {{ REAC_FEATURES['PLAN_PROFESIONAL'].barberos }} barberos</li>
+              <li>Hasta {{ REAC_FEATURES['PLAN_PROFESIONAL'].servicios }} servicios</li>
+              <li>Fotos ilimitadas</li>
+            </ul>
+            <span class="reac-plan-cta">Contratar →</span>
+          </button>
+        </div>
+        <button class="reac-btn-volver" type="button" (click)="cerrarModalReactivacion()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Cancelar
+        </button>
+      }
+
+      <!-- PASO 2: Método de pago -->
+      @if (reacVista === 'pago') {
+        <p class="reac-desc">¿Cómo querés pagar?</p>
         <div class="reac-opciones">
-          <button class="reac-opcion" type="button" (click)="opcionPagoElegida='online'">
-            <span class="reac-icon">💳</span>
-            <span>Pago online</span>
-            <small>Próximamente</small>
-          </button>
-          <button class="reac-opcion" type="button" (click)="opcionPagoElegida='whatsapp'">
+          <button type="button" class="reac-opcion" (click)="abrirWhatsAppYMostrarCodigo()">
             <span class="reac-icon">💬</span>
-            <span>WhatsApp / Transferencia</span>
-            <small>Disponible ahora</small>
+            <div class="reac-opcion-info">
+              <span class="reac-opcion-titulo">WhatsApp / Transferencia</span>
+              <span class="reac-opcion-sub">Disponible ahora · Recibís el código por WA</span>
+            </div>
+          </button>
+          <button type="button" class="reac-opcion reac-opcion--disabled" disabled>
+            <span class="reac-icon">💳</span>
+            <div class="reac-opcion-info">
+              <span class="reac-opcion-titulo">Pago online</span>
+              <span class="reac-opcion-sub">Próximamente</span>
+            </div>
           </button>
         </div>
+        <button class="reac-btn-volver" type="button" (click)="reacVista='plan'">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Volver
+        </button>
       }
 
-      @if (opcionPagoElegida === 'online') {
+      <!-- PASO 4: Código de activación -->
+      @if (reacVista === 'codigo') {
         <div class="reac-paso">
-          <p>El pago online estará disponible pronto.<br>Por ahora, coordiná por WhatsApp.</p>
-          <button class="btn-link-reac" type="button" (click)="opcionPagoElegida=''">← Volver</button>
-        </div>
-      }
-
-      @if (opcionPagoElegida === 'whatsapp') {
-        <div class="reac-paso">
-          <p>Escribinos y coordinamos el pago. Te enviamos el código de renovación.</p>
-          <a [href]="waReactivacionUrl()" target="_blank" rel="noopener noreferrer" class="btn-wa-reac">
-            Escribir por WhatsApp →
-          </a>
+          <p>Escribinos para coordinar el pago. Te enviamos el código de renovación.</p>
+          <button type="button" class="btn-wa-reac" (click)="abrirWhatsAppYMostrarCodigo()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Re-abrir WhatsApp
+          </button>
           <div class="reac-codigo-section">
-            <label class="reac-codigo-label">¿Ya tenés tu código?</label>
+            <label class="reac-codigo-label">¿Ya tenés tu código de renovación?</label>
             <input type="text" class="reac-codigo-input"
               [(ngModel)]="codigoReactivacion"
-              placeholder="8 caracteres"
-              maxlength="8"
+              placeholder="Ej: EMP-ABC12345"
+              maxlength="16"
               (input)="codigoReactivacion=$any($event.target).value.toUpperCase()">
             @if (errorReactivacion) {
               <span class="field-error">{{ errorReactivacion }}</span>
             }
             <button class="btn-activar-codigo" type="button"
               (click)="activarReactivacion()"
-              [disabled]="activandoReactivacion || codigoReactivacion.length < 8">
+              [disabled]="activandoReactivacion || codigoReactivacion.length < 12">
               @if (activandoReactivacion) {
-                <span class="spinner-xs"></span>
+                <span class="spinner-xs"></span> Activando…
               } @else {
-                Activar código
+                Activar código →
               }
             </button>
           </div>
-          <button class="btn-link-reac" type="button" (click)="opcionPagoElegida=''">← Volver</button>
+          <button class="reac-btn-volver" type="button" (click)="reacVista='pago'">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Volver
+          </button>
         </div>
       }
+
     </div>
   </div>
 }

@@ -78,6 +78,14 @@ export class SuperAdminService {
     return this.http.delete<{ eliminados: number }>(`${BASE}/codigos/legacy`);
   }
 
+  generarCodigoRenovacion(slug: string, planTipo: string): Observable<{ codigo: string; tipo: string; vence: string }> {
+    return this.http.post<{ codigo: string; tipo: string; vence: string }>(`${BASE}/tenants/${slug}/codigo-renovacion`, { planTipo });
+  }
+
+  eliminarCodigo(codigo: string): Observable<{ eliminado: string }> {
+    return this.http.delete<{ eliminado: string }>(`${BASE}/codigos/${codigo}`);
+  }
+
   eliminarTenant(slug: string): Observable<{ eliminado: string }> {
     return this.http.delete<{ eliminado: string }>(`${BASE}/tenants/${slug}`);
   }

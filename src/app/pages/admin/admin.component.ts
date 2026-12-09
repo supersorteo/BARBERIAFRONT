@@ -14,6 +14,7 @@ import { PhoneValidatorService } from '../../services/phone-validator.service';
 import { AdminAgendaComponent } from './agenda/admin-agenda.component';
 import { DEMO_SLUG } from '../../demo-credenciales';
 import { TenantContextService } from '../../tenant-context.service';
+import { PAISES, FEATURES_PLAN } from '../../pagos-opciones';
 
 interface FotoSlot { file: File | null; preview: string; url: string; }
 
@@ -97,14 +98,17 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // ── Modal renovación suscripción ─────────────────────────────────
   modalReactivacionAbierto = false;
-  opcionPagoElegida = '';
+  reacVista: 'plan' | 'pago' | 'codigo' = 'plan';
+  reacPlan: 'EMPRENDEDOR' | 'PROFESIONAL' = 'EMPRENDEDOR';
+  readonly REAC_FEATURES = FEATURES_PLAN;
   codigoReactivacion = '';
   errorReactivacion = '';
   activandoReactivacion = false;
 
   abrirModalReactivacion(): void {
     this.modalReactivacionAbierto = true;
-    this.opcionPagoElegida = '';
+    this.reacVista = 'plan';
+    this.reacPlan = 'EMPRENDEDOR';
     this.codigoReactivacion = '';
     this.errorReactivacion = '';
     this.activandoReactivacion = false;
@@ -112,19 +116,27 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
 
   cerrarModalReactivacion(): void {
     this.modalReactivacionAbierto = false;
-    this.opcionPagoElegida = '';
+    this.reacVista = 'plan';
+    this.reacPlan = 'EMPRENDEDOR';
     this.codigoReactivacion = '';
     this.errorReactivacion = '';
     this.activandoReactivacion = false;
   }
 
   waReactivacionUrl(): string {
+    const pais = PAISES.find(p => p.id === (this.configForm?.paisCodigo ?? 'UY')) ?? PAISES.find(p => p.id === 'UY')!;
     const slug = this.usuario?.tenantId ?? '';
-    const nombre = this.negocio.config()?.nombre ?? slug;
+    const nombre = this.configForm?.nombre || slug;
+    const plan = this.reacPlan === 'PROFESIONAL' ? 'Profesional' : 'Emprendedor';
     const msg = encodeURIComponent(
-      `Hola, necesito renovar la suscripción de mi barbería: ${nombre} (${slug})`
+      `Hola, quiero renovar la suscripción de mi barbería: ${nombre} (${slug}). Plan: ${plan}.`
     );
-    return `https://wa.me/59896909509?text=${msg}`;
+    return `whatsapp://send?phone=${pais.telefonoWhatsapp}&text=${msg}`;
+  }
+
+  abrirWhatsAppYMostrarCodigo(): void {
+    window.open(this.waReactivacionUrl(), '_blank');
+    this.reacVista = 'codigo';
   }
 
   activarReactivacion(): void {

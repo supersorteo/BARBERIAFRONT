@@ -399,6 +399,10 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   eliminandoSlug = '';
   reseteandoSlug = '';
   reseteandoDemo = false;
+  generandoCodRenovacion = '';
+  codigoRenovacion: { slug: string; codigo: string; tipo: string; vence: string } | null = null;
+  renovModal: { tenant: TenantResumen; planTipo: 'PLAN_EMPRENDEDOR' | 'PLAN_PROFESIONAL' } | null = null;
+  eliminandoCodigo = '';
 
   // ── Barberos demo ─────────────────────────────────────────────────────────
   demoBarberos: DemoBarbero[] = [];
@@ -1340,6 +1344,81 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
         error: () => {
           this.reseteandoDemo = false;
           this.alert.error('Error al resetear la demo');
+          this.cdr.detectChanges();
+        }
+      });
+    });
+  }
+
+  abrirRenovModal(t: TenantResumen): void {
+    this.renovModal = { tenant: t, planTipo: 'PLAN_EMPRENDEDOR' };
+    this.cdr.detectChanges();
+  }
+
+  cerrarRenovModal(): void {
+    if (this.generandoCodRenovacion) return;
+    this.renovModal = null;
+    this.cdr.detectChanges();
+  }
+
+  confirmarGenerarCodRenovacion(): void {
+    if (!this.renovModal || this.generandoCodRenovacion) return;
+    const { tenant, planTipo } = this.renovModal;
+    this.generandoCodRenovacion = tenant.slug;
+    this.cdr.detectChanges();
+    this.sa.generarCodigoRenovacion(tenant.slug, planTipo).subscribe({
+      next: (res) => {
+        this.generandoCodRenovacion = '';
+        this.codigoRenovacion = { slug: tenant.slug, ...res };
+        this.renovModal = null;
+        const item: CodigoItem = {
+          codigo: res.codigo,
+          tipo: res.tipo as CodigoItem['tipo'],
+          usado: false,
+          usadoPorUsername: null,
+          usadoAt: null,
+          fechaVencimiento: res.vence,
+          creadoAt: new Date().toISOString()
+        };
+        this.codigos = [item, ...this.codigos];
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.generandoCodRenovacion = '';
+        this.alert.error('Error al generar el código de renovación');
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  copiarCodRenovacion(): void {
+    if (!this.codigoRenovacion) return;
+    navigator.clipboard.writeText(this.codigoRenovacion.codigo)
+      .then(() => this.alert.success('Código copiado', this.codigoRenovacion!.codigo))
+      .catch(() => this.alert.error('No se pudo copiar'));
+  }
+
+  eliminarCodigo(codigo: string): void {
+    this.alert.confirm({
+      title: 'Eliminar código',
+      html: `Se eliminará el código <strong>${codigo}</strong>. Esta acción es irreversible.`,
+      confirmText: 'Sí, eliminar',
+      cancelText: 'Cancelar',
+    }).then(confirmed => {
+      if (!confirmed) return;
+      this.eliminandoCodigo = codigo;
+      this.cdr.detectChanges();
+      this.sa.eliminarCodigo(codigo).subscribe({
+        next: () => {
+          this.codigos = this.codigos.filter(c => c.codigo !== codigo);
+          this.eliminandoCodigo = '';
+          if (this.codigoRenovacion?.codigo === codigo) this.codigoRenovacion = null;
+          this.cdr.detectChanges();
+          this.alert.success('Código eliminado');
+        },
+        error: () => {
+          this.eliminandoCodigo = '';
+          this.alert.error('Error al eliminar el código');
           this.cdr.detectChanges();
         }
       });

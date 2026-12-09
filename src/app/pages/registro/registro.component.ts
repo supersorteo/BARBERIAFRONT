@@ -1,13 +1,12 @@
 import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink, ActivatedRoute } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../../auth.service';
 import { TenantContextService } from '../../tenant-context.service';
-import { FEATURES_PLAN, etiquetaPlan, PAISES } from '../../pagos-opciones';
-import type { PlanTipo } from '../../pago.service';
+import { PAISES } from '../../pagos-opciones';
 
 interface RegistroResponse {
   slug: string;
@@ -24,11 +23,8 @@ interface RegistroResponse {
   styleUrl: './registro.component.css'
 })
 export class RegistroComponent implements OnInit {
-  vista: 'pais' | 'plan' | 'form' | 'exito' = 'pais';
+  vista: 'pais' | 'form' | 'exito' = 'pais';
   paisSeleccionado: 'UY' | 'AR' = 'UY';
-  planPreseleccionado: 'EMPRENDEDOR' | 'PROFESIONAL' | null = null;
-  planObjetivo = '';
-  readonly FEATURES_PLAN = FEATURES_PLAN;
   form = { nombreNegocio: '', adminNombre: '', email: '', username: '', password: '', confirmar: '' };
   aceptaTerminos = false;
   slugPreview = '';
@@ -79,7 +75,6 @@ export class RegistroComponent implements OnInit {
   constructor(
     private http: HttpClient,
     private router: Router,
-    private route: ActivatedRoute,
     private location: Location,
     private cdr: ChangeDetectorRef,
     private auth: AuthService,
@@ -87,20 +82,12 @@ export class RegistroComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const plan = this.route.snapshot.queryParams['plan'] as string | undefined;
-    if (plan) {
-      const stripped = plan.toUpperCase().replace('PLAN_', '');
-      if (stripped === 'EMPRENDEDOR' || stripped === 'PROFESIONAL') {
-        this.planPreseleccionado = stripped as 'EMPRENDEDOR' | 'PROFESIONAL';
-        this.planObjetivo = 'PLAN_' + stripped;
-      }
-    }
     this.vista = 'pais';
   }
 
   elegirPais(pais: 'UY' | 'AR'): void {
     this.paisSeleccionado = pais;
-    this.vista = this.planPreseleccionado ? 'form' : 'plan';
+    this.vista = 'form';
   }
 
   get waContactoUrl(): string {
@@ -109,24 +96,6 @@ export class RegistroComponent implements OnInit {
       `Hola, acabo de registrar mi barbería en Corteo y quiero que me activen la cuenta.\n\nPaís: ${pais.nombre}\nNegocio: ${this.resultado?.slug ?? ''}`
     );
     return `https://wa.me/${pais.telefonoWhatsapp}?text=${msg}`;
-  }
-
-  get nombrePlanSeleccionado(): string {
-    if (!this.planPreseleccionado) return '';
-    const tipo: PlanTipo = this.planPreseleccionado === 'EMPRENDEDOR' ? 'PLAN_EMPRENDEDOR' : 'PLAN_PROFESIONAL';
-    return etiquetaPlan(tipo);
-  }
-
-  get featuresPlanSeleccionado() {
-    if (!this.planPreseleccionado) return null;
-    const tipo: PlanTipo = this.planPreseleccionado === 'EMPRENDEDOR' ? 'PLAN_EMPRENDEDOR' : 'PLAN_PROFESIONAL';
-    return this.FEATURES_PLAN[tipo];
-  }
-
-  elegirPlan(tipo: 'EMPRENDEDOR' | 'PROFESIONAL'): void {
-    this.planPreseleccionado = tipo;
-    this.planObjetivo = 'PLAN_' + tipo;
-    this.vista = 'form';
   }
 
   volverAtras(): void {
@@ -189,7 +158,7 @@ export class RegistroComponent implements OnInit {
       email:         this.form.email.trim(),
       username:      this.form.username,
       password:      this.form.password,
-      planObjetivo:  this.planObjetivo || null
+      paisCodigo:    this.paisSeleccionado
     }).subscribe({
       next: (res) => {
         this.resultado = res;

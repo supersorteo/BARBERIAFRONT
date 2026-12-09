@@ -512,7 +512,9 @@ export class NegocioService {
   }
 
   renovarSuscripcion(slug: string, codigo: string): Observable<{ mensaje: string }> {
-    return this.http.post<{ mensaje: string }>(`${this.base}/registro/renovar`, { slug, codigo });
+    // RegistroController vive en /api/registro (sin /v1), igual que el componente de registro
+    const url = this.base.replace('/api/v1', '') + '/api/registro/renovar';
+    return this.http.post<{ mensaje: string }>(url, { slug, codigo });
   }
 
   updateConfig(c: NegocioConfig): Observable<NegocioConfig> {
