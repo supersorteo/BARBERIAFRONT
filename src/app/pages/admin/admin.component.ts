@@ -1482,7 +1482,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.alert.info(
       'Función deshabilitada en la demo',
       `<p>${cuerpo[tipo]}</p>
-       <p style="margin-top:10px">Para gestionar tu propio negocio, adquirí un <strong>código de acceso</strong> y registrá tu barbería real.</p>`
+       <p style="margin-top:10px">Para gestionar tu propio negocio, <strong>registrate gratis</strong> en corteo.app y empezá tu prueba de 14 días.</p>`
     );
   }
 

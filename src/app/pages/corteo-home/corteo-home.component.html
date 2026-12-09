@@ -50,7 +50,7 @@
           </a>
         </div>
 
-        <p class="ch-hero-note">Configuración en 5 minutos · Código de activación requerido</p>
+        <p class="ch-hero-note">Configuración en 5 minutos · 14 días gratis, sin tarjeta</p>
       </div>
 
       <!-- Columna derecha: floating scene -->
@@ -279,7 +279,7 @@
       <div class="container">
         <div class="ch-section-header">
           <h2 class="ch-section-title">Planes simples, sin sorpresas</h2>
-          <p class="ch-section-sub">Elegí tu plan. Activá con tu código de acceso y empezá hoy.</p>
+          <p class="ch-section-sub">Elegí tu plan. Registrate gratis y empezá tu prueba de 14 días hoy.</p>
         </div>
         <div class="ch-planes-grid">
           @for (plan of precios(); track plan.tipo) {
@@ -330,7 +330,7 @@
         Disponible ahora
       </div>
       <h2 class="ch-cta-title">Empezá hoy</h2>
-      <p class="ch-cta-desc">Usá tu código de activación y tenés tu negocio online en menos de 5 minutos.</p>
+      <p class="ch-cta-desc">Registrate gratis y tenés tu negocio online en menos de 5 minutos. 14 días de prueba sin costo.</p>
       <div class="ch-cta-actions">
         <button class="ch-btn-primary ch-btn-lg" (click)="scrollToPlanes()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
@@ -351,14 +351,14 @@
       <div class="ch-faq-item" [class.open]="faqAbierto === 0" (click)="toggleFaq(0)">
         <div class="ch-faq-q"><span>¿Hay período de prueba gratuito?</span><span class="ch-faq-arrow">▾</span></div>
         @if (faqAbierto === 0) {
-          <div class="ch-faq-a">La demo pública en <strong>corteo-app.vercel.app/barberia-demo</strong> es gratuita y permanente: podés probar el sistema completo sin límite de tiempo. Para abrir <em>tu propio negocio</em> con tu nombre, tu dominio y tu configuración, necesitás un código de activación.</div>
+          <div class="ch-faq-a">Sí. Al registrarte obtenés <strong>14 días de prueba gratuita</strong> sin necesidad de tarjeta ni código. Podés configurar tu negocio completo y probarlo con clientes reales. Al vencer el trial elegís un plan para continuar. Además, la demo pública en <strong>corteo-app.vercel.app/barberia-demo</strong> está disponible sin límite de tiempo para explorar el sistema.</div>
         }
       </div>
 
       <div class="ch-faq-item" [class.open]="faqAbierto === 1" (click)="toggleFaq(1)">
-        <div class="ch-faq-q"><span>¿Cómo consigo el código de activación?</span><span class="ch-faq-arrow">▾</span></div>
+        <div class="ch-faq-q"><span>¿Cómo funciona el período de prueba?</span><span class="ch-faq-arrow">▾</span></div>
         @if (faqAbierto === 1) {
-          <div class="ch-faq-a">Escribinos por Instagram o WhatsApp para coordinar la activación. Te explicamos los planes disponibles y el método de pago. Una vez que abonás, recibís el código de activación para configurar tu negocio.</div>
+          <div class="ch-faq-a">No necesitás código para empezar. Al registrarte se activan automáticamente tus 14 días de prueba. Si querés continuar después del trial, elegís un plan y coordinás el pago por Instagram o WhatsApp.</div>
         }
       </div>
 

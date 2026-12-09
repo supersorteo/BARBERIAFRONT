@@ -116,7 +116,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     heroTitulo2: 'corte perfecto',
     heroDesc: 'Reservá tu turno online en segundos. Sin llamadas, sin esperas. Tu barbero favorito, siempre disponible.',
     footerDesc: 'Barbería moderna en el corazón de Montevideo. Más de 10 años dando el mejor corte de la ciudad.',
-    direccion: 'Av. General Rivera 2500, Mvd',
+    direccion: 'Av. General Rivera 2500, Montevideo, Uruguay',
     telefono: '2708-3456',
     email: '',
     whatsapp: '',
@@ -855,7 +855,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     this.cdr.detectChanges();
     const turno: Turno = {
       paciente: this.reservaForm.paciente,
-      telefono: digits ? this.paisCfg.prefijo + digits : '',
+      telefono: digits ? '+' + this.paisCfg.prefijo + digits : '',
       servicio: this.reservaForm.servicio,
       fecha: this.reservaForm.fecha,
       hora: this.reservaForm.hora,

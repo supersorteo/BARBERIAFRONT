@@ -51,7 +51,7 @@
           <button class="sa-nav-btn sa-nav-sub" [class.active]="demoSubTab==='barberos'"
                   (click)="activarDemo('barberos')">
             <svg class="sa-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span class="sa-nav-label">Barberos</span>
+            <span class="sa-nav-label">Profesionales</span>
           </button>
           <button class="sa-nav-btn sa-nav-sub" [class.active]="demoSubTab==='servicios'"
                   (click)="activarDemo('servicios')">
@@ -107,7 +107,7 @@
           @case ('precios') { Precios de planes }
           @case ('demo') {
             @if (demoSubTab === null) { Demo — Barbería }
-            @else if (demoSubTab === 'barberos') { Demo — Barberos }
+            @else if (demoSubTab === 'barberos') { Demo — Profesionales }
             @else if (demoSubTab === 'servicios') { Demo — Servicios }
             @else if (demoSubTab === 'galeria') { Demo — Galería }
             @else { Demo — Categorías }
@@ -598,7 +598,7 @@
       <div class="sa-card-header">
         <span class="sa-card-icon">💈</span>
         <div>
-          <div class="sa-card-title">Barberos de la demo</div>
+          <div class="sa-card-title">Profesionales de la demo</div>
           <div class="sa-card-sub">Solo el superadmin puede gestionarlos. El admin demo los ve en modo lectura.</div>
         </div>
         <div style="display:flex;gap:8px">
