@@ -445,7 +445,8 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     this.modalMapaAbierto = true;
     this.mapaCargado = false;
     this.mapaError = false;
-    setTimeout(() => this.inicializarMapa(), 120);
+    this.cdr.detectChanges();
+    setTimeout(() => this.inicializarMapa(), 350);
   }
 
   cerrarModalMapa(): void {
@@ -466,22 +467,28 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
       const partes = dirLimpia.split(',').map(p => p.trim()).filter(Boolean);
       let data: any[] = [];
 
-      const buscar = async (q: string) => {
+      const buscar = async (q: string): Promise<any[]> => {
         const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=1`;
         const r = await fetch(url, { headers: { 'Accept-Language': 'es' } });
         return r.json();
       };
 
-      data = await buscar(dirLimpia);
+      const intentos = [
+        dirLimpia,
+        partes.length >= 3 ? partes.slice(1).join(', ') : null,
+        partes.length >= 2 ? partes.slice(-2).join(', ') : null,
+        partes.length >= 1 ? partes[partes.length - 1] : null,
+      ].filter((v): v is string => !!v);
 
-      if (!data.length && partes.length > 1) {
-        data = await buscar(partes.slice(1).join(', '));
+      for (const intento of intentos) {
+        data = await buscar(intento);
+        if (data.length) break;
       }
 
       if (!data.length) { this.mapaError = true; this.cdr.detectChanges(); return; }
       const { lat, lon } = data[0];
       const container = document.getElementById('landing-mapa-leaflet');
-      if (!container) return;
+      if (!container) { this.mapaError = true; this.cdr.detectChanges(); return; }
       const L = await import('leaflet');
       this.leafletMap = L.map(container).setView([+lat, +lon], 15);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -505,6 +512,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
         .openPopup();
       this.mapaCargado = true;
       this.cdr.detectChanges();
+      setTimeout(() => this.leafletMap?.invalidateSize(), 50);
     } catch {
       this.mapaError = true;
       this.cdr.detectChanges();
