@@ -480,14 +480,18 @@
 .sa-demo-lock { color: #555; font-size: 0.85rem; }
 
 .sa-demo-reset-btn {
+  align-items: center;
   background: rgba(99,102,241,0.1);
   border: 1px solid rgba(99,102,241,0.3);
   border-radius: 6px;
   color: #818cf8;
   cursor: pointer;
+  display: inline-flex;
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 0.3rem 0.6rem;
+  height: 28px;
+  justify-content: center;
+  padding: 0 0.65rem;
   transition: background 0.18s, border-color 0.18s;
   white-space: nowrap;
 }
@@ -495,14 +499,19 @@
 .sa-demo-reset-btn:disabled { cursor: not-allowed; opacity: 0.45; }
 
 .sa-toggle-btn {
+  align-items: center;
   border: none;
   border-radius: 6px;
   cursor: pointer;
+  display: inline-flex;
   font-size: 0.78rem;
   font-weight: 600;
+  height: 28px;
+  justify-content: center;
   min-width: 80px;
-  padding: 0.3rem 0.7rem;
+  padding: 0 0.7rem;
   transition: background 0.2s;
+  white-space: nowrap;
 }
 .sa-toggle-btn:disabled { cursor: not-allowed; opacity: 0.5; }
 .sa-toggle-btn--deactivate { background: rgba(220,38,38,0.12); color: #f87171; }
