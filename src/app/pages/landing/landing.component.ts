@@ -466,8 +466,16 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     try {
       const dirLimpia = dir.trim()
         .replace(/\s*,\s*/g, ', ')
+        .replace(/\(.*?\)/g, '')
+        .replace(/\bC\/\s*/gi, '')
+        .replace(/\bcalle\s+/gi, '')
         .replace(/#\s*/g, '')
-        .replace(/\bcalle\s+/gi, '');
+        .replace(/N[°º]\s*/g, '')
+        .replace(/\bNro?\.?\s*/gi, '')
+        .replace(/,\s*(Apto?|Apt|Apartamento|Depto?|Dpto|Piso|Interior|Int|Local|Bloque|Torre|Edificio)\.?\s*\w*/gi, '')
+        .replace(/\bCP:?\s*\d+/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
       const partes = dirLimpia.split(',').map(p => p.trim()).filter(Boolean);
       let data: any[] = [];
 
