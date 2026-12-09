@@ -464,7 +464,10 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     const dir = this.config?.direccion;
     if (!dir) { this.mapaError = true; this.cdr.detectChanges(); return; }
     try {
-      const dirLimpia = dir.trim().replace(/\s*,\s*/g, ', ');
+      const dirLimpia = dir.trim()
+        .replace(/\s*,\s*/g, ', ')
+        .replace(/#\s*/g, '')
+        .replace(/\bcalle\s+/gi, '');
       const partes = dirLimpia.split(',').map(p => p.trim()).filter(Boolean);
       let data: any[] = [];
 
