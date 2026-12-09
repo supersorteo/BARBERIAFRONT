@@ -519,7 +519,13 @@
 .sa-toggle-btn--activate { background: rgba(34,197,94,0.12); color: #4ade80; }
 .sa-toggle-btn--activate:hover:not(:disabled) { background: rgba(34,197,94,0.22); }
 
-.sa-td-actions { display: flex; align-items: center; gap: 6px; }
+.sa-td-actions { padding: 0.4rem 0.75rem; vertical-align: middle; }
+.sa-actions-wrap {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
 .sa-delete-btn {
   align-items: center;
   background: rgba(220,38,38,0.08);
