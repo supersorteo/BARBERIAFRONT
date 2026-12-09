@@ -134,6 +134,11 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     return `whatsapp://send?phone=${pais.telefonoWhatsapp}&text=${msg}`;
   }
 
+  irAPagoOnline(): void {
+    const slug = this.usuario?.tenantId;
+    if (slug) this.router.navigate(['/pago/renovar'], { queryParams: { slug } });
+  }
+
   abrirWhatsAppYMostrarCodigo(): void {
     window.open(this.waReactivacionUrl(), '_blank');
     this.reacVista = 'codigo';

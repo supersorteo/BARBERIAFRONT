@@ -400,6 +400,11 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   // ── Modal reactivación suscripción ──────────────────────────────
   abrirModalReactivacion(): void { this.modalReactivacionAbierto = true; }
 
+  irAPagoOnline(): void {
+    this.cerrarModalReactivacion();
+    this.router.navigate(['/pago/renovar'], { queryParams: { slug: this.slugActual } });
+  }
+
   cerrarModalReactivacion(): void {
     this.modalReactivacionAbierto = false;
     this.opcionPagoElegida = '';
