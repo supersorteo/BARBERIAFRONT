@@ -891,6 +891,21 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
+  onCatImgError(e: Event) {
+    const img = e.target as HTMLElement;
+    img.style.display = 'none';
+    const fallback = img.nextElementSibling as HTMLElement;
+    if (fallback) fallback.style.display = 'flex';
+  }
+
+  onModalImgError(e: Event) {
+    (e.target as HTMLElement).style.display = 'none';
+  }
+
+  onGaleriaImgError(e: Event) {
+    (e.target as HTMLImageElement).src = 'https://placehold.co/1400x700/0a0a10/1a1a28?text=Galería';
+  }
+
   private esc(v: string) {
     return v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }

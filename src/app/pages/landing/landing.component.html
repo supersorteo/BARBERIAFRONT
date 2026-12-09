@@ -382,7 +382,7 @@
           <div class="cat-card" (click)="abrirCategoria(cat)">
             <div class="cat-img-wrap">
               <img [src]="cat.imagen" [alt]="cat.nombre"
-                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                   (error)="onCatImgError($event)">
               <div class="cat-img-fallback" style="display:none">
                 {{ cat.emoji || '✂️' }}
               </div>
@@ -430,7 +430,7 @@
               <div class="modal-servicio-carousel">
                 @for (url of imgs; track $index; let i = $index) {
                   <img [src]="img(url)" class="modal-carousel-img" [class.active]="modalCarruselIdx(s.id!) === i"
-                       [alt]="s.nombre" onerror="this.style.display='none'">
+                       [alt]="s.nombre" (error)="onModalImgError($event)">
                 }
                 @if (imgs.length > 1) {
                   <button class="modal-carousel-nav modal-carousel-prev" (click)="modalCarruselPrev(s.id!, imgs.length, $event)">‹</button>
@@ -517,7 +517,7 @@
         @for (g of galeria; track g.id; let i = $index) {
           <div class="carousel-slide" [class.active]="i === carouselIndex" [class.prev]="i === (carouselIndex - 1 + galeria.length) % galeria.length">
             <img [src]="img(g.imagenUrl)" [alt]="g.titulo" loading="lazy"
-                 onerror="this.src='https://placehold.co/1400x700/0a0a10/1a1a28?text=Galería'">
+                 (error)="onGaleriaImgError($event)">
             <div class="carousel-overlay">
               <div class="container">
                 <div class="carousel-content">
