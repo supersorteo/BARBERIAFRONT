@@ -13,6 +13,7 @@ import { AlertService } from '../../shared/alert.service';
 import { TenantContextService } from '../../tenant-context.service';
 import { AuthService } from '../../auth.service';
 import { PhoneValidatorService } from '../../services/phone-validator.service';
+import * as L from 'leaflet';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -489,7 +490,6 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
       const { lat, lon } = data[0];
       const container = document.getElementById('landing-mapa-leaflet');
       if (!container) { this.mapaError = true; this.cdr.detectChanges(); return; }
-      const L = await import('leaflet');
       this.leafletMap = L.map(container).setView([+lat, +lon], 15);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
