@@ -35,6 +35,11 @@
                   "with": "src/environments/environment.prod.ts"
                 }
               ],
+              "optimization": {
+                "scripts": true,
+                "styles": { "minify": true, "inlineCritical": false },
+                "fonts": true
+              },
               "budgets": [
                 { "type": "initial", "maximumWarning": "1MB", "maximumError": "3MB" },
                 { "type": "anyComponentStyle", "maximumWarning": "40kB", "maximumError": "80kB" }
