@@ -3109,6 +3109,7 @@
   margin-top: 4px; padding: 0; transition: color .18s;
 }
 .reac-btn-volver:hover { color: #c49420; }
+.reac-error { color: #e05; font-size: .8rem; text-align: center; margin: .4rem 0 0; }
 .reac-opcion--disabled { opacity: .4; cursor: not-allowed; }
 .reac-opcion--disabled:hover {
   transform: none;

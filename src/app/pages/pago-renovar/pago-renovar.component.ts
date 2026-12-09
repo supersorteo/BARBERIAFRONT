@@ -34,11 +34,22 @@ export class PagoRenovarComponent implements OnInit {
 
   ngOnInit(): void {
     this.slug = (this.route.snapshot.queryParamMap.get('slug') ?? '').trim().toLowerCase().slice(0, 60);
+
+    const paisParam = this.route.snapshot.queryParamMap.get('pais');
+    const paisEncontrado = paisParam ? PAISES.find(p => p.id === paisParam.toUpperCase()) : null;
+    if (paisEncontrado) this.pais = paisEncontrado;
+
+    const planParam = this.route.snapshot.queryParamMap.get('plan') as PlanTipo;
+    if (planParam && TIPOS_PLAN.includes(planParam)) this.plan = planParam;
+
     this.pagos.getPlanPrecios().subscribe({
       next: p => { this.precios = p; this.ajustarPlan(); this.cdr.detectChanges(); },
       error: () => {}
     });
   }
+
+  get paisFijo(): boolean { return !!this.route.snapshot.queryParamMap.get('pais'); }
+  get planFijo(): boolean { return !!this.route.snapshot.queryParamMap.get('plan'); }
 
   get opcionesPlan(): OpcionPlan[] {
     return opcionesDePlan(this.precios, TIPOS_PLAN, this.pais);

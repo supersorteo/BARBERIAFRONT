@@ -402,7 +402,9 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   irAPagoOnline(): void {
     this.cerrarModalReactivacion();
-    this.router.navigate(['/pago/renovar'], { queryParams: { slug: this.slugActual } });
+    this.router.navigate(['/pago/renovar'], {
+      queryParams: { slug: this.slugActual, pais: this.config.paisCodigo ?? 'UY' }
+    });
   }
 
   cerrarModalReactivacion(): void {

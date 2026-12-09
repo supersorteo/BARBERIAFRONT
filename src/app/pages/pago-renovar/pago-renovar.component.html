@@ -14,26 +14,30 @@
       <small class="rn-hint">Es la parte final de tu dirección web: {{ dominio }}/<strong>mi-barberia</strong></small>
     }
 
-    <div class="rn-label">País</div>
-    <div class="rn-paises" role="radiogroup" aria-label="País">
-      @for (p of paises; track p.id) {
-        <button type="button" class="rn-pais" role="radio"
-          [attr.aria-checked]="pais.id === p.id" [class.selected]="pais.id === p.id" (click)="elegirPais(p)">
-          <span aria-hidden="true">{{ p.bandera }}</span> {{ p.nombre }}
-        </button>
-      }
-    </div>
+    @if (!paisFijo) {
+      <div class="rn-label">País</div>
+      <div class="rn-paises" role="radiogroup" aria-label="País">
+        @for (p of paises; track p.id) {
+          <button type="button" class="rn-pais" role="radio"
+            [attr.aria-checked]="pais.id === p.id" [class.selected]="pais.id === p.id" (click)="elegirPais(p)">
+            <span aria-hidden="true">{{ p.bandera }}</span> {{ p.nombre }}
+          </button>
+        }
+      </div>
+    }
 
-    <div class="rn-plans" role="radiogroup" aria-label="Plan">
-      @for (op of opcionesPlan; track op.tipo) {
-        <button type="button" class="rn-plan" role="radio"
-          [attr.aria-checked]="plan === op.tipo" [class.selected]="plan === op.tipo" (click)="plan = op.tipo">
-          <span class="rn-plan-name">{{ op.etiqueta }}</span>
-          <span class="rn-plan-price">{{ op.precio }}</span>
-          @if (op.ahorro) { <span class="rn-plan-ahorro">Ahorrás {{ op.ahorro }}%</span> }
-        </button>
-      }
-    </div>
+    @if (!planFijo) {
+      <div class="rn-plans" role="radiogroup" aria-label="Plan">
+        @for (op of opcionesPlan; track op.tipo) {
+          <button type="button" class="rn-plan" role="radio"
+            [attr.aria-checked]="plan === op.tipo" [class.selected]="plan === op.tipo" (click)="plan = op.tipo">
+            <span class="rn-plan-name">{{ op.etiqueta }}</span>
+            <span class="rn-plan-price">{{ op.precio }}</span>
+            @if (op.ahorro) { <span class="rn-plan-ahorro">Ahorrás {{ op.ahorro }}%</span> }
+          </button>
+        }
+      </div>
+    }
 
     @if (error) {
       <div class="rn-error" role="alert">{{ error }}</div>

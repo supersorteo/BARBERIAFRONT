@@ -2415,22 +2415,27 @@
       @if (reacVista === 'pago') {
         <p class="reac-desc">¿Cómo querés pagar?</p>
         <div class="reac-opciones">
-          <button type="button" class="reac-opcion" (click)="abrirWhatsAppYMostrarCodigo()">
+          <button type="button" class="reac-opcion" (click)="abrirWhatsAppYMostrarCodigo()" [disabled]="reacPagando">
             <span class="reac-icon">💬</span>
             <div class="reac-opcion-info">
               <span class="reac-opcion-titulo">WhatsApp / Transferencia</span>
               <span class="reac-opcion-sub">Disponible ahora · Recibís el código por WA</span>
             </div>
           </button>
-          <button type="button" class="reac-opcion" (click)="irAPagoOnline()">
-            <span class="reac-icon">💳</span>
-            <div class="reac-opcion-info">
-              <span class="reac-opcion-titulo">Pago online</span>
-              <span class="reac-opcion-sub">Próximamente</span>
-            </div>
-          </button>
+          @for (prov of reacProveedoresOnline; track prov) {
+            <button type="button" class="reac-opcion" (click)="reacPagarOnline(prov)" [disabled]="reacPagando">
+              <span class="reac-icon">💳</span>
+              <div class="reac-opcion-info">
+                <span class="reac-opcion-titulo">{{ nombreProveedor[prov] }}</span>
+                <span class="reac-opcion-sub">{{ reacPagando ? 'Redirigiendo…' : 'Próximamente' }}</span>
+              </div>
+            </button>
+          }
         </div>
-        <button class="reac-btn-volver" type="button" (click)="reacVista='plan'">
+        @if (reacError) {
+          <p class="reac-error" role="alert">{{ reacError }}</p>
+        }
+        <button class="reac-btn-volver" type="button" (click)="reacVista='plan'; reacError=''" [disabled]="reacPagando">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
           Volver
         </button>

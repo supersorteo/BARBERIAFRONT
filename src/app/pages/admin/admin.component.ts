@@ -14,7 +14,8 @@ import { PhoneValidatorService } from '../../services/phone-validator.service';
 import { AdminAgendaComponent } from './agenda/admin-agenda.component';
 import { DEMO_SLUG } from '../../demo-credenciales';
 import { TenantContextService } from '../../tenant-context.service';
-import { PAISES, FEATURES_PLAN } from '../../pagos-opciones';
+import { PAISES, FEATURES_PLAN, NOMBRE_PROVEEDOR } from '../../pagos-opciones';
+import { PagoService, PlanTipo, Proveedor } from '../../pago.service';
 
 interface FotoSlot { file: File | null; preview: string; url: string; }
 
@@ -101,6 +102,9 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   reacVista: 'plan' | 'pago' | 'codigo' = 'plan';
   reacPlan: 'EMPRENDEDOR' | 'PROFESIONAL' = 'EMPRENDEDOR';
   readonly REAC_FEATURES = FEATURES_PLAN;
+  readonly nombreProveedor = NOMBRE_PROVEEDOR;
+  reacPagando = false;
+  reacError = '';
   codigoReactivacion = '';
   errorReactivacion = '';
   activandoReactivacion = false;
@@ -118,6 +122,8 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     this.modalReactivacionAbierto = false;
     this.reacVista = 'plan';
     this.reacPlan = 'EMPRENDEDOR';
+    this.reacPagando = false;
+    this.reacError = '';
     this.codigoReactivacion = '';
     this.errorReactivacion = '';
     this.activandoReactivacion = false;
@@ -134,9 +140,27 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     return `whatsapp://send?phone=${pais.telefonoWhatsapp}&text=${msg}`;
   }
 
-  irAPagoOnline(): void {
+  get reacProveedoresOnline(): Proveedor[] {
+    return (PAISES.find(p => p.id === (this.configForm?.paisCodigo ?? 'UY'))?.proveedoresOnline ?? ['PAYPAL']) as Proveedor[];
+  }
+
+  private get reacPlanTipo(): PlanTipo {
+    return this.reacPlan === 'PROFESIONAL' ? 'PLAN_PROFESIONAL' : 'PLAN_EMPRENDEDOR';
+  }
+
+  reacPagarOnline(proveedor: Proveedor): void {
+    if (this.reacPagando) return;
     const slug = this.usuario?.tenantId;
-    if (slug) this.router.navigate(['/pago/renovar'], { queryParams: { slug } });
+    if (!slug) return;
+    this.reacPagando = true;
+    this.reacError = '';
+    this.pagos.iniciarPago(proveedor, this.reacPlanTipo, slug).subscribe({
+      next: checkout => {
+        try { this.pagos.irAlCheckout(checkout.checkoutUrl); }
+        catch { this.reacError = 'No pudimos abrir el pago. Intentá de nuevo.'; this.reacPagando = false; }
+      },
+      error: e => { this.reacError = PagoService.mensajeError(e); this.reacPagando = false; }
+    });
   }
 
   abrirWhatsAppYMostrarCodigo(): void {
@@ -490,6 +514,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     private router: Router,
     private route: ActivatedRoute,
     private zone: NgZone,
+    private pagos: PagoService,
     private alert: AlertService,
     private onboarding: OnboardingService,
     private phoneValidator: PhoneValidatorService,
