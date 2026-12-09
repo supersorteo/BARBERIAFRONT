@@ -75,6 +75,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   diasTotalesPeriodo: number = 14;
   esTrial: boolean = false;
   planNombre: string = '';
+  modoLectura: boolean = false;
   stripDismissed = false;
 
   get zonaVencimiento(): 'verde' | 'amarillo' | 'naranja' | 'rojo' | null {
@@ -110,6 +111,12 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   codigoReactivacion = '';
   errorReactivacion = '';
   activandoReactivacion = false;
+
+  irAPagoRenovar(): void {
+    const slug = this.usuario?.tenantId;
+    const pais = this.configForm?.paisCodigo ?? 'UY';
+    this.router.navigate(['/pago/renovar'], { queryParams: { slug, pais } });
+  }
 
   abrirModalReactivacion(): void {
     this.modalReactivacionAbierto = true;
@@ -459,6 +466,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
           this.esTrial = c.esTrial ?? false;
           this.planNombre = c.planNombre ?? '';
         }
+        this.modoLectura = !!(c.modoLectura);
         this.cargandoConfig = false;
         this.cdr.detectChanges();
       },
@@ -496,6 +504,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   guardarConfig() {
+    if (this.modoLectura) return;
     const waDigits = this.configWaLocal.replace(/\D/g, '');
     this.configForm.whatsapp = waDigits ? this.waAdminCfg.prefijo + waDigits : '';
     this.alert.confirm({
@@ -1400,6 +1409,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     this.servicioFotos[index] = { file: null, preview: '', url: '' };
   }
   guardarServicio() {
+    if (this.modoLectura) return;
     if (!this.servicioForm.nombre || !this.servicioForm.precio) return;
     this.alert.confirm({
       title: this.editandoServicio ? '¿Guardar cambios?' : '¿Crear servicio?',
@@ -1477,6 +1487,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     this.negocio.getBarberos().subscribe({ next: b => { this.barberos = b; this.cdr.detectChanges(); } });
   }
   abrirModalNuevoBarbero() {
+    if (this.modoLectura) return;
     if (this.esDemo) { this.alertDemo(); return; }
     this.editandoBarbero = false; this.barberoEditandoId = null;
     this.barberoForm = this.barberoVacio();
@@ -1766,7 +1777,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   cargarBloqueos() {
     this.negocio.getBloqueos().subscribe({ next: b => { this.bloqueos = b; this.cdr.detectChanges(); } });
   }
-  abrirModalBloqueo() { this.bloqueoForm = this.bloqueoVacio(); this.mostrarModalBloqueo = true; }
+  abrirModalBloqueo() { if (this.modoLectura) return; this.bloqueoForm = this.bloqueoVacio(); this.mostrarModalBloqueo = true; }
   guardarBloqueo() {
     if (!this.bloqueoForm.barberoId || !this.bloqueoForm.fecha) return;
     const barbero = this.barberos.find(b => b.id === +this.bloqueoForm.barberoId);
@@ -1942,6 +1953,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   // ── Nueva reserva manual ────────────────────────────────────────
 
   abrirModalReserva() {
+    if (this.modoLectura) return;
     this.reservaManualForm = this.reservaManualVacia();
     this.rmTelLocal = '';
     this.slotsReservaManual = [];

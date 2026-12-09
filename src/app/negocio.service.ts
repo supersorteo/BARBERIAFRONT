@@ -124,6 +124,7 @@ export interface NegocioConfig {
   esTrial?: boolean;
   planNombre?: string;
   planObjetivo?: string;
+  modoLectura?: boolean;
 }
 
 export interface Categoria {

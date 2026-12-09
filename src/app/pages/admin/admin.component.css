@@ -3131,3 +3131,28 @@
   background: rgba(255,255,255,.04);
 }
 @media (max-width: 420px) { .reac-plan-cards { grid-template-columns: 1fr; } }
+
+/* ── Banner modo solo lectura ── */
+.modo-lectura-banner {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(248,113,113,.1);
+  border-bottom: 1px solid rgba(248,113,113,.35);
+  padding: .8rem 1.2rem;
+  flex-shrink: 0;
+  color: #f87171;
+  font-size: .84rem;
+}
+.mlb-texto { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.mlb-texto strong { font-weight: 600; color: #fca5a5; font-size: .86rem; }
+.mlb-texto span { opacity: .85; }
+.mlb-cta {
+  white-space: nowrap; color: #fbbf24; font-weight: 600;
+  text-decoration: none; font-size: .84rem;
+  border: 1px solid rgba(251,191,36,.35); border-radius: 6px;
+  padding: .3rem .7rem; transition: background .15s;
+}
+.mlb-cta:hover { background: rgba(251,191,36,.12); }
+@media (max-width: 540px) {
+  .modo-lectura-banner { flex-wrap: wrap; }
+  .mlb-cta { margin-left: 0; }
+}

@@ -33,15 +33,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         } else {
           router.navigate([slug ? `/${slug}/login` : '/login']);
         }
-      } else if (err.status === 403 && err.error?.code === 'SUBSCRIPTION_EXPIRED') {
-        const slug = auth.getUser()?.tenantId;
-        auth.logout();
-        alert.error(
-          'Suscripción vencida',
-          'La suscripción de tu barbería venció. Renová tu plan para seguir usando el panel.'
-        ).then(() => {
-          router.navigate(['/pago/renovar'], { queryParams: slug ? { slug } : {} });
-        });
       } else if (err.status === 403 && err.error?.code === 'TENANT_INACTIVE') {
         const slug = auth.getUser()?.tenantId;
         auth.logout();

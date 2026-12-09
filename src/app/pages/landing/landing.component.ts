@@ -307,6 +307,10 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
           this.heroBgUrl = this.negocio.resolveImageUrl(this.config.heroBgUrl);
           setTimeout(() => { this.heroBgLoaded = true; this.cdr.detectChanges(); }, 80);
         }
+        if (c.modoLectura) {
+          this.tenantVencido = true;
+          this.tenantNombreVencido = this.config.nombre || '';
+        }
         this.cdr.detectChanges();
       },
       error: (err) => {

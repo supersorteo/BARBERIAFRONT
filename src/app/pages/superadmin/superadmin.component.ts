@@ -714,8 +714,8 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   guardarSuscripcion(): void {
     if (!this.editModal || this.editModal.guardando) return;
     this.editModal.guardando = true;
-    const { tenant, fechaVencCalc, tipoPlan } = this.editModal;
-    this.sa.actualizarSuscripcion(tenant.slug, fechaVencCalc, tipoPlan).subscribe({
+    const { tenant, fechaInicio, fechaVencCalc, tipoPlan } = this.editModal;
+    this.sa.actualizarSuscripcion(tenant.slug, fechaVencCalc, tipoPlan, fechaInicio).subscribe({
       next: (updated) => {
         const idx = this.tenants.findIndex(x => x.slug === updated.slug);
         if (idx >= 0) this.tenants[idx] = updated;

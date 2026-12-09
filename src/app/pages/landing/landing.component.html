@@ -19,14 +19,15 @@
 }
 
 @if (tenantVencido) {
-  <div class="tenant-bloqueado-screen">
-    <div class="tb-card">
-      <div class="tb-logo">{{ tenantNombreVencido || 'Corteo' }}</div>
-      <div class="tb-icon-lock">🔒</div>
-      <h1>Suscripción vencida</h1>
-      <p>El período de prueba de esta barbería ha finalizado.</p>
-      <p class="tb-sub">¿Sos el dueño?</p>
-      <button class="btn-reactivar" (click)="abrirModalReactivacion()">Reactivar ahora</button>
+  <div class="tenant-inactivo-overlay">
+    <div class="ti-content">
+      <div class="ti-icono">✂️</div>
+      <h2 class="ti-titulo">Agenda no disponible</h2>
+      <p class="ti-desc">
+        Esta barbería no está disponible en este momento.<br>
+        Si querés reservar un turno, volvé más tarde.
+      </p>
+      <p class="ti-disculpa">Disculpá los inconvenientes.</p>
     </div>
   </div>
 }

@@ -95,8 +95,8 @@ export class SuperAdminService {
     return this.http.patch<{ username: string; password: string }>(`${BASE}/tenants/${slug}/reset-password`, body);
   }
 
-  actualizarSuscripcion(slug: string, fechaVencimiento: string, tipoPlan: TipoCodigo): Observable<TenantResumen> {
-    return this.http.patch<TenantResumen>(`${BASE}/tenants/${slug}/suscripcion`, { fechaVencimiento, tipoPlan });
+  actualizarSuscripcion(slug: string, fechaVencimiento: string, tipoPlan: TipoCodigo, fechaRegistro?: string): Observable<TenantResumen> {
+    return this.http.patch<TenantResumen>(`${BASE}/tenants/${slug}/suscripcion`, { fechaVencimiento, tipoPlan, fechaRegistro });
   }
 
   resetDemo(): Observable<{ reset: boolean }> {

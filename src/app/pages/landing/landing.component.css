@@ -197,6 +197,12 @@
   font-size: 0.95rem;
   line-height: 1.6;
 }
+.ti-disculpa {
+  margin-top: .5rem;
+  font-size: .8rem;
+  color: #9a9a9a;
+  opacity: .65;
+}
 .ti-link {
   color: #c9a84c;
   text-decoration: none;

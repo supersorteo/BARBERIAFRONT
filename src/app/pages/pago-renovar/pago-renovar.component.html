@@ -55,6 +55,6 @@
       <p class="rn-note">Mercado Pago está disponible solo para Argentina.</p>
     }
 
-    <a class="rn-back" routerLink="/login">Volver al login</a>
+    <a class="rn-back" [routerLink]="slug ? '/' + slug + '/login' : '/login'">← Volver al panel</a>
   </section>
 </main>
