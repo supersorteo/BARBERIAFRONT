@@ -2313,9 +2313,12 @@
   .sa-code-value { font-size: 0.8rem; letter-spacing: 0.06em; }
   .sa-code-exp { margin-left: 0; }
 
-  /* Gen form — apilado */
-  .sa-gen-form { flex-direction: column; }
-  .sa-gen-field--qty { max-width: 100%; }
+  /* Gen form — apilado en columna */
+  .sa-gen-form { align-items: stretch; flex-direction: column; gap: 0.75rem; }
+  .sa-gen-field { flex: unset; width: 100%; }
+  .sa-gen-field--qty { max-width: 100%; width: 100%; }
+  .sa-gen-field .sa-input,
+  .sa-gen-field .sa-select { box-sizing: border-box; width: 100%; }
   .sa-gen-form .sa-btn { height: 44px; min-width: unset; width: 100%; }
 
   /* Pagination en móvil */
