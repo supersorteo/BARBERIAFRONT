@@ -106,6 +106,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly REAC_FEATURES = FEATURES_PLAN;
   readonly nombreProveedor = NOMBRE_PROVEEDOR;
   reacPagando = false;
+  reacProveedorActivo: import('../../pago.service').Proveedor | null = null;
   reacError = '';
   reacPrecios: import('../../pago.service').PlanPrecioPublico[] = [];
   codigoReactivacion = '';
@@ -135,6 +136,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     this.reacVista = 'plan';
     this.reacPlan = 'EMPRENDEDOR';
     this.reacPagando = false;
+    this.reacProveedorActivo = null;
     this.reacError = '';
     this.codigoReactivacion = '';
     this.errorReactivacion = '';
@@ -174,13 +176,14 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     const slug = this.usuario?.tenantId;
     if (!slug) return;
     this.reacPagando = true;
+    this.reacProveedorActivo = proveedor;
     this.reacError = '';
     this.pagos.iniciarPago(proveedor, this.reacPlanTipo, slug).subscribe({
       next: checkout => {
         try { this.pagos.irAlCheckout(checkout.checkoutUrl); }
-        catch { this.reacError = 'No pudimos abrir el pago. Intentá de nuevo.'; this.reacPagando = false; }
+        catch { this.reacError = 'No pudimos abrir el pago. Intentá de nuevo.'; this.reacPagando = false; this.reacProveedorActivo = null; }
       },
-      error: e => { this.reacError = PagoService.mensajeError(e); this.reacPagando = false; }
+      error: e => { this.reacError = PagoService.mensajeError(e); this.reacPagando = false; this.reacProveedorActivo = null; }
     });
   }
 

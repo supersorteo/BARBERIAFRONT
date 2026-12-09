@@ -2450,7 +2450,7 @@
               <span class="reac-icon">💳</span>
               <div class="reac-opcion-info">
                 <span class="reac-opcion-titulo">{{ nombreProveedor[prov] }}</span>
-                <span class="reac-opcion-sub">{{ reacPagando ? 'Redirigiendo…' : 'Próximamente' }}</span>
+                <span class="reac-opcion-sub">{{ reacPagando && reacProveedorActivo === prov ? 'Redirigiendo…' : 'Próximamente' }}</span>
               </div>
             </button>
           }
