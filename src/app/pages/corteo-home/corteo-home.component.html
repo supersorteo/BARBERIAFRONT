@@ -231,23 +231,40 @@
         <div class="ch-ia-mockup">
           <div class="ch-ia-phone">
             <div class="ch-ia-chat-header">
-              <div class="ch-ia-avatar">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </div>
-              <div>
-                <div class="ch-ia-chat-name">Pelusín</div>
-                <div class="ch-ia-chat-status">IA activa</div>
+              <div class="ch-ia-header-info">
+                <div class="ch-ia-avatar">
+                  <img src="/icons/pelusin-avatar-optimizado.webp" class="ch-ia-avatar-img" alt="Pelusín">
+                </div>
+                <div class="ch-ia-header-text">
+                  <div class="ch-ia-header-row">
+                    <span class="ch-ia-chat-name">Pelusín</span>
+                    <span class="ch-ia-chat-badge">IA</span>
+                  </div>
+                  <div class="ch-ia-chat-status">En línea · Asistente IA</div>
+                </div>
               </div>
             </div>
             <div class="ch-ia-chat-body">
               <div class="ch-ia-msg ch-ia-msg--user">¿Tienen lugar el sábado a las 10?</div>
-              <div class="ch-ia-msg ch-ia-msg--bot">
-                Sí, tenemos lugar con Martín a las 10:00 y 10:30. ¿Te reservo uno?
+              <div class="ch-ia-msg-wrap">
+                <img src="/icons/pelusin-avatar-optimizado.webp" class="ch-ia-mini-avatar" alt="">
+                <div class="ch-ia-msg ch-ia-msg--bot">
+                  Sí, tenemos lugar con Martín a las 10:00 y 10:30. ¿Te reservo uno?
+                </div>
               </div>
               <div class="ch-ia-msg ch-ia-msg--user">Las 10:30 está bien</div>
-              <div class="ch-ia-msg ch-ia-msg--bot">
-                ¡Listo! Turno reservado el sábado a las 10:30 con Martín. Te esperamos 💈
+              <div class="ch-ia-msg-wrap">
+                <img src="/icons/pelusin-avatar-optimizado.webp" class="ch-ia-mini-avatar" alt="">
+                <div class="ch-ia-msg ch-ia-msg--bot">
+                  ¡Listo! Turno reservado el sábado a las 10:30 con Martín. Te esperamos 💈
+                </div>
               </div>
+            </div>
+            <div class="ch-ia-chat-input">
+              <span class="ch-ia-input-placeholder">Escribí tu consulta...</span>
+              <button class="ch-ia-send-btn" disabled>
+                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+              </button>
             </div>
           </div>
         </div>
