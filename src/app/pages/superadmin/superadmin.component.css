@@ -386,6 +386,27 @@
 }
 .sa-table tbody tr:hover td { background: rgba(201,168,76,.04); }
 .sa-row--inactive td { opacity: 0.5; }
+
+/* Fila demo destacada */
+.sa-row--demo td { background: rgba(201,168,76,0.04); }
+.sa-row--demo:hover td { background: rgba(201,168,76,0.08) !important; }
+
+/* Separador demo / barberías reales */
+.sa-demo-separator td {
+  background: transparent;
+  border-bottom: none;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 0.75rem 0.3rem;
+  text-transform: uppercase;
+}
+.sa-demo-separator td span {
+  border-bottom: 1px solid var(--border);
+  display: block;
+  padding-bottom: 0.25rem;
+}
 .sa-td-name { color: var(--text-primary); font-weight: 600; }
 .sa-td-admin { color: var(--text-muted); }
 .sa-td-url { white-space: nowrap; }
@@ -516,21 +537,27 @@
 
 .sa-code-del-btn {
   align-items: center;
-  background: transparent;
-  border: none;
-  border-radius: 4px;
-  color: rgba(248,113,113,0.6);
+  background: rgba(248,113,113,0.08);
+  border: 1px solid rgba(248,113,113,0.25);
+  border-radius: 6px;
+  color: #f87171;
   cursor: pointer;
   display: inline-flex;
-  height: 22px;
+  flex-shrink: 0;
+  height: 26px;
   justify-content: center;
   margin-left: auto;
-  padding: 0 4px;
-  transition: color 0.15s, background 0.15s;
-  width: 22px;
+  padding: 0;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  width: 26px;
 }
-.sa-code-del-btn:hover:not(:disabled) { color: #f87171; background: rgba(248,113,113,0.1); }
-.sa-code-del-btn:disabled { cursor: not-allowed; opacity: 0.4; }
+.sa-code-del-btn:hover:not(:disabled) {
+  background: rgba(248,113,113,0.2);
+  border-color: rgba(248,113,113,0.5);
+  color: #fca5a5;
+}
+.sa-code-del-btn:active:not(:disabled) { background: rgba(248,113,113,0.3); }
+.sa-code-del-btn:disabled { cursor: not-allowed; opacity: 0.35; }
 
 /* Panel credencial reseteada */
 .sa-cred-panel {

@@ -233,7 +233,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     });
 
     this.sa.getTenants().pipe(takeUntil(until$)).subscribe({
-      next: (t) => { this.tenants = t; this.cargando = false; this.cdr.detectChanges(); },
+      next: (t) => { this.tenants = this.ordenarTenants(t); this.cargando = false; this.cdr.detectChanges(); },
       error: () => { this.cargando = false; this.cdr.detectChanges(); }
     });
 
@@ -260,6 +260,18 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   }
 
   actualizarManual(): void { this.cargar(); }
+
+  private ordenarTenants(list: TenantResumen[]): TenantResumen[] {
+    const demo = list.filter(t => t.slug === this.DEMO_SLUG);
+    const rest = list
+      .filter(t => t.slug !== this.DEMO_SLUG)
+      .sort((a, b) => {
+        const da = a.fechaRegistro ? new Date(a.fechaRegistro).getTime() : 0;
+        const db = b.fechaRegistro ? new Date(b.fechaRegistro).getTime() : 0;
+        return db - da;
+      });
+    return [...demo, ...rest];
+  }
 
   etiquetaPlan(planTipo: string | null): string {
     if (!planTipo || planTipo === 'PLAN_TRIAL') return 'Trial';

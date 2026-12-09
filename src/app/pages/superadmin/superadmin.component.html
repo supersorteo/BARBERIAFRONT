@@ -360,8 +360,13 @@
               </tr>
             </thead>
             <tbody>
-              @for (t of tenantsPagina; track t.slug) {
-                <tr [class.sa-row--inactive]="!t.activo">
+              @for (t of tenantsPagina; track t.slug; let i = $index) {
+                @if (i === 1 && tenantsPagina[0]?.slug === DEMO_SLUG) {
+                  <tr class="sa-demo-separator">
+                    <td colspan="8"><span>Barberías reales</span></td>
+                  </tr>
+                }
+                <tr [class.sa-row--inactive]="!t.activo" [class.sa-row--demo]="t.slug === DEMO_SLUG">
                   <td class="sa-td-name">
                     {{ t.nombre }}
                     @if (t.slug === DEMO_SLUG) {
@@ -423,6 +428,7 @@
                       }
                     </button>
                     @if (t.slug !== DEMO_SLUG) {
+                      <!-- Botón renovación por negocio — deshabilitado; usar pestaña Códigos
                       <button
                         class="sa-renew-btn"
                         type="button"
@@ -435,6 +441,7 @@
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
                         }
                       </button>
+                      -->
                       <button
                         class="sa-toggle-btn"
                         [class.sa-toggle-btn--deactivate]="t.activo"
