@@ -7,6 +7,7 @@ import { environment } from '../../../environments/environment';
 import { AuthService } from '../../auth.service';
 import { TenantContextService } from '../../tenant-context.service';
 import { PAISES } from '../../pagos-opciones';
+import { CODIGO_PAGO_KEY } from '../../pago.service';
 
 interface RegistroResponse {
   slug: string;
@@ -25,6 +26,7 @@ interface RegistroResponse {
 export class RegistroComponent implements OnInit {
   vista: 'pais' | 'form' | 'exito' = 'pais';
   paisSeleccionado: 'UY' | 'AR' = 'UY';
+  codigoPago: string | null = null;
   form = { nombreNegocio: '', adminNombre: '', email: '', username: '', password: '', confirmar: '' };
   aceptaTerminos = false;
   slugPreview = '';
@@ -82,7 +84,20 @@ export class RegistroComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.vista = 'pais';
+    try {
+      this.codigoPago = sessionStorage.getItem(CODIGO_PAGO_KEY);
+      if (this.codigoPago) {
+        const paisGuardado = sessionStorage.getItem('corteo.pagoPais');
+        if (paisGuardado === 'AR' || paisGuardado === 'UY') {
+          this.paisSeleccionado = paisGuardado;
+        }
+        this.vista = 'form';
+      } else {
+        this.vista = 'pais';
+      }
+    } catch {
+      this.vista = 'pais';
+    }
   }
 
   elegirPais(pais: 'UY' | 'AR'): void {
@@ -153,14 +168,19 @@ export class RegistroComponent implements OnInit {
     this.loading = true;
     this.error = '';
     this.http.post<RegistroResponse>(this.apiUrl, {
-      nombreNegocio: this.form.nombreNegocio.trim(),
-      adminNombre:   this.form.adminNombre.trim(),
-      email:         this.form.email.trim(),
-      username:      this.form.username,
-      password:      this.form.password,
-      paisCodigo:    this.paisSeleccionado
+      nombreNegocio:    this.form.nombreNegocio.trim(),
+      adminNombre:      this.form.adminNombre.trim(),
+      email:            this.form.email.trim(),
+      username:         this.form.username,
+      password:         this.form.password,
+      paisCodigo:       this.paisSeleccionado,
+      codigoInvitacion: this.codigoPago ?? undefined
     }).subscribe({
       next: (res) => {
+        try {
+          sessionStorage.removeItem(CODIGO_PAGO_KEY);
+          sessionStorage.removeItem('corteo.pagoPais');
+        } catch {}
         this.resultado = res;
         this.vista     = 'exito';
         this.loading   = false;

@@ -162,6 +162,16 @@
 }
 .card-sub { color: #56527a; font-size: .83rem; margin: 0 0 1.1rem; }
 
+.reg-pago-banner {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(60,190,110,.1);
+  border: 1px solid rgba(60,190,110,.25);
+  color: #3cbe6e;
+  font-size: .82rem; font-weight: 500;
+  padding: .6rem .9rem; border-radius: 8px;
+  margin-bottom: 1.2rem;
+}
+
 /* ── FORM ────────────────────────────────────────────────────────── */
 .reg-form { display: flex; flex-direction: column; gap: .65rem; }
 

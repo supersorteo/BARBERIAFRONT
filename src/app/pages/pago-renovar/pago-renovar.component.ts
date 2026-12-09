@@ -66,17 +66,29 @@ export class PagoRenovarComponent implements OnInit {
     this.ajustarPlan();
   }
 
+  get esRenovacion(): boolean {
+    return !!this.route.snapshot.queryParamMap.get('slug');
+  }
+
   pagar(proveedor: Proveedor): void {
     if (this.pagando) return;
     const slug = this.slug.trim().toLowerCase();
-    if (!SLUG_VALIDO.test(slug)) {
-      this.error = 'Ingresá el identificador de tu barbería (el que aparece en tu dirección web).';
+    if (slug && !SLUG_VALIDO.test(slug)) {
+      this.error = 'El identificador no es válido.';
+      return;
+    }
+    if (!slug && this.esRenovacion) {
+      this.error = 'Ingresá el identificador de tu barbería.';
       return;
     }
     this.error = '';
     this.pagando = true;
     this.proveedorActivo = proveedor;
-    this.pagos.iniciarPago(proveedor, this.plan, slug).subscribe({
+    // Para nuevo registro (sin slug) guardamos el país elegido; el registro lo leerá
+    if (!slug) {
+      try { sessionStorage.setItem('corteo.pagoPais', this.pais.id); } catch {}
+    }
+    this.pagos.iniciarPago(proveedor, this.plan, slug || undefined).subscribe({
       next: checkout => {
         try {
           this.pagos.irAlCheckout(checkout.checkoutUrl);

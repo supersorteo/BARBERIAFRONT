@@ -76,7 +76,17 @@
         </div>
 
         <h1 class="card-title">Registrar mi negocio</h1>
-        <p class="card-sub">Completá los datos y empezá hoy</p>
+        <p class="card-sub">
+          @if (codigoPago) { Plan activado · Completá los datos de tu negocio }
+          @else { Completá los datos y empezá hoy }
+        </p>
+
+        @if (codigoPago) {
+          <div class="reg-pago-banner">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Tu pago fue acreditado — el plan se activará al completar el registro.
+          </div>
+        }
 
         <div class="reg-form">
 

@@ -1,13 +1,18 @@
 <main class="rn-page">
   <section class="rn-card">
 
-    <h1 class="rn-title">Renová tu suscripción</h1>
-    <p class="rn-text">Elegí tu país y un plan. Se suma al tiempo que te quede y se activa apenas se acredita el pago.</p>
+    <h1 class="rn-title">{{ esRenovacion ? 'Renová tu suscripción' : 'Elegí tu plan' }}</h1>
+    <p class="rn-text">
+      @if (esRenovacion) { Elegí un plan. Se suma al tiempo que te quede y se activa apenas se acredita el pago. }
+      @else { Pagá tu plan y recibís un código de activación para registrar tu barbería. }
+    </p>
 
-    <label class="rn-label" for="rn-slug">Identificador de tu barbería</label>
-    <input id="rn-slug" class="rn-input" type="text" [(ngModel)]="slug"
-      placeholder="mi-barberia" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" />
-    <small class="rn-hint">Es la parte final de tu dirección web: {{ dominio }}/<strong>mi-barberia</strong></small>
+    @if (esRenovacion) {
+      <label class="rn-label" for="rn-slug">Identificador de tu barbería</label>
+      <input id="rn-slug" class="rn-input" type="text" [(ngModel)]="slug"
+        placeholder="mi-barberia" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" />
+      <small class="rn-hint">Es la parte final de tu dirección web: {{ dominio }}/<strong>mi-barberia</strong></small>
+    }
 
     <div class="rn-label">País</div>
     <div class="rn-paises" role="radiogroup" aria-label="País">
