@@ -217,23 +217,31 @@
         <div class="sa-codes-list">
           @for (c of codigosPagina; track c.codigo) {
             <div class="sa-code-row" [class.sa-code-row--used]="c.usado">
-              <span class="sa-code-value">{{ c.codigo }}</span>
-              <span class="sa-code-type sa-code-type--{{ (c.tipo ?? 'legacy').toLowerCase() }}">{{ labelTipo(c.tipo) }}</span>
-              @if (!c.usado) {
-                <button class="sa-copy-btn" type="button" (click)="copiar(c.codigo)" title="Copiar">⧉</button>
-                <span class="sa-code-badge sa-code-badge--ok">Disponible</span>
-              } @else {
-                <span class="sa-code-badge sa-code-badge--used">Usado</span>
-                <span class="sa-code-by">por {{ c.usadoPorUsername }}</span>
-                @if (c.fechaVencimiento) {
-                  <span class="sa-code-exp">vence {{ c.fechaVencimiento | date:'dd/MM/yy' }}</span>
+              <div class="sa-code-main">
+                <span class="sa-code-value">{{ c.codigo }}</span>
+                <span class="sa-code-type sa-code-type--{{ (c.tipo ?? 'legacy').toLowerCase() }}">{{ labelTipo(c.tipo) }}</span>
+                @if (!c.usado) {
+                  <button class="sa-copy-btn" type="button" (click)="copiar(c.codigo)" title="Copiar">⧉</button>
+                  <span class="sa-code-badge sa-code-badge--ok">Disponible</span>
+                } @else {
+                  <span class="sa-code-badge sa-code-badge--used">Usado</span>
+                  <span class="sa-code-by">por {{ c.usadoPorUsername }}</span>
+                  @if (c.fechaVencimiento) {
+                    <span class="sa-code-exp">vence {{ c.fechaVencimiento | date:'dd/MM/yy' }}</span>
+                  }
                 }
-              }
+              </div>
               <button class="sa-code-del-btn" type="button" (click)="eliminarCodigo(c.codigo)"
                 [disabled]="eliminandoCodigo === c.codigo" title="Eliminar código">
-                @if (eliminandoCodigo === c.codigo) { <span class="sa-spinner sa-spinner--sm"></span> }
-                @else {
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                @if (eliminandoCodigo === c.codigo) {
+                  <span class="sa-spinner sa-spinner--sm"></span>
+                } @else {
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                    <path d="M10 11v6"/><path d="M14 11v6"/>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                  </svg>
                 }
               </button>
             </div>
