@@ -669,6 +669,10 @@
               <small class="tel-error-msg">{{ telefonoValidation.msg }}</small>
             }
           </div>
+          <div class="col-12">
+            <label class="form-label">Email <span style="color:var(--text-muted)">(opcional, para recibir la confirmación)</span></label>
+            <input type="email" class="form-control form-dark" [(ngModel)]="reservaForm.email" placeholder="tu@correo.com" autocomplete="email">
+          </div>
           <div class="col-12 col-sm-6">
             <label class="form-label">Servicio *</label>
             <select class="form-select form-dark" [(ngModel)]="reservaForm.servicio" (change)="onFechaOServicioCambia()">

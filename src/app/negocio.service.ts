@@ -26,6 +26,7 @@ export interface Turno {
   barberoId?: number;
   paciente: string;
   telefono?: string;
+  email?: string;
   servicio?: string;
   fecha: string;
   hora: string;

@@ -14,6 +14,7 @@ import { TenantContextService } from '../../tenant-context.service';
 import { AuthService } from '../../auth.service';
 import { PhoneValidatorService } from '../../services/phone-validator.service';
 import * as L from 'leaflet';
+import { EMAIL_VALIDO } from '../../pago.service';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,7 +33,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   categorias: { nombre: string; emoji: string; imagen: string; servicios: Servicio[] }[] = [];
   categoriaModal: { nombre: string; emoji: string; imagen: string; servicios: Servicio[] } | null = null;
 
-  reservaForm = { paciente: '', servicio: '', fecha: '', hora: '', barberoId: '' };
+  reservaForm = { paciente: '', email: '', servicio: '', fecha: '', hora: '', barberoId: '' };
   telefonoLocal = '';
 
   get paisCfg() { return this.negocio.paisTelCfg(this.config.paisCodigo || 'UY'); }
@@ -883,11 +884,17 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
       this.alert.error('Número inválido', `Ingresá ${this.paisCfg.digitos} dígitos sin el 0 inicial`);
       return;
     }
+    const email = this.reservaForm.email.trim();
+    if (email && !EMAIL_VALIDO.test(email)) {
+      this.alert.error('Email inválido', 'Revisalo o dejá el campo vacío');
+      return;
+    }
     this.enviando = true;
     this.cdr.detectChanges();
     const turno: Turno = {
       paciente: this.reservaForm.paciente,
       telefono: digits ? '+' + this.paisCfg.prefijo + digits : '',
+      email: email || undefined,
       servicio: this.reservaForm.servicio,
       fecha: this.reservaForm.fecha,
       hora: this.reservaForm.hora,
@@ -904,7 +911,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
           barberoNombre: b?.nombre       || '',
           servicio:      t.servicio      || this.reservaForm.servicio
         };
-        this.reservaForm = { paciente: '', servicio: '', fecha: '', hora: '', barberoId: '' };
+        this.reservaForm = { paciente: '', email: '', servicio: '', fecha: '', hora: '', barberoId: '' };
         this.telefonoLocal = '';
         this.slotsDisponibles = [];
         this.enviando = false;
