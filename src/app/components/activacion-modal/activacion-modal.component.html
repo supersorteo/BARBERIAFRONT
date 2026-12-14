@@ -126,6 +126,9 @@
 
           @if (pagoOnlineAbierto) {
             <div class="ac-online" id="ac-online">
+              <label class="ac-nota" for="ac-email">Tu email, para poder recuperar tu código</label>
+              <input id="ac-email" class="ac-email" type="email" [(ngModel)]="email" maxlength="120"
+                autocomplete="email" placeholder="nombre@correo.com" />
               @for (prov of proveedores; track prov) {
                 <button class="ac-prov" type="button" (click)="pagarOnline(prov)" [disabled]="pagando">
                   <span class="ac-prov-name">{{ nombreProveedor[prov] }}</span>

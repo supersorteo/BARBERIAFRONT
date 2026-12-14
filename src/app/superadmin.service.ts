@@ -42,6 +42,19 @@ export interface DemoConfig {
   horario3: string | null;
 }
 
+export interface PagoAdmin {
+  referencia: string;
+  creadoAt: string;
+  proveedor: string;
+  plan: string;
+  monto: number;
+  moneda: string;
+  estado: string;
+  email: string | null;
+  tenantId: string | null;
+  codigo: string | null;
+}
+
 @Injectable({ providedIn: 'root' })
 export class SuperAdminService {
   constructor(private http: HttpClient) {}
@@ -56,6 +69,10 @@ export class SuperAdminService {
 
   toggleTenant(slug: string): Observable<{ activo: boolean; slug: string }> {
     return this.http.patch<{ activo: boolean; slug: string }>(`${BASE}/tenants/${slug}/toggle`, {});
+  }
+
+  getPagos(email: string): Observable<PagoAdmin[]> {
+    return this.http.get<PagoAdmin[]>(`${BASE}/pagos`, { params: email ? { email } : {} });
   }
 
   getCodigos(): Observable<CodigoItem[]> {

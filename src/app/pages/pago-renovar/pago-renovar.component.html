@@ -14,6 +14,13 @@
       <small class="rn-hint">Es la parte final de tu dirección web: {{ dominio }}/<strong>mi-barberia</strong></small>
     }
 
+    @if (!esRenovacion) {
+      <label class="rn-label" for="rn-email">Tu email</label>
+      <input id="rn-email" class="rn-input" type="email" [(ngModel)]="email" maxlength="120"
+        autocomplete="email" placeholder="nombre@correo.com" />
+      <small class="rn-hint">Lo usamos para que puedas recuperar tu código.</small>
+    }
+
     @if (!paisFijo) {
       <div class="rn-label">País</div>
       <div class="rn-paises" role="radiogroup" aria-label="País">

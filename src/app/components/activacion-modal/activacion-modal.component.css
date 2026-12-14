@@ -470,3 +470,15 @@ button:focus-visible, a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .ac-modal, .ac-skeleton { animation: none; }
 }
+
+.ac-email {
+  background: #15142a;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  color: inherit;
+  font: inherit;
+  padding: .6rem .85rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+.ac-email:focus { border-color: rgba(196,148,32,.5); outline: none; }

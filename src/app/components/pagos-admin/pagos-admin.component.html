@@ -1,0 +1,38 @@
+<form class="pa-buscar" (ngSubmit)="buscar()">
+  <input class="pa-input" type="search" name="email" [(ngModel)]="email" placeholder="Buscar por email" aria-label="Buscar por email" />
+  <button class="pa-btn" type="submit" [disabled]="cargando">Buscar</button>
+</form>
+
+@if (error) {
+  <p class="pa-aviso" role="alert">{{ error }}</p>
+} @else if (cargando) {
+  <p class="pa-aviso">Cargando…</p>
+} @else if (pagos.length === 0) {
+  <p class="pa-aviso">No hay pagos para mostrar.</p>
+} @else {
+  <div class="pa-scroll">
+    <table class="pa-tabla">
+      <thead>
+        <tr><th>Fecha</th><th>Email o negocio</th><th>Plan</th><th>Monto</th><th>Pasarela</th><th>Estado</th><th>Código</th></tr>
+      </thead>
+      <tbody>
+        @for (p of pagos; track p.referencia) {
+          <tr>
+            <td>{{ p.creadoAt | date:'dd/MM/yy HH:mm' }}</td>
+            <td>{{ p.email ?? p.tenantId ?? '—' }}</td>
+            <td>{{ p.plan === 'PLAN_EMPRENDEDOR' ? 'Emprendedor' : 'Profesional' }}</td>
+            <td>{{ p.moneda }} {{ p.monto }}</td>
+            <td>{{ p.proveedor === 'PAYPAL' ? 'PayPal' : 'Mercado Pago' }}</td>
+            <td><span class="pa-estado" [class.pa-ok]="p.estado === 'APROBADO'">{{ p.estado }}</span></td>
+            <td>
+              @if (p.codigo && p.estado === 'APROBADO') {
+                <button class="pa-codigo" type="button" (click)="copiar(p.codigo)" title="Copiar">{{ p.codigo }}</button>
+              } @else { — }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+<p class="pa-nota">Se muestran las 100 órdenes más recientes.</p>

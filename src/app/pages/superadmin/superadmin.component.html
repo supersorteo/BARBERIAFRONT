@@ -30,6 +30,11 @@
         <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M7 12h.01"/><path d="M17 12h.01"/></svg>
         <span class="sa-nav-label">Códigos</span>
       </button>
+      <button class="sa-nav-btn" [class.active]="tabActiva==='pagos'"
+              (click)="tabActiva='pagos'; sidebarOpen=false">
+        <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span class="sa-nav-label">Pagos</span>
+      </button>
       <button class="sa-nav-btn" [class.active]="tabActiva==='precios'"
               (click)="tabActiva='precios'; sidebarOpen=false">
         <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -104,6 +109,7 @@
           @case ('resumen') { Resumen general }
           @case ('negocios') { Negocios registrados }
           @case ('codigos') { Códigos de invitación }
+          @case ('pagos') { Pagos online }
           @case ('precios') { Precios de planes }
           @case ('demo') {
             @if (demoSubTab === null) { Demo — Barbería }
@@ -262,6 +268,15 @@
       }
     </section>
 
+      </div>
+    }
+
+    <!-- ── Tab: Pagos ── -->
+    @if (tabActiva === 'pagos') {
+      <div class="sa-tab-content">
+        <section class="sa-card">
+          <app-pagos-admin />
+        </section>
       </div>
     }
 

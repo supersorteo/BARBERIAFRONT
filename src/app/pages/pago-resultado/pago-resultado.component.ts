@@ -4,7 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { CODIGO_PAGO_KEY, OrdenPago, PagoService } from '../../pago.service';
 
-type Vista = 'cargando' | 'aprobado' | 'pendiente' | 'rechazado' | 'cancelado' | 'error';
+type Vista = 'cargando' | 'aprobado' | 'pendiente' | 'rechazado' | 'reembolsado' | 'cancelado' | 'error';
 
 const REFERENCIA = /^[0-9a-fA-F-]{36}$/;
 const PAYMENT_ID = /^\d{1,20}$/;
@@ -46,7 +46,7 @@ export class PagoResultadoComponent implements OnInit, OnDestroy {
     this.paymentId = q.get('payment_id') ?? q.get('collection_id') ?? '';
 
     if (!REFERENCIA.test(this.referencia)) {
-      this.fallar('No encontramos los datos de tu pago. Si ya pagaste, tu suscripción se activa sola en unos minutos.');
+      this.fallar('No encontramos los datos de tu pago. Si ya pagaste, escribinos por WhatsApp con el email que usaste.');
       return;
     }
     if (!PAYMENT_ID.test(this.paymentId)) this.paymentId = '';
@@ -117,6 +117,8 @@ export class PagoResultadoComponent implements OnInit, OnDestroy {
       this.vista = 'aprobado';
     } else if (orden.estado === 'RECHAZADO' || orden.estado === 'MONTO_INVALIDO') {
       this.vista = 'rechazado';
+    } else if (orden.estado === 'REEMBOLSADO') {
+      this.vista = 'reembolsado';
     } else if (this.cancelado) {
       this.vista = 'cancelado';
     } else if (this.intentos < MAX_INTENTOS) {

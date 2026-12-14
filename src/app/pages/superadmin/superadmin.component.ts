@@ -8,12 +8,13 @@ import { AuthService } from '../../auth.service';
 import { AlertService } from '../../shared/alert.service';
 import { SuperAdminDeactivatable } from '../../guards/superadmin-deactivate.guard';
 import { NegocioService } from '../../negocio.service';
+import { PagosAdminComponent } from '../../components/pagos-admin/pagos-admin.component';
 import { PhoneValidatorService } from '../../services/phone-validator.service';
 
 @Component({
   selector: 'app-superadmin',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, PagosAdminComponent],
   templateUrl: './superadmin.component.html',
   styleUrl: './superadmin.component.css'
 })

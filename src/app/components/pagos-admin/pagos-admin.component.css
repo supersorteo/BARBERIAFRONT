@@ -1,0 +1,11 @@
+.pa-buscar { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.pa-input, .pa-btn { border: 1px solid rgba(128,128,128,.35); border-radius: 8px; font: inherit; padding: .55rem .85rem; }
+.pa-input { background: transparent; color: inherit; flex: 1; min-width: 0; }
+.pa-btn, .pa-codigo { background: transparent; color: inherit; cursor: pointer; }
+.pa-scroll { overflow-x: auto; }
+.pa-tabla { border-collapse: collapse; font-size: .85rem; width: 100%; }
+.pa-tabla th, .pa-tabla td { border-bottom: 1px solid rgba(128,128,128,.2); padding: .55rem .7rem; text-align: left; white-space: nowrap; }
+.pa-estado { opacity: .75; }
+.pa-ok { color: #3fb37f; opacity: 1; }
+.pa-codigo { border: 1px dashed rgba(196,148,32,.6); border-radius: 6px; font-family: monospace; padding: .2rem .5rem; }
+.pa-aviso, .pa-nota { font-size: .85rem; opacity: .7; }

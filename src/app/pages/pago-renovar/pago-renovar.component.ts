@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { PLANES, PagoService, PlanPrecioPublico, PlanTipo, Proveedor } from '../../pago.service';
+import { EMAIL_VALIDO, PLANES, PagoService, PlanPrecioPublico, PlanTipo, Proveedor } from '../../pago.service';
 import {
   NOMBRE_PROVEEDOR, OpcionPlan, PAISES, PaisConfig,
   formatoPrecio, opcionesDePlan, precioProveedor, proveedoresDisponibles
@@ -24,6 +24,7 @@ export class PagoRenovarComponent implements OnInit {
   readonly dominio = window.location.host;
   pais: PaisConfig = PAISES[0];
   slug = '';
+  email = '';
   plan: PlanTipo = 'PLAN_EMPRENDEDOR';
   precios: PlanPrecioPublico[] = [];
   pagando = false;
@@ -92,6 +93,11 @@ export class PagoRenovarComponent implements OnInit {
       this.error = 'Ingresá el identificador de tu barbería.';
       return;
     }
+    const email = this.email.trim();
+    if (!slug && !EMAIL_VALIDO.test(email)) {
+      this.error = 'Ingresá un email válido para poder entregarte el código.';
+      return;
+    }
     this.error = '';
     this.pagando = true;
     this.proveedorActivo = proveedor;
@@ -99,7 +105,7 @@ export class PagoRenovarComponent implements OnInit {
     if (!slug) {
       try { sessionStorage.setItem('corteo.pagoPais', this.pais.id); } catch {}
     }
-    this.pagos.iniciarPago(proveedor, this.plan, slug || undefined).subscribe({
+    this.pagos.iniciarPago(proveedor, this.plan, slug || undefined, slug ? undefined : email).subscribe({
       next: checkout => {
         try {
           this.pagos.irAlCheckout(checkout.checkoutUrl);

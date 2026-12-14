@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { PLANES, PagoService, PlanPrecioPublico, PlanTipo, Proveedor } from '../../pago.service';
+import { EMAIL_VALIDO, PLANES, PagoService, PlanPrecioPublico, PlanTipo, Proveedor } from '../../pago.service';
 import {
   FEATURES_PLAN, NOMBRE_PROVEEDOR, OpcionPlan, PAISES, PaisConfig,
   etiquetaPlan, formatoPrecio, mensajeWhatsapp, opcionesDePlan, precioLocal, precioProveedor,
@@ -46,6 +46,7 @@ export class ActivacionModalComponent implements OnInit {
   pagando = false;
   proveedorActivo: Proveedor | null = null;
   errorPago = '';
+  email = '';
   codigo = '';
   errorLocal = '';
 
@@ -208,10 +209,15 @@ export class ActivacionModalComponent implements OnInit {
 
   pagarOnline(proveedor: Proveedor): void {
     if (this.pagando || !this.plan) return;
+    const email = this.email.trim();
+    if (!EMAIL_VALIDO.test(email)) {
+      this.errorPago = 'Ingresá un email válido para poder entregarte el código.';
+      return;
+    }
     this.pagando = true;
     this.proveedorActivo = proveedor;
     this.errorPago = '';
-    this.pagos.iniciarPago(proveedor, this.plan).subscribe({
+    this.pagos.iniciarPago(proveedor, this.plan, undefined, email).subscribe({
       next: checkout => {
         try {
           this.antesDePagar.emit();

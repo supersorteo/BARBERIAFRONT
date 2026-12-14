@@ -37,7 +37,11 @@
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
         <h1 class="pr-title">Tu pago está en proceso</h1>
-        <p class="pr-text">Mercado Pago todavía no lo acreditó. Cuando se apruebe, tu suscripción se activa automáticamente y no tenés que hacer nada más.</p>
+        @if (orden?.tenantId) {
+          <p class="pr-text">Todavía no se acreditó. Cuando se apruebe, tu suscripción se activa sola y no tenés que hacer nada más.</p>
+        } @else {
+          <p class="pr-text">Todavía no se acreditó. Volvé a verificar en unos minutos, o escribinos por WhatsApp con el email que usaste y te damos tu código.</p>
+        }
         <button class="pr-btn" type="button" (click)="reintentar()">Volver a verificar</button>
       }
 
@@ -52,6 +56,15 @@
         } @else {
           <a class="pr-btn" routerLink="/registro">Volver a intentar</a>
         }
+      }
+
+      @case ('reembolsado') {
+        <div class="pr-icon pr-wait" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        </div>
+        <h1 class="pr-title">Este pago fue reembolsado</h1>
+        <p class="pr-text">El dinero se devolvió, así que este código ya no está disponible.</p>
+        <a class="pr-btn pr-btn-sec" routerLink="/">Volver al inicio</a>
       }
 
       @case ('cancelado') {

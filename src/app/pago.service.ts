@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../environments/environment';
 
 export type PlanTipo = 'PLAN_EMPRENDEDOR' | 'PLAN_PROFESIONAL';
-export type EstadoPago = 'PENDIENTE' | 'APROBADO' | 'RECHAZADO' | 'MONTO_INVALIDO';
+export type EstadoPago = 'PENDIENTE' | 'APROBADO' | 'RECHAZADO' | 'MONTO_INVALIDO' | 'REEMBOLSADO';
 export type Proveedor = 'MERCADOPAGO' | 'PAYPAL';
 
 export interface CheckoutCreado { referencia: string; checkoutUrl: string; }
@@ -27,6 +27,7 @@ export const PLANES: { tipo: PlanTipo; label: string }[] = [
 ];
 
 export const CODIGO_PAGO_KEY = 'corteo.codigoPago';
+export const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const BORRADOR_REGISTRO_KEY = 'corteo.registroBorrador';
 export const ESPERANDO_CODIGO_KEY = 'corteo.esperandoCodigo';
 
@@ -41,18 +42,18 @@ export class PagoService {
     return this.http.get<PlanPrecioPublico[]>(`${this.raiz}/api/plan-precios`);
   }
 
-  crearOrdenMercadoPago(plan: PlanTipo, tenantId?: string): Observable<CheckoutCreado> {
-    return this.http.post<CheckoutCreado>(`${this.base}/mercadopago/orden`, { plan, tenantId: tenantId ?? null });
+  crearOrdenMercadoPago(plan: PlanTipo, tenantId?: string, email?: string): Observable<CheckoutCreado> {
+    return this.http.post<CheckoutCreado>(`${this.base}/mercadopago/orden`, { plan, tenantId: tenantId ?? null, email: email ?? null });
   }
 
-  crearOrdenPayPal(plan: PlanTipo, tenantId?: string): Observable<CheckoutCreado> {
-    return this.http.post<CheckoutCreado>(`${this.base}/paypal/orden`, { plan, tenantId: tenantId ?? null });
+  crearOrdenPayPal(plan: PlanTipo, tenantId?: string, email?: string): Observable<CheckoutCreado> {
+    return this.http.post<CheckoutCreado>(`${this.base}/paypal/orden`, { plan, tenantId: tenantId ?? null, email: email ?? null });
   }
 
-  iniciarPago(proveedor: Proveedor, plan: PlanTipo, tenantId?: string): Observable<CheckoutCreado> {
+  iniciarPago(proveedor: Proveedor, plan: PlanTipo, tenantId?: string, email?: string): Observable<CheckoutCreado> {
     return proveedor === 'PAYPAL'
-      ? this.crearOrdenPayPal(plan, tenantId)
-      : this.crearOrdenMercadoPago(plan, tenantId);
+      ? this.crearOrdenPayPal(plan, tenantId, email)
+      : this.crearOrdenMercadoPago(plan, tenantId, email);
   }
 
   capturarPayPal(referencia: string, orderId: string): Observable<OrdenPago> {
