@@ -8,7 +8,7 @@ export function enlaceWhatsapp(telefono: string | undefined | null, mensaje: str
   if (!digitos) return '';
   // Los teléfonos se guardan con prefijo; solo se agrega si es un número local sin él
   const completo = digitos.length <= pais.digitos ? pais.prefijo + digitos : digitos;
-  return `https://wa.me/${completo}` + (mensaje ? `?text=${encodeURIComponent(mensaje)}` : '');
+  return `whatsapp://send?phone=${completo}` + (mensaje ? `&text=${encodeURIComponent(mensaje)}` : '');
 }
 
 export function textoRecordatorio(d: { paciente: string; negocio: string; fecha: string; hora: string; barbero?: string }): string {

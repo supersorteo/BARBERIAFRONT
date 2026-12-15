@@ -9,6 +9,7 @@ import {
   NegocioService, Servicio, Turno, Barbero, HorarioBarbero, BloqueoHorario, Galeria, DashboardHoy, DashboardRango, ClienteResumen, SlotDisponible, UsuarioAdmin, NegocioConfig, Categoria
 } from '../../negocio.service';
 import { enlaceWhatsapp, textoRecordatorio } from '../../shared/whatsapp';
+import { UrlSeguraPipe } from '../../shared/url-segura.pipe';
 import { esEmailValido } from '../../shared/email';
 import { AuthService, AuthUser } from '../../auth.service';
 import { AlertService } from '../../shared/alert.service';
@@ -28,7 +29,7 @@ type PeriodoDashboard = 'hoy' | 'semana' | 'mes';
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, FormsModule, AdminAgendaComponent, GoogleCalendarComponent],
+  imports: [CommonModule, FormsModule, AdminAgendaComponent, GoogleCalendarComponent, UrlSeguraPipe],
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.css', './admin-premium.css']
 })

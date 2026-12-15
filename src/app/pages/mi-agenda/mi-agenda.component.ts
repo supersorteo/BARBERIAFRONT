@@ -1,4 +1,5 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { UrlSeguraPipe } from '../../shared/url-segura.pipe';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -16,7 +17,7 @@ interface FotoSlot { file: File | null; preview: string; url: string; }
 @Component({
   selector: 'app-mi-agenda',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, UrlSeguraPipe],
   templateUrl: './mi-agenda.component.html',
   styleUrl: './mi-agenda.component.css'
 })
