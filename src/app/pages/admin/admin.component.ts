@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
+import { GoogleCalendarComponent } from '../../components/google-calendar/google-calendar.component';
 import { forkJoin, tap } from 'rxjs';
 import {
   NegocioService, Servicio, Turno, Barbero, HorarioBarbero, BloqueoHorario, Galeria, DashboardHoy, DashboardRango, ClienteResumen, SlotDisponible, UsuarioAdmin, NegocioConfig, Categoria
@@ -25,7 +26,7 @@ type PeriodoDashboard = 'hoy' | 'semana' | 'mes';
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, FormsModule, AdminAgendaComponent],
+  imports: [CommonModule, FormsModule, AdminAgendaComponent, GoogleCalendarComponent],
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.css', './admin-premium.css']
 })

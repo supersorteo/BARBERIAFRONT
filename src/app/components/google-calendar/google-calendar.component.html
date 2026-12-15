@@ -1,0 +1,10 @@
+@if (disponible) {
+  <div class="gcal">
+    <span>{{ conectado ? 'Google Calendar conectado' : 'Conectá tu Google Calendar' }}</span>
+    @if (conectado) {
+      <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="ocupado" (click)="desconectar()">Desconectar</button>
+    } @else {
+      <button type="button" class="btn btn-sm btn-primary" [disabled]="ocupado" (click)="autorizar()">Conectar</button>
+    }
+  </div>
+}

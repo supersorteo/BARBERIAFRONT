@@ -229,6 +229,9 @@
 
   @if (tabActiva === 'agenda') {
     <div class="admin-tab-panel">
+      @if (usuario?.tenantId; as negocioId) {
+        <app-google-calendar [tenantId]="negocioId" />
+      }
       <app-admin-agenda [barberos]="barberos" [servicios]="servicios" [revision]="revisionAgenda"
         (seleccionar)="abrirDetalleAgenda($event)" (nueva)="nuevaReservaAgenda($event)" />
     </div>
