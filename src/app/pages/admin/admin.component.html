@@ -1850,6 +1850,11 @@
           <input class="form-control form-dark" [(ngModel)]="barberoForm.especialidad" placeholder="Cortes modernos y barba">
         </div>
         <div class="mb-3">
+          <label class="form-label">Email para avisos</label>
+          <input type="email" class="form-control form-dark" [(ngModel)]="barberoEmail" placeholder="barbero@correo.com" maxlength="120">
+          <small style="opacity:.7">Recibe un correo cuando le reservan o le cancelan un turno. No se muestra a los clientes.</small>
+        </div>
+        <div class="mb-3">
           <label class="form-label">Foto</label>
           <div class="foto-slots">
             @if (barberoFoto.preview) {

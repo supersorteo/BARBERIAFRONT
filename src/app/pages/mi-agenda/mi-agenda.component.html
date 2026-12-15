@@ -440,6 +440,11 @@
                   <label class="mpanel-label">Especialidad</label>
                   <input type="text" class="mpanel-input" [(ngModel)]="perfilForm.especialidad" placeholder="Ej: Cortes clásicos, degradados, barbas...">
                 </div>
+                <div class="mpanel-form-group" style="margin-top:16px">
+                  <label class="mpanel-label">Email para avisos</label>
+                  <input type="email" class="mpanel-input" [(ngModel)]="miEmail" maxlength="120" placeholder="tu@correo.com">
+                  <small style="opacity:.7">Te avisamos por correo cuando te reservan o cancelan un turno. No se muestra a los clientes.</small>
+                </div>
                 <div style="margin-top:20px">
                   <button class="mpanel-btn-gold" (click)="guardarPerfil()" [disabled]="guardandoPerfil || subiendoFoto">
                     @if (subiendoFoto) { Subiendo foto... }

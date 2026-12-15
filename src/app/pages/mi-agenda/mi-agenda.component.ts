@@ -7,6 +7,7 @@ import { DEMO_SLUG } from '../../demo-credenciales';
 import { gsap } from 'gsap';
 import { NegocioService, Turno, BloqueoHorario, Barbero } from '../../negocio.service';
 import { enlaceWhatsapp, textoRecordatorio } from '../../shared/whatsapp';
+import { esEmailValido } from '../../shared/email';
 import { AuthService, AuthUser } from '../../auth.service';
 import { AlertService } from '../../shared/alert.service';
 
@@ -32,6 +33,8 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
 
   nombreNegocio = '';
   paisCodigo = 'UY';
+  miEmail = '';
+  private miEmailOriginal = '';
   logoNegocio = '';
 
   // Agenda
@@ -79,6 +82,7 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
     this.cargar();
     this.cargarBloqueos();
     this.cargarPerfil();
+    this.negocio.getMiEmail().subscribe({ next: r => { this.miEmail = r.email; this.miEmailOriginal = r.email; this.cdr.detectChanges(); }, error: () => {} });
     this.negocio.getConfig().subscribe({ next: c => {
       this.nombreNegocio = c.nombre || '';
       this.paisCodigo = c.paisCodigo || 'UY';
@@ -257,6 +261,10 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   guardarPerfil() {
+    if (this.miEmail.trim() && !esEmailValido(this.miEmail)) {
+      this.alert.error('El email no es válido');
+      return;
+    }
     this.guardandoPerfil = true;
     const persistir = () => {
       this.negocio.actualizarMiPerfil(this.perfilForm).subscribe({
@@ -264,6 +272,12 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
           this.guardandoPerfil = false;
           this.alert.success('Perfil actualizado');
           this.cargarPerfil();
+          if (!this.esDemo && this.miEmail.trim() !== this.miEmailOriginal) {
+            this.negocio.guardarMiEmail(this.miEmail.trim()).subscribe({
+              next: () => this.miEmailOriginal = this.miEmail.trim(),
+              error: () => this.alert.error('No se pudo guardar tu email de avisos')
+            });
+          }
         },
         error: () => { this.guardandoPerfil = false; this.alert.error('Error al guardar el perfil'); }
       });

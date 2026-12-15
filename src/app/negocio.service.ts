@@ -406,6 +406,19 @@ export class NegocioService {
     return this.http.delete<void>(`${this.base}/galeria/${this.tenantId}/${id}`);
   }
 
+  getEmailBarbero(id: number): Observable<{ email: string }> {
+    return this.http.get<{ email: string }>(`${this.base}/barberos/${this.tenantId}/${id}/email`);
+  }
+  guardarEmailBarbero(id: number, email: string): Observable<void> {
+    return this.http.put<void>(`${this.base}/barberos/${this.tenantId}/${id}/email`, { email });
+  }
+  getMiEmail(): Observable<{ email: string }> {
+    return this.http.get<{ email: string }>(`${this.base}/barberos/${this.tenantId}/mi-email`);
+  }
+  guardarMiEmail(email: string): Observable<void> {
+    return this.http.put<void>(`${this.base}/barberos/${this.tenantId}/mi-email`, { email });
+  }
+
   // Perfil propio del barbero
   actualizarMiPerfil(datos: Partial<Barbero>): Observable<Barbero> {
     return this.http.patch<Barbero>(`${this.base}/barberos/${this.tenantId}/mi-perfil`, datos);

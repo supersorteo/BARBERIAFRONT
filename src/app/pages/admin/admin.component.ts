@@ -9,6 +9,7 @@ import {
   NegocioService, Servicio, Turno, Barbero, HorarioBarbero, BloqueoHorario, Galeria, DashboardHoy, DashboardRango, ClienteResumen, SlotDisponible, UsuarioAdmin, NegocioConfig, Categoria
 } from '../../negocio.service';
 import { enlaceWhatsapp, textoRecordatorio } from '../../shared/whatsapp';
+import { esEmailValido } from '../../shared/email';
 import { AuthService, AuthUser } from '../../auth.service';
 import { AlertService } from '../../shared/alert.service';
 import { OnboardingService } from '../../onboarding.service';
@@ -274,6 +275,8 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   mostrarModalBarbero = false;
   editandoBarbero = false;
   barberoForm: Barbero = this.barberoVacio();
+  barberoEmail = '';
+  private barberoEmailOriginal = '';
   barberoEditandoId: number | null = null;
   barberoFoto: FotoSlot = { file: null, preview: '', url: '' };
   subiendoBarberoFoto = false;
@@ -1496,6 +1499,8 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.esDemo) { this.alertDemo(); return; }
     this.editandoBarbero = false; this.barberoEditandoId = null;
     this.barberoForm = this.barberoVacio();
+    this.barberoEmail = '';
+    this.barberoEmailOriginal = '';
     this.barberoFoto = { file: null, preview: '', url: '' };
     this.mostrarModalBarbero = true;
   }
@@ -1503,6 +1508,9 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.esDemo) { this.alertDemo(); return; }
     this.editandoBarbero = true; this.barberoEditandoId = b.id!;
     this.barberoForm = { ...b };
+    this.barberoEmail = '';
+    this.barberoEmailOriginal = '';
+    this.negocio.getEmailBarbero(b.id!).subscribe({ next: r => { this.barberoEmail = r.email; this.barberoEmailOriginal = r.email; this.cdr.detectChanges(); } });
     this.barberoFoto = { file: null, preview: this.negocio.resolveImageUrl(b.foto), url: b.foto || '' };
     this.mostrarModalBarbero = true;
   }
@@ -1519,6 +1527,10 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   eliminarBarberoFoto() { this.barberoFoto = { file: null, preview: '', url: '' }; }
   guardarBarbero() {
     if (!this.barberoForm.nombre) return;
+    if (this.barberoEmail.trim() && !esEmailValido(this.barberoEmail)) {
+      this.alert.error('El email no es válido');
+      return;
+    }
     this.alert.confirm({
       title: this.editandoBarbero ? '¿Guardar cambios?' : '¿Crear barbero?',
       html: `Se ${this.editandoBarbero ? 'actualizarán los datos de' : 'creará'} <strong>${this.esc(this.barberoForm.nombre)}</strong>.`,
@@ -1544,10 +1556,16 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
       ? this.negocio.actualizarBarbero(this.barberoEditandoId!, this.barberoForm)
       : this.negocio.crearBarbero(this.barberoForm);
     obs.subscribe({
-      next: () => {
+      next: guardado => {
         this.mostrarModalBarbero = false;
         this.cargarBarberos();
         this.alert.success(esEdicion ? 'Barbero actualizado' : 'Barbero creado');
+        const id = esEdicion ? this.barberoEditandoId! : guardado.id!;
+        if (this.barberoEmail.trim() !== this.barberoEmailOriginal) {
+          this.negocio.guardarEmailBarbero(id, this.barberoEmail.trim()).subscribe({
+            error: () => this.alert.error('El barbero se guardó, pero no se pudo guardar su email')
+          });
+        }
       },
       error: () => this.alert.error('Error al guardar el barbero')
     });
