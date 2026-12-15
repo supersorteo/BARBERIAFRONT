@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs';
 import { DEMO_SLUG } from '../../demo-credenciales';
 import { gsap } from 'gsap';
 import { NegocioService, Turno, BloqueoHorario, Barbero } from '../../negocio.service';
+import { enlaceWhatsapp, textoRecordatorio } from '../../shared/whatsapp';
 import { AuthService, AuthUser } from '../../auth.service';
 import { AlertService } from '../../shared/alert.service';
 
@@ -30,6 +31,7 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   nombreNegocio = '';
+  paisCodigo = 'UY';
   logoNegocio = '';
 
   // Agenda
@@ -79,6 +81,7 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
     this.cargarPerfil();
     this.negocio.getConfig().subscribe({ next: c => {
       this.nombreNegocio = c.nombre || '';
+      this.paisCodigo = c.paisCodigo || 'UY';
       this.logoNegocio = c.logoUrl ? this.negocio.resolveImageUrl(c.logoUrl) : '';
     }});
     this.barberosSub = this.negocio.barberosCambio$.subscribe(() => this.cargarPerfil());
@@ -422,11 +425,11 @@ export class MiAgendaComponent implements OnInit, AfterViewInit, OnDestroy {
   fmtHora(h: number): string { return `${String(h).padStart(2,'0')}:00`; }
 
   waRecordatorio(t: Turno): string {
-    if (!t.telefono) return '';
-    const tel = t.telefono.replace(/\D/g, '');
-    const negocio = this.nombreNegocio || 'la barbería';
-    const msg = `Hola ${t.paciente}! Te recordamos tu turno en ${negocio} para el ${t.fecha} a las ${t.hora}. ¡Te esperamos!`;
-    return `https://wa.me/598${tel}?text=${encodeURIComponent(msg)}`;
+    const msg = textoRecordatorio({
+      paciente: t.paciente, negocio: this.nombreNegocio || 'la barbería',
+      fecha: t.fecha, hora: t.hora, barbero: this.perfilBarbero?.nombre
+    });
+    return enlaceWhatsapp(t.telefono, msg, this.negocio.paisTelCfg(this.paisCodigo));
   }
 
   private esc(v: string) {

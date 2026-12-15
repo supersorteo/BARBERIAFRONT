@@ -8,6 +8,7 @@ import { forkJoin, tap } from 'rxjs';
 import {
   NegocioService, Servicio, Turno, Barbero, HorarioBarbero, BloqueoHorario, Galeria, DashboardHoy, DashboardRango, ClienteResumen, SlotDisponible, UsuarioAdmin, NegocioConfig, Categoria
 } from '../../negocio.service';
+import { enlaceWhatsapp, textoRecordatorio } from '../../shared/whatsapp';
 import { AuthService, AuthUser } from '../../auth.service';
 import { AlertService } from '../../shared/alert.service';
 import { OnboardingService } from '../../onboarding.service';
@@ -1975,10 +1976,9 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   get whatsappConfirmacion(): string {
     const t = this.turnoConfirmado;
     if (!t || !t.telefono) return '';
-    const tel = t.telefono.replace(/\D/g, '');
     const nombreNegocio = this.configForm.nombre || 'El Corte';
     const msg = `Hola ${t.paciente}! Tu turno en ${nombreNegocio} está confirmado para el ${t.fecha} a las ${t.hora} con ${t.barberoNombre}. ¡Te esperamos!`;
-    return `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
+    return enlaceWhatsapp(t.telefono, msg, this.paisTel);
   }
 
   private readonly TZ_MAP: Record<string, { paisCodigo: string; moneda: string }> = {
@@ -2017,12 +2017,20 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     return map[this.configForm.paisCodigo || 'UY'] ?? '598';
   }
 
+  private get paisTel() {
+    return this.negocio.paisTelCfg(this.configForm.paisCodigo || 'UY');
+  }
+
   waRecordatorio(t: Turno): string {
-    if (!t.telefono) return '';
-    const tel = t.telefono.replace(/\D/g, '');
-    const negocio = this.configForm.nombre || 'la barbería';
-    const msg = `Recuerde que tiene una reserva en ${negocio} a las ${t.hora} del ${t.fecha}. ¡Le esperamos!`;
-    return `whatsapp://send?phone=${tel}&text=${encodeURIComponent(msg)}`;
+    const msg = textoRecordatorio({
+      paciente: t.paciente, negocio: this.configForm.nombre || 'la barbería',
+      fecha: t.fecha, hora: t.hora, barbero: this.nombreBarbero(t.barberoId)
+    });
+    return enlaceWhatsapp(t.telefono, msg, this.paisTel);
+  }
+
+  waCliente(telefono: string): string {
+    return enlaceWhatsapp(telefono, '', this.paisTel);
   }
 
   onCambioSlotManual() {

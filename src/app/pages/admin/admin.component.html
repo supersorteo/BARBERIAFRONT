@@ -708,7 +708,7 @@
                 <div class="cliente-info">
                   <span class="cliente-nombre">{{ c.nombre }}</span>
                   @if (c.telefono) {
-                    <a [href]="'https://wa.me/598' + c.telefono.replace(/\D/g,'')"
+                    <a [href]="waCliente(c.telefono)"
                        target="_blank" class="whatsapp-mini" (click)="$event.stopPropagation()">
                       📱 {{ c.telefono }}
                     </a>
