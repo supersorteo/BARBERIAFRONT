@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { GoogleCalendarComponent } from '../../components/google-calendar/google-calendar.component';
+import { IntegracionesComponent } from '../../components/integraciones/integraciones.component';
 import { forkJoin, tap } from 'rxjs';
 import {
   NegocioService, Servicio, Turno, Barbero, HorarioBarbero, BloqueoHorario, Galeria, DashboardHoy, DashboardRango, ClienteResumen, SlotDisponible, UsuarioAdmin, NegocioConfig, Categoria
@@ -29,7 +30,7 @@ type PeriodoDashboard = 'hoy' | 'semana' | 'mes';
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, FormsModule, AdminAgendaComponent, GoogleCalendarComponent, UrlSeguraPipe],
+  imports: [CommonModule, FormsModule, AdminAgendaComponent, GoogleCalendarComponent, IntegracionesComponent, UrlSeguraPipe],
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.css', './admin-premium.css']
 })
@@ -38,7 +39,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private manifestLink: HTMLLinkElement | null = null;
 
-  private _tabActiva: 'dashboard' | 'agenda' | 'turnos' | 'clientes' | 'servicios' | 'barberos' | 'bloqueos' | 'galeria' | 'agente' = 'dashboard';
+  private _tabActiva: 'dashboard' | 'agenda' | 'turnos' | 'clientes' | 'servicios' | 'barberos' | 'bloqueos' | 'galeria' | 'agente' | 'integraciones' = 'dashboard';
   get tabActiva() { return this._tabActiva; }
   set tabActiva(v: typeof this._tabActiva) {
     this._tabActiva = v;
@@ -612,7 +613,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   get tituloSeccion(): string {
     return ({ dashboard: 'Resumen del negocio', agenda: 'Agenda', turnos: 'Reservas', clientes: 'Clientes',
       servicios: 'Servicios', barberos: 'Barberos', bloqueos: 'Bloqueos',
-      galeria: 'Galería', agente: 'Asistente' })[this.tabActiva];
+      galeria: 'Galería', agente: 'Asistente', integraciones: 'Integraciones' })[this.tabActiva];
   }
 
   private fechaLocal(d = new Date()): string {
@@ -771,7 +772,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private buildSetTab(): (tab: string) => void {
     return (tab: string) => {
-      this.tabActiva = tab as 'dashboard' | 'turnos' | 'clientes' | 'servicios' | 'barberos' | 'bloqueos' | 'galeria' | 'agente';
+      this.tabActiva = tab as 'dashboard' | 'turnos' | 'clientes' | 'servicios' | 'barberos' | 'bloqueos' | 'galeria' | 'agente' | 'integraciones';
       this.cdr.detectChanges();
     };
   }

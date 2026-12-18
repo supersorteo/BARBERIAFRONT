@@ -1,0 +1,13 @@
+.integ { display: grid; gap: 1rem; }
+.integ-desc { margin: 0; opacity: 0.85; }
+.integ-nueva { padding: 1rem; border: 1px solid #c9a24a; border-radius: 0.5rem; display: grid; gap: 0.75rem; }
+.integ-valor { display: block; overflow-wrap: anywhere; user-select: all; padding: 0.5rem; background: rgba(128, 128, 128, 0.15); border-radius: 0.375rem; }
+.integ-acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.integ-form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.integ-form input { flex: 1 1 14rem; }
+.integ-aviso, .integ-vacio { margin: 0; opacity: 0.75; }
+.integ-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.integ-lista li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1rem; border: 1px solid rgba(128, 128, 128, 0.3); border-radius: 0.5rem; }
+.integ-lista li.revocada { opacity: 0.55; }
+.integ-lista small { display: block; opacity: 0.75; }
+.integ-prefijo { margin-left: 0.5rem; font-family: monospace; opacity: 0.8; }

@@ -1,0 +1,50 @@
+<div class="integ">
+  <p class="integ-desc">
+    Conectá otro sistema (tu web, una app, un chatbot) para consultar horarios y reservar turnos. Cada sistema usa su propia clave.
+    Usala solo desde un servidor, nunca en una página web pública.
+    <a [href]="urlDocs" target="_blank" rel="noopener noreferrer">Ver documentación de la API</a>
+  </p>
+
+  @if (valorNuevo) {
+    <div class="integ-nueva" role="alert">
+      <strong>Copiá tu clave ahora: no se volverá a mostrar.</strong>
+      <code class="integ-valor">{{ valorNuevo }}</code>
+      <div class="integ-acciones">
+        <button type="button" class="btn btn-sm btn-primary" (click)="copiar()">{{ copiada ? 'Copiada' : 'Copiar' }}</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="cerrarValor()">Ya la guardé</button>
+      </div>
+    </div>
+  }
+
+  <form class="integ-form" (ngSubmit)="crear()">
+    <input class="form-control form-dark" name="nombre" [(ngModel)]="nombre" maxlength="60"
+           placeholder="Nombre del sistema (ej. Mi web)" [disabled]="ocupado || activas >= 5">
+    <button type="submit" class="btn-primary-admin" [disabled]="ocupado || !nombre.trim() || activas >= 5">Crear clave</button>
+  </form>
+  @if (activas >= 5) {
+    <p class="integ-aviso">Llegaste al máximo de 5 claves activas. Revocá una para crear otra.</p>
+  }
+
+  @if (claves.length === 0) {
+    <p class="integ-vacio">Todavía no creaste ninguna clave.</p>
+  } @else {
+    <ul class="integ-lista">
+      @for (c of claves; track c.id) {
+        <li [class.revocada]="!c.activa">
+          <div>
+            <strong>{{ c.nombre }}</strong>
+            <span class="integ-prefijo">{{ c.prefijo }}…</span>
+            <small>
+              Creada {{ c.creadaAt | date:'dd/MM/yyyy' }} ·
+              {{ c.ultimoUsoAt ? 'Último uso ' + (c.ultimoUsoAt | date:'dd/MM/yyyy HH:mm') : 'Sin uso' }}
+              @if (!c.activa) { · Revocada }
+            </small>
+          </div>
+          @if (c.activa) {
+            <button type="button" class="btn btn-sm btn-outline-danger" [disabled]="ocupado" (click)="revocar(c)">Revocar</button>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>
