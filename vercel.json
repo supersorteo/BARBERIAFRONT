@@ -3,6 +3,11 @@
   "outputDirectory": "dist/browser/browser",
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "https://agenteatencionback-production.up.railway.app/api/v1/public/sitemap.xml" },
+    {
+      "source": "/:slug((?!registro$|terminos$|login$|admin$|mi-agenda$|superadmin$|pago$)[a-z0-9-]+)",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(Googlebot|Google-InspectionTool|bingbot|BingPreview|facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot).*" }],
+      "destination": "https://agenteatencionback-production.up.railway.app/api/v1/public/seo/:slug"
+    },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
