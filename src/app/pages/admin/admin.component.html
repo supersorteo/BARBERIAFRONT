@@ -1429,21 +1429,18 @@
     </div>
   }
 
+  <!-- ─── TAB INTEGRACIONES ─── -->
+  @if (tabActiva === 'integraciones' && !esDemo) {
+    <div class="admin-tab-panel">
+      @if (usuario?.tenantId; as negocioId) {
+        <app-integraciones [tenantId]="negocioId" />
+      }
+    </div>
+  }
+
     </div><!-- /admin-content-area -->
   </div><!-- /admin-main -->
 </div><!-- /admin-shell -->
-
-<!-- ─── TAB INTEGRACIONES ─── -->
-@if (tabActiva === 'integraciones' && !esDemo) {
-  <div class="admin-tab-panel">
-    <div class="section-header">
-      <h2 class="section-title">Integraciones</h2>
-    </div>
-    @if (usuario?.tenantId; as negocioId) {
-      <app-integraciones [tenantId]="negocioId" />
-    }
-  </div>
-}
 
 <!-- ─── TAB AGENTE IA ─── -->
 @if (tabActiva === 'agente') {

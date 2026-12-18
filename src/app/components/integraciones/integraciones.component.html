@@ -1,50 +1,72 @@
 <div class="integ">
+  <div class="integ-bar">
+    <div>
+      <h3 class="integ-title">Integraciones</h3>
+      <span class="integ-count">{{ activas }} de 5 clave(s) activa(s)</span>
+    </div>
+    <a class="integ-docs" [href]="urlDocs" target="_blank" rel="noopener noreferrer">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Documentación de la API
+    </a>
+  </div>
+
   <p class="integ-desc">
     Conectá otro sistema (tu web, una app, un chatbot) para consultar horarios y reservar turnos. Cada sistema usa su propia clave.
     Usala solo desde un servidor, nunca en una página web pública.
-    <a [href]="urlDocs" target="_blank" rel="noopener noreferrer">Ver documentación de la API</a>
   </p>
 
   @if (valorNuevo) {
     <div class="integ-nueva" role="alert">
-      <strong>Copiá tu clave ahora: no se volverá a mostrar.</strong>
+      <div class="integ-nueva-head">
+        <span class="integ-nueva-icon">🔑</span>
+        <strong>Copiá tu clave ahora: no se volverá a mostrar.</strong>
+      </div>
       <code class="integ-valor">{{ valorNuevo }}</code>
       <div class="integ-acciones">
-        <button type="button" class="btn btn-sm btn-primary" (click)="copiar()">{{ copiada ? 'Copiada' : 'Copiar' }}</button>
-        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="cerrarValor()">Ya la guardé</button>
+        <button type="button" class="btn-primary-admin" (click)="copiar()">{{ copiada ? 'Copiada ✓' : 'Copiar clave' }}</button>
+        <button type="button" class="btn-cancel-admin" (click)="cerrarValor()">Ya la guardé</button>
       </div>
     </div>
   }
 
-  <form class="integ-form" (ngSubmit)="crear()">
-    <input class="form-control form-dark" name="nombre" [(ngModel)]="nombre" maxlength="60"
-           placeholder="Nombre del sistema (ej. Mi web)" [disabled]="ocupado || activas >= 5">
-    <button type="submit" class="btn-primary-admin" [disabled]="ocupado || !nombre.trim() || activas >= 5">Crear clave</button>
+  <form class="integ-card integ-form" (ngSubmit)="crear()">
+    <label class="integ-label" for="integ-nombre">Nueva clave</label>
+    <div class="integ-form-row">
+      <input id="integ-nombre" class="form-control form-dark" name="nombre" [(ngModel)]="nombre" maxlength="60" autocomplete="off"
+             placeholder="Nombre del sistema (ej. Mi web)" [disabled]="ocupado || activas >= 5">
+      <button type="submit" class="btn-primary-admin" [disabled]="ocupado || !nombre.trim() || activas >= 5">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Crear clave
+      </button>
+    </div>
+    @if (activas >= 5) {
+      <p class="integ-aviso">Llegaste al máximo de 5 claves activas. Revocá una para crear otra.</p>
+    }
   </form>
-  @if (activas >= 5) {
-    <p class="integ-aviso">Llegaste al máximo de 5 claves activas. Revocá una para crear otra.</p>
-  }
 
   @if (claves.length === 0) {
-    <p class="integ-vacio">Todavía no creaste ninguna clave.</p>
+    <div class="integ-empty"><span class="integ-empty-icon">🔌</span>Todavía no creaste ninguna clave.</div>
   } @else {
-    <ul class="integ-lista">
+    <div class="integ-grid">
       @for (c of claves; track c.id) {
-        <li [class.revocada]="!c.activa">
-          <div>
-            <strong>{{ c.nombre }}</strong>
-            <span class="integ-prefijo">{{ c.prefijo }}…</span>
-            <small>
-              Creada {{ c.creadaAt | date:'dd/MM/yyyy' }} ·
-              {{ c.ultimoUsoAt ? 'Último uso ' + (c.ultimoUsoAt | date:'dd/MM/yyyy HH:mm') : 'Sin uso' }}
-              @if (!c.activa) { · Revocada }
-            </small>
+        <div class="integ-card integ-clave" [class.revocada]="!c.activa">
+          <div class="integ-clave-head">
+            <span class="integ-estado" [class.on]="c.activa">{{ c.activa ? 'Activa' : 'Revocada' }}</span>
+            @if (c.activa) {
+              <button type="button" class="btn-icon danger" title="Revocar" aria-label="Revocar clave" [disabled]="ocupado" (click)="revocar(c)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+              </button>
+            }
           </div>
-          @if (c.activa) {
-            <button type="button" class="btn btn-sm btn-outline-danger" [disabled]="ocupado" (click)="revocar(c)">Revocar</button>
-          }
-        </li>
+          <div class="integ-clave-nombre">{{ c.nombre }}</div>
+          <div class="integ-prefijo">{{ c.prefijo }}…</div>
+          <div class="integ-meta">
+            <span>Creada {{ c.creadaAt | date:'dd/MM/yyyy' }}</span>
+            <span>{{ c.ultimoUsoAt ? 'Último uso ' + (c.ultimoUsoAt | date:'dd/MM/yyyy HH:mm') : 'Sin uso todavía' }}</span>
+            @if (c.revocadaAt) { <span>Revocada {{ c.revocadaAt | date:'dd/MM/yyyy' }}</span> }
+          </div>
+        </div>
       }
-    </ul>
+    </div>
   }
 </div>
