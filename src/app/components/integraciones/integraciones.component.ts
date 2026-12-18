@@ -68,8 +68,8 @@ export class IntegracionesComponent implements OnInit {
 
   async revocar(c: ClaveApi) {
     const ok = await this.alert.confirm({
-      title: `Revocar «${c.nombre}»`,
-      html: 'Los sistemas que usen esta clave dejarán de funcionar de inmediato. No se puede deshacer.',
+      title: 'Revocar clave',
+      html: `Los sistemas que usen «${this.escapar(c.nombre)}» dejarán de funcionar de inmediato. No se puede deshacer.`,
       confirmText: 'Revocar'
     });
     if (!ok) return;
@@ -78,6 +78,10 @@ export class IntegracionesComponent implements OnInit {
       next: () => { this.ocupado = false; this.cargar(); },
       error: (e: HttpErrorResponse) => this.fallo(e)
     });
+  }
+
+  private escapar(texto: string): string {
+    return texto.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
   }
 
   private cargar() {
