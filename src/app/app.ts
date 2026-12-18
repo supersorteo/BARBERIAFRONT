@@ -3,6 +3,7 @@ import { Router, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SuperAdminLoginComponent } from './components/superadmin-login/superadmin-login.component';
 import { AuthService } from './auth.service';
+import { SeoService } from './shared/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -18,7 +19,9 @@ import { AuthService } from './auth.service';
 export class App {
   showSuperLogin = false;
 
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(private auth: AuthService, private router: Router, seo: SeoService) {
+    seo.iniciar();
+  }
 
   @HostListener('document:keydown', ['$event'])
   onKeydown(e: KeyboardEvent): void {

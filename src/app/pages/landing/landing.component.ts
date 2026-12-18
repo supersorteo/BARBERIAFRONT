@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, AfterViewInit, ChangeDetectorRef, HostLis
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
+import { SeoService } from '../../shared/seo.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Subscription, switchMap } from 'rxjs';
 import { gsap } from 'gsap';
@@ -252,9 +252,8 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     private route: ActivatedRoute,
     private tenantCtx: TenantContextService,
     private auth: AuthService,
-    private metaSvc: Meta,
+    private seo: SeoService,
     private phoneValidator: PhoneValidatorService,
-    private titleSvc: Title,
     private router: Router
   ) {}
 
@@ -381,16 +380,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     const img = this.config.heroBgUrl
       ? this.negocio.resolveImageUrl(this.config.heroBgUrl)
       : this.heroBgUrl;
-    const url = window.location.href;
-    this.titleSvc.setTitle(titulo);
-    this.metaSvc.updateTag({ name: 'description', content: desc });
-    this.metaSvc.updateTag({ property: 'og:title', content: titulo });
-    this.metaSvc.updateTag({ property: 'og:description', content: desc });
-    this.metaSvc.updateTag({ property: 'og:image', content: img });
-    this.metaSvc.updateTag({ property: 'og:url', content: url });
-    this.metaSvc.updateTag({ name: 'twitter:title', content: titulo });
-    this.metaSvc.updateTag({ name: 'twitter:description', content: desc });
-    this.metaSvc.updateTag({ name: 'twitter:image', content: img });
+    this.seo.pagina({ titulo, descripcion: desc, imagen: img });
   }
 
   ngAfterViewInit() {

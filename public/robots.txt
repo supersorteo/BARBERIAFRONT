@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /mi-agenda
+Disallow: /superadmin
+Disallow: /pago/
+Disallow: /*/admin
+Disallow: /*/login
+Disallow: /*/mi-agenda
+
+Sitemap: https://corteo-app.vercel.app/sitemap.xml

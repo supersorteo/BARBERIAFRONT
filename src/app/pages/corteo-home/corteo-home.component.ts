@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
+import { SeoService } from '../../shared/seo.service';
 
 interface PlanPrecio {
   tipo: string;
@@ -27,7 +28,7 @@ export class CorteoHomeComponent implements OnInit {
     this.faqAbierto = this.faqAbierto === i ? null : i;
   }
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private http: HttpClient, private router: Router, private seo: SeoService) {}
 
   scrollToPlanes(): void {
     const el = document.getElementById('planes');
@@ -43,6 +44,11 @@ export class CorteoHomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.seo.pagina({
+      titulo: 'Corteo — Agenda de turnos online para barberías y peluquerías',
+      descripcion: 'Sistema de reservas online para barberías y peluquerías: agenda por barbero, recordatorios por correo y WhatsApp, pagos y página propia para tu negocio.',
+      imagen: 'icons/corteo-512.png'
+    });
     const base = environment.apiBase.replace('/api/v1', '');
     this.http.get<PlanPrecio[]>(`${base}/api/plan-precios`)
       .subscribe({ next: (p) => this.precios.set(p), error: () => {} });
