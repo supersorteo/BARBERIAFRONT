@@ -2474,7 +2474,7 @@
               <span class="reac-icon">💳</span>
               <div class="reac-opcion-info">
                 <span class="reac-opcion-titulo">{{ nombreProveedor[prov] }}</span>
-                <span class="reac-opcion-sub">{{ reacPagando && reacProveedorActivo === prov ? 'Redirigiendo…' : 'Próximamente' }}</span>
+                <span class="reac-opcion-sub">{{ reacPagando && reacProveedorActivo === prov ? 'Redirigiendo…' : 'Se activa al acreditarse el pago' }}</span>
               </div>
             </button>
           }
@@ -2482,6 +2482,9 @@
         @if (reacError) {
           <p class="reac-error" role="alert">{{ reacError }}</p>
         }
+        <button class="reac-btn-volver" type="button" (click)="reacVista='codigo'" [disabled]="reacPagando">
+          Ya tengo un código de renovación
+        </button>
         <button class="reac-btn-volver" type="button" (click)="reacVista='plan'; reacError=''" [disabled]="reacPagando">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
           Volver

@@ -17,8 +17,14 @@
       <h2 class="inactivo-titulo">Barbería no disponible</h2>
       <p class="inactivo-desc">
         <strong>{{ nombreNegocio }}</strong> está temporalmente inactiva.<br>
-        Si sos el dueño, contactá al administrador de la plataforma.
+        Si sos el dueño, escribinos para reactivarla.
       </p>
+      @for (p of paises; track p.id) {
+        <a class="renovar-link" target="_blank" rel="noopener"
+          [href]="'https://wa.me/' + p.telefonoWhatsapp + '?text=Hola, mi barbería figura desactivada: ' + tenantSlug">
+          WhatsApp {{ p.nombre }}
+        </a>
+      }
     </div>
   </div>
 
@@ -155,10 +161,6 @@
 
         @if (error) {
           <div class="form-error" role="alert">{{ error }}</div>
-        }
-
-        @if (suscripcionVencida) {
-          <a class="renovar-link" routerLink="/pago/renovar" [queryParams]="{ slug: tenantSlug }">Renovar mi suscripción</a>
         }
 
         <button class="btn-submit" type="button" (click)="submit()" [disabled]="loading">

@@ -6,6 +6,7 @@ import { AuthService } from '../../auth.service';
 import { NegocioService } from '../../negocio.service';
 import { TenantContextService } from '../../tenant-context.service';
 import { DEMO_SLUG } from '../../demo-credenciales';
+import { PAISES } from '../../pagos-opciones';
 
 @Component({
   selector: 'app-login',
@@ -22,7 +23,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
   fromRegistration = false;
   tab: 'dueno' | 'barbero' = this.loadTab();
   tenantInactivo = false;
-  suscripcionVencida = false;
+  readonly paises = PAISES;
   vista: 'gateway' | 'form' = 'gateway';
 
   @ViewChild('registroOption') private registroOption?: ElementRef<HTMLAnchorElement>;
@@ -219,11 +220,10 @@ export class LoginComponent implements OnInit, AfterViewInit {
         }
       },
       error: (err) => {
-        this.suscripcionVencida = err?.error?.code === 'SUBSCRIPTION_EXPIRED';
         if (err?.error?.code === 'TENANT_INACTIVE') {
           this.error = 'Esta barbería está desactivada. Contactá al administrador de la plataforma.';
         } else if (err?.error?.code === 'SUBSCRIPTION_EXPIRED') {
-          this.error = 'La suscripción de esta barbería venció. Renová tu plan para volver a ingresar.';
+          this.error = 'La suscripción de esta barbería venció. El dueño tiene que renovar el plan desde su acceso.';
         } else {
           this.error = 'Usuario o contraseña incorrectos.';
         }
