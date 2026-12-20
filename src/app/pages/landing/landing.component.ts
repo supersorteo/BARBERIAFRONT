@@ -432,6 +432,9 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   // ── Mapa modal ───────────────────────────────────────────────────
+  // Codificado: un slug con '/' convertiría el href en un enlace a otro dominio
+  get rutaActual(): string { return '/' + encodeURIComponent(this.slugActual); }
+
   abrirModalMapa(): void {
     this.modalMapaAbierto = true;
     this.mapaCargado = false;

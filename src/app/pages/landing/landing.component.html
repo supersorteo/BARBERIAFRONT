@@ -179,25 +179,25 @@
       <li class="nav-sb-divider"></li>
       <!-- Links -->
       <li class="nav-sb-item">
-        <a [href]="'/' + slugActual + '#servicios'" (click)="scrollTo('servicios'); $event.preventDefault()">
+        <a [href]="rutaActual + '#servicios'" (click)="scrollTo('servicios'); $event.preventDefault()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
           Servicios
         </a>
       </li>
       <li class="nav-sb-item">
-        <a [href]="'/' + slugActual + '#barberos'" (click)="scrollTo('barberos'); $event.preventDefault()">
+        <a [href]="rutaActual + '#barberos'" (click)="scrollTo('barberos'); $event.preventDefault()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           Nuestro equipo
         </a>
       </li>
       <li class="nav-sb-item">
-        <a [href]="'/' + slugActual + '#galeria'" (click)="scrollTo('galeria'); $event.preventDefault()">
+        <a [href]="rutaActual + '#galeria'" (click)="scrollTo('galeria'); $event.preventDefault()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           Galería
         </a>
       </li>
       <li class="nav-sb-item">
-        <a [href]="'/' + slugActual + '#contacto'" (click)="scrollTo('contacto'); $event.preventDefault()">
+        <a [href]="rutaActual + '#contacto'" (click)="scrollTo('contacto'); $event.preventDefault()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.18 2 2 0 0 1 3.64 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           Contacto
         </a>
@@ -206,7 +206,7 @@
       <!-- Ubicación -->
       @if (config.direccion) {
         <li class="nav-sb-item">
-          <a [href]="'/' + slugActual + '#ubicacion'" (click)="abrirModalMapa(); navOpen=false; $event.preventDefault()" style="cursor:pointer">
+          <a [href]="rutaActual + '#ubicacion'" (click)="abrirModalMapa(); navOpen=false; $event.preventDefault()" style="cursor:pointer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             Ubicación
           </a>
@@ -256,11 +256,11 @@
         <p class="hero-subtitle">{{ config.heroDesc }}</p>
 
         <div class="hero-cta">
-          <a [href]="'/' + slugActual + '#reservar'" (click)="abrirReservaModal(); $event.preventDefault()" class="btn-gold" style="cursor:pointer">
+          <a [href]="rutaActual + '#reservar'" (click)="abrirReservaModal(); $event.preventDefault()" class="btn-gold" style="cursor:pointer">
             Reservar turno
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a [href]="'/' + slugActual + '#servicios'" (click)="scrollTo('servicios'); $event.preventDefault()" class="btn-ghost" style="cursor:pointer">Ver servicios</a>
+          <a [href]="rutaActual + '#servicios'" (click)="scrollTo('servicios'); $event.preventDefault()" class="btn-ghost" style="cursor:pointer">Ver servicios</a>
         </div>
 
         <div class="hero-stats">
@@ -489,7 +489,7 @@
                 <p class="barber-role">{{ b.especialidad }}</p>
               }
               <div class="barber-divider"></div>
-              <a [href]="'/' + slugActual + '#reservar'" (click)="reservaForm.barberoId = '' + b.id; abrirReservaModal(); $event.preventDefault()" class="barber-cta" style="cursor:pointer">
+              <a [href]="rutaActual + '#reservar'" (click)="reservaForm.barberoId = '' + b.id; abrirReservaModal(); $event.preventDefault()" class="barber-cta" style="cursor:pointer">
                 Reservar con este profesional →
               </a>
             </div>
