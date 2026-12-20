@@ -1,5 +1,6 @@
 import { Component, ChangeDetectorRef, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ChatService } from '../../chat.service';
@@ -78,12 +79,17 @@ export class ChatWidgetComponent {
           if (tieneMarker) this.abrirReserva.emit();
           this.cdr.detectChanges();
         },
-        error: () => {
+        error: (e: HttpErrorResponse) => {
           this.escribiendo = false;
-          this.agregar('bot', 'No pudimos contactar al asistente. Intentá de nuevo más tarde.');
+          this.agregar('bot', this.motivoDelRechazo(e));
           this.cdr.detectChanges();
         }
       });
+  }
+
+  private motivoDelRechazo(e: HttpErrorResponse): string {
+    const motivo = e.status === 429 || e.status === 503 ? e.error?.respuesta ?? e.error?.error : null;
+    return typeof motivo === 'string' && motivo ? motivo : 'No pudimos contactar al asistente. Intentá de nuevo más tarde.';
   }
 
   onKey(e: KeyboardEvent) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.enviar(); } }
