@@ -13,7 +13,6 @@ import { AlertService } from '../../shared/alert.service';
 import { TenantContextService } from '../../tenant-context.service';
 import { AuthService } from '../../auth.service';
 import { PhoneValidatorService } from '../../services/phone-validator.service';
-import * as L from 'leaflet';
 import { EMAIL_VALIDO } from '../../pago.service';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -344,20 +343,20 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     });
     // Imagen de fondo por defecto: rotación entre 10 imágenes basada en el slug
     const HERO_BG_DEFAULTS = [
-      'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1521499892833-773a6179a0d4?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1587909209111-5097ee578ec3?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=1920&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1521499892833-773a6179a0d4?q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1587909209111-5097ee578ec3?q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1578500494198-246f612d3b3d?q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1567894340315-735d7c361db0?q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?q=80&auto=format&fit=crop',
     ];
     const slugHash = this.slugActual || 'default';
     const idx = [...slugHash].reduce((s, c) => s + c.charCodeAt(0), 0) % HERO_BG_DEFAULTS.length;
-    this.heroBgUrl = HERO_BG_DEFAULTS[idx];
+    this.heroBgUrl = `${HERO_BG_DEFAULTS[idx]}&w=${window.innerWidth <= 768 ? 800 : 1600}`;
     setTimeout(() => { this.heroBgLoaded = true; }, 80);
     this.negocio.getGaleria().subscribe({
       next: g => {
@@ -490,6 +489,8 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
 
       if (!data.length) { this.mapaError = true; this.cdr.detectChanges(); return; }
       const { lat, lon } = data[0];
+      const leaflet = await import('leaflet');
+      const L = (leaflet as any).default ?? leaflet;
       const container = document.getElementById('landing-mapa-leaflet');
       if (!container) { this.mapaError = true; this.cdr.detectChanges(); return; }
       this.leafletMap = L.map(container).setView([+lat, +lon], 15);

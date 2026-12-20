@@ -77,6 +77,9 @@
   transform: scale(1.04);
   animation: heroImgDrift 18s ease-in-out infinite alternate;
 }
+@media (max-width: 768px) {
+  .ch-hero-bg-img { background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80'); }
+}
 @keyframes heroImgDrift {
   from { transform: scale(1.04) translateX(0); }
   to   { transform: scale(1.08) translateX(-1%); }
@@ -501,7 +504,7 @@
 }
 .ch-footer-logo { display: flex; align-items: center; }
 .ch-footer-logo-img { height: 28px; width: auto; object-fit: contain; opacity: 0.7; }
-.ch-footer-copy { font-size: 12px; color: var(--text-muted); }
+.ch-footer-copy { font-size: 12px; color: #8f8574; }
 
 /* ─── KEYFRAMES ─────────────────────────────────────────────────── */
 @keyframes fadeInLeft {
@@ -787,7 +790,7 @@
 .ch-ia-input-placeholder {
   flex: 1;
   font-size: .78rem;
-  color: rgba(255,255,255,.25);
+  color: rgba(255,255,255,.5);
   font-style: italic;
 }
 .ch-ia-send-btn {
@@ -882,12 +885,12 @@
 
 .ch-plan-moneda {
   font-size: 0.85rem;
-  color: var(--text-muted, #64748b);
+  color: #8f8574;
 }
 
 .ch-plan-alt {
   font-size: 0.78rem;
-  color: var(--text-muted, #64748b);
+  color: #8f8574;
   margin-bottom: 24px;
 }
 
