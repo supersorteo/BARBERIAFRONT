@@ -153,7 +153,7 @@
       </button>
       <span class="atp-section-name">{{ tituloSeccion }}</span>
       <!-- URL pública -->
-      @if (landingUrl && !modoLectura) {
+      @if (landingUrl) {
         <div class="atp-url-bar">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span class="atp-url-text">{{ landingUrl }}</span>
@@ -172,8 +172,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
           <span class="atp-btn-label">Tour</span>
         </button>
-        <button class="atp-btn" (click)="irAlSitio()" [disabled]="modoLectura"
-          [title]="modoLectura ? 'Tu web está apagada hasta renovar la suscripción' : 'Ver mi sitio'">
+        <button class="atp-btn" (click)="irAlSitio()" title="Ver mi sitio">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           <span class="atp-btn-label">Ver sitio</span>
         </button>
