@@ -4,7 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 import { CODIGO_PAGO_KEY, OrdenPago, PagoService } from '../../pago.service';
 
-type Vista = 'cargando' | 'aprobado' | 'pendiente' | 'rechazado' | 'reembolsado' | 'cancelado' | 'error';
+type Vista = 'cargando' | 'aprobado' | 'pendiente' | 'rechazado' | 'reembolsado' | 'cancelado' | 'revision' | 'error';
 
 const REFERENCIA = /^[0-9a-fA-F-]{36}$/;
 const PAYMENT_ID = /^\d{1,20}$/;
@@ -29,6 +29,7 @@ export class PagoResultadoComponent implements OnInit, OnDestroy {
   private paymentId = '';
   private orderIdPaypal = '';
   private cancelado = false;
+  private enRevision = false;
   private intentos = 0;
   private temporizador: ReturnType<typeof setTimeout> | null = null;
   private destruido = false;
@@ -53,6 +54,9 @@ export class PagoResultadoComponent implements OnInit, OnDestroy {
     this.orderIdPaypal = q.get('token') ?? '';
     if (!ORDER_ID_PAYPAL.test(this.orderIdPaypal)) this.orderIdPaypal = '';
     this.cancelado = q.get('cancelado') === '1';
+    const estadoMp = q.get('status') ?? q.get('collection_status') ?? '';
+    this.enRevision = estadoMp === 'pending' || estadoMp === 'in_process';
+    if (!this.orderIdPaypal && !this.paymentId) this.cancelado = true;
     this.consultar();
   }
 
@@ -115,12 +119,16 @@ export class PagoResultadoComponent implements OnInit, OnDestroy {
         try { sessionStorage.setItem(CODIGO_PAGO_KEY, orden.codigo); } catch { /* storage bloqueado */ }
       }
       this.vista = 'aprobado';
-    } else if (orden.estado === 'RECHAZADO' || orden.estado === 'MONTO_INVALIDO') {
+    } else if (orden.estado === 'MONTO_INVALIDO') {
+      this.vista = 'revision';
+    } else if (orden.estado === 'RECHAZADO') {
       this.vista = 'rechazado';
     } else if (orden.estado === 'REEMBOLSADO') {
       this.vista = 'reembolsado';
     } else if (this.cancelado) {
       this.vista = 'cancelado';
+    } else if (this.enRevision) {
+      this.vista = 'pendiente';
     } else if (this.intentos < MAX_INTENTOS) {
       this.intentos++;
       this.vista = 'cargando';
