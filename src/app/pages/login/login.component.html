@@ -159,6 +159,10 @@
           </div>
         </div>
 
+        @if (negocioVencido && !error) {
+          <div class="form-error" role="status">La suscripción de esta barbería venció. El dueño puede entrar para renovarla.</div>
+        }
+
         @if (error) {
           <div class="form-error" role="alert">{{ error }}</div>
         }

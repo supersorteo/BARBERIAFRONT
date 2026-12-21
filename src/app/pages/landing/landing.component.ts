@@ -380,6 +380,10 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
+  get esDuenoDeEsteNegocio(): boolean {
+    return this.auth.isAdmin() && this.auth.getUser()?.tenantId === this.slugActual;
+  }
+
   encodeDireccion(dir: string): string { return encodeURIComponent(dir); }
 
   // ── Mapa modal ───────────────────────────────────────────────────

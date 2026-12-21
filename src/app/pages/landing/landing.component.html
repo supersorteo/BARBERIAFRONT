@@ -28,6 +28,9 @@
         Si querés reservar un turno, volvé más tarde.
       </p>
       <p class="ti-disculpa">Disculpá los inconvenientes.</p>
+      @if (esDuenoDeEsteNegocio) {
+        <p class="ti-desc"><a class="ti-link" [href]="rutaActual + '/admin'">Volver a mi panel</a></p>
+      }
     </div>
   </div>
 }

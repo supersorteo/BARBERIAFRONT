@@ -23,6 +23,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
   fromRegistration = false;
   tab: 'dueno' | 'barbero' = this.loadTab();
   tenantInactivo = false;
+  negocioVencido = false;
   readonly paises = PAISES;
   vista: 'gateway' | 'form' = 'gateway';
 
@@ -91,6 +92,9 @@ export class LoginComponent implements OnInit, AfterViewInit {
         error: (err) => {
           if (err?.error?.code === 'TENANT_INACTIVE') {
             this.tenantInactivo = true;
+            this.cdr.detectChanges();
+          } else if (err?.error?.code === 'SUBSCRIPTION_EXPIRED') {
+            this.negocioVencido = true;
             this.cdr.detectChanges();
           }
         }

@@ -285,6 +285,7 @@
   white-space: nowrap;
 }
 .atp-btn:hover { border-color: var(--gold); color: var(--gold); }
+.atp-btn:disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
 .atp-btn--danger { border-color: rgba(220,60,60,.35); color: #e05555; }
 .atp-btn--danger:hover { border-color: #e05555; color: #fff; background: rgba(220,60,60,.18); }
 
