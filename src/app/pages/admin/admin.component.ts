@@ -700,7 +700,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
 
   urlCopiada = false;
   copiarUrl(): void {
-    if (!this.landingUrl) return;
+    if (!this.landingUrl || this.modoLectura) return;
     navigator.clipboard.writeText(this.landingUrl).then(() => {
       this.urlCopiada = true;
       this.cdr.detectChanges();

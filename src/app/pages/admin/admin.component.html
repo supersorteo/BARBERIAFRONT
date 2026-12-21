@@ -157,7 +157,7 @@
         <div class="atp-url-bar">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span class="atp-url-text">{{ landingUrl }}</span>
-          <button class="atp-copy-btn" (click)="copiarUrl()" [title]="urlCopiada ? '¡Copiado!' : 'Copiar URL'">
+          <button class="atp-copy-btn" (click)="copiarUrl()" [disabled]="modoLectura" [title]="modoLectura ? 'Disponible al renovar la suscripción' : (urlCopiada ? '¡Copiado!' : 'Copiar URL')">
             @if (urlCopiada) {
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3ecf8e" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
             } @else {
@@ -267,16 +267,15 @@
       }
 
       <!-- ── URL PÚBLICA ── -->
-      @if (modoLectura) {
+      @if (landingUrl) {
         <div class="dash-url-banner">
           <span class="dash-url-label">Tu página web</span>
-          <span>Apagada hasta renovar la suscripción</span>
-        </div>
-      } @else if (landingUrl) {
-        <div class="dash-url-banner">
-          <span class="dash-url-label">Tu página web</span>
-          <a class="dash-url-link" [href]="landingUrl" target="_blank" rel="noopener">{{ landingUrl }}</a>
-          <button class="dash-url-copy" (click)="copiarUrl()" [class.copiada]="urlCopiada" title="Copiar enlace">
+          @if (modoLectura) {
+            <span class="dash-url-link">{{ landingUrl }}</span>
+          } @else {
+            <a class="dash-url-link" [href]="landingUrl" target="_blank" rel="noopener">{{ landingUrl }}</a>
+          }
+          <button class="dash-url-copy" (click)="copiarUrl()" [disabled]="modoLectura" [class.copiada]="urlCopiada" [title]="modoLectura ? 'Disponible al renovar la suscripción' : 'Copiar enlace'">
             @if (urlCopiada) {
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Copiado

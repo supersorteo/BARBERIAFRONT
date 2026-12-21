@@ -262,6 +262,9 @@
   transition: color .15s;
 }
 .atp-copy-btn:hover { color: var(--gold); }
+.atp-copy-btn:disabled, .dash-url-copy:disabled { opacity: .45; cursor: not-allowed; pointer-events: auto; }
+.atp-copy-btn:disabled:hover { color: inherit; }
+.dash-url-copy:disabled:hover { border-color: inherit; color: inherit; }
 
 .atp-actions {
   display: flex;

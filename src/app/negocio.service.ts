@@ -512,7 +512,10 @@ export class NegocioService {
   }
 
   private writeConfigCache(c: NegocioConfig): void {
-    try { localStorage.setItem(this.configCacheKey(), JSON.stringify(c)); } catch {}
+    try {
+      const { modoLectura, ...resto } = c;
+      localStorage.setItem(this.configCacheKey(), JSON.stringify(resto));
+    } catch {}
   }
 
   getConfig(): Observable<NegocioConfig> {
