@@ -82,10 +82,12 @@
             Modo demo
           </div>
         } @else {
-          <a [routerLink]="'/' + tenantSlug" class="btn-volver">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
-            Volver al sitio
-          </a>
+          @if (sitioDisponible()) {
+            <a [routerLink]="'/' + tenantSlug" class="btn-volver">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+              Volver al sitio
+            </a>
+          }
           <span></span>
         }
       </div>

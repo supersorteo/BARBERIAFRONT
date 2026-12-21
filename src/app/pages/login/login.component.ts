@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -24,6 +24,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
   tab: 'dueno' | 'barbero' = this.loadTab();
   tenantInactivo = false;
   negocioVencido = false;
+  readonly sitioDisponible = signal(false);
   readonly paises = PAISES;
   vista: 'gateway' | 'form' = 'gateway';
 
@@ -89,6 +90,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
       this.nombreNegocio = this.slugToNombre(slug);
       this.tenantCtx.setSlug(slug);
       this.negocio.getConfig().subscribe({
+        next: () => this.sitioDisponible.set(true),
         error: (err) => {
           if (err?.error?.code === 'TENANT_INACTIVE') {
             this.tenantInactivo = true;
