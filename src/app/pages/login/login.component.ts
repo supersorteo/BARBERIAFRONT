@@ -89,7 +89,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
       this.tenantSlug = slug;
       this.nombreNegocio = this.slugToNombre(slug);
       this.tenantCtx.setSlug(slug);
-      this.negocio.getConfig().subscribe({
+      this.negocio.verificarSitioActivo().subscribe({
         next: () => this.sitioDisponible.set(true),
         error: (err) => {
           if (err?.error?.code === 'TENANT_INACTIVE') {

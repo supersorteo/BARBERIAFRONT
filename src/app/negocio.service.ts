@@ -526,6 +526,10 @@ export class NegocioService {
     return cached ? concat(of(cached), http$) : http$;
   }
 
+  verificarSitioActivo(): Observable<unknown> {
+    return this.http.get<NegocioConfig>(`${this.base}/config/${this.tenantId}`);
+  }
+
   renovarSuscripcion(slug: string, codigo: string): Observable<{ mensaje: string }> {
     // RegistroController vive en /api/registro (sin /v1), igual que el componente de registro
     const url = this.base.replace('/api/v1', '') + '/api/registro/renovar';
