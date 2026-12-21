@@ -1438,8 +1438,8 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     });
   }
 
-  copiarUrl(slug: string): void {
-    const url = `${window.location.origin}/${slug}`;
+  copiarUrl(slug: string, destino: 'panel' | 'web'): void {
+    const url = `${window.location.origin}/${slug}${destino === 'panel' ? '/admin' : ''}`;
     navigator.clipboard.writeText(url)
       .then(() => this.alert.success('URL copiada', url))
       .catch(() => this.alert.error('No se pudo copiar', 'Copiá la URL manualmente.'));
