@@ -10,7 +10,7 @@
     @if (esRenovacion) {
       <label class="rn-label" for="rn-slug">Identificador de tu barbería</label>
       <input id="rn-slug" class="rn-input" type="text" [(ngModel)]="slug"
-        placeholder="mi-barberia" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" />
+        placeholder="mi-barberia" (blur)="resolverPais()" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" />
       <small class="rn-hint">Es la parte final de tu dirección web: {{ dominio }}/<strong>mi-barberia</strong></small>
     }
 
@@ -21,7 +21,11 @@
       <small class="rn-hint">Lo usamos para que puedas recuperar tu código.</small>
     }
 
-    @if (!paisFijo) {
+    @if (paisResuelto && !paisFijo) {
+      <p class="rn-hint">Precios en {{ pais.bandera }} {{ pais.nombre }}</p>
+    }
+
+    @if (!paisFijo && !paisResuelto && !resolviendoPais) {
       <div class="rn-label">País</div>
       <div class="rn-paises" role="radiogroup" aria-label="País">
         @for (p of paises; track p.id) {
@@ -62,6 +66,6 @@
       <p class="rn-note">Mercado Pago está disponible solo para Argentina.</p>
     }
 
-    <a class="rn-back" [routerLink]="slug ? '/' + slug + '/login' : '/login'">← Volver al panel</a>
+    <a class="rn-back" [routerLink]="slug ? '/' + slug + '/admin' : '/login'">← Volver al panel</a>
   </section>
 </main>

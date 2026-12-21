@@ -1,6 +1,6 @@
 import { Injectable, NgZone } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, Subject, tap, concat, of, map } from 'rxjs';
+import { Observable, Subject, tap, concat, of, map, catchError } from 'rxjs';
 import { environment } from '../environments/environment';
 import { AuthService } from './auth.service';
 import { TenantContextService } from './tenant-context.service';
@@ -531,6 +531,13 @@ export class NegocioService {
 
   verificarSitioActivo(): Observable<unknown> {
     return this.http.get<NegocioConfig>(`${this.base}/config/${this.tenantId}`);
+  }
+
+  paisDeNegocio(slug: string): Observable<string | null> {
+    return this.http.get<{ paisCodigo?: string }>(`${this.base}/config/${encodeURIComponent(slug)}`).pipe(
+      map(c => c?.paisCodigo ?? null),
+      catchError(e => of((e?.error?.paisCodigo as string | undefined) ?? null))
+    );
   }
 
   renovarSuscripcion(slug: string, codigo: string): Observable<{ mensaje: string }> {

@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { NegocioService } from '../../negocio.service';
 import { EMAIL_VALIDO, PLANES, PagoService, PlanPrecioPublico, PlanTipo, Proveedor } from '../../pago.service';
 import {
   NOMBRE_PROVEEDOR, OpcionPlan, PAISES, PaisConfig,
@@ -30,8 +31,10 @@ export class PagoRenovarComponent implements OnInit {
   pagando = false;
   proveedorActivo: Proveedor | null = null;
   error = '';
+  paisResuelto = false;
+  resolviendoPais = false;
 
-  constructor(private pagos: PagoService, private route: ActivatedRoute, private cdr: ChangeDetectorRef) {}
+  constructor(private pagos: PagoService, private negocio: NegocioService, private route: ActivatedRoute, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.slug = (this.route.snapshot.queryParamMap.get('slug') ?? '').trim().toLowerCase().slice(0, 60);
@@ -43,9 +46,29 @@ export class PagoRenovarComponent implements OnInit {
     const planParam = this.route.snapshot.queryParamMap.get('plan') as PlanTipo;
     if (planParam && TIPOS_PLAN.includes(planParam)) this.plan = planParam;
 
+    this.resolverPais();
+
     this.pagos.getPlanPrecios().subscribe({
       next: p => { this.precios = p; this.ajustarPlan(); this.cdr.detectChanges(); },
       error: () => {}
+    });
+  }
+
+  resolverPais(): void {
+    const slug = this.slug.trim().toLowerCase();
+    if (this.route.snapshot.queryParamMap.get('pais')) return;
+    this.paisResuelto = false;
+    if (!this.esRenovacion || !SLUG_VALIDO.test(slug)) return;
+    this.resolviendoPais = true;
+    this.negocio.paisDeNegocio(slug).subscribe(codigo => {
+      const encontrado = PAISES.find(p => p.id === codigo?.toUpperCase());
+      if (encontrado) {
+        this.pais = encontrado;
+        this.paisResuelto = true;
+        this.ajustarPlan();
+      }
+      this.resolviendoPais = false;
+      this.cdr.detectChanges();
     });
   }
 

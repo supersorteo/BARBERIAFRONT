@@ -43,6 +43,9 @@
           <p class="pr-text">Todavía no se acreditó. Volvé a verificar en unos minutos, o escribinos por WhatsApp con el email que usaste y te damos tu código.</p>
         }
         <button class="pr-btn" type="button" (click)="reintentar()">Volver a verificar</button>
+        @if (orden?.tenantId) {
+          <a class="pr-btn pr-btn-sec" [routerLink]="['/', orden?.tenantId, 'admin']">Ir a mi panel</a>
+        }
       }
 
       @case ('rechazado') {
@@ -55,6 +58,9 @@
           <a class="pr-btn" routerLink="/pago/renovar" [queryParams]="{ slug: orden?.tenantId }">Volver a intentar</a>
         } @else {
           <a class="pr-btn" routerLink="/registro">Volver a intentar</a>
+        }
+        @if (orden?.tenantId) {
+          <a class="pr-btn pr-btn-sec" [routerLink]="['/', orden?.tenantId, 'admin']">Ir a mi panel</a>
         }
       }
 
@@ -78,6 +84,9 @@
           <a class="pr-btn" routerLink="/pago/renovar" [queryParams]="{ slug: orden?.tenantId }">Elegir un plan</a>
         } @else {
           <a class="pr-btn" routerLink="/registro">Volver al registro</a>
+        }
+        @if (orden?.tenantId) {
+          <a class="pr-btn pr-btn-sec" [routerLink]="['/', orden?.tenantId, 'admin']">Ir a mi panel</a>
         }
       }
 
