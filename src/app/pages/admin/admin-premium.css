@@ -134,8 +134,8 @@
 .section-title { font-family: var(--font-body); }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
 button:disabled { opacity: .5; cursor: wait; }
-.modal-custom { max-height: 100dvh; overflow-y: auto; padding: 16px; }
-.modal-content-custom { margin: auto; }
+.modal-custom { max-height: 100dvh; overflow-y: auto; padding: 16px; align-items: flex-start; }
+.modal-content-custom { margin: 0 auto; max-height: calc(100dvh - 32px); display: flex; flex-direction: column; overflow: hidden; }
 
 @media (max-width: 1200px) {
   .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
