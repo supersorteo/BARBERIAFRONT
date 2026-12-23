@@ -1121,6 +1121,7 @@
     -webkit-backdrop-filter: blur(12px);
   }
   .admin-content { padding-bottom: 96px !important; }
+  .admin-content-area { padding-bottom: 96px; }
 }
 
 .admin-tab {
@@ -1899,7 +1900,18 @@
 }
 
 /* ─── MODAL BODY / FOOTER STANDARD ────────────────────────────── */
-.modal-body-custom { padding: 24px; }
+.modal-content-custom {
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-body-custom {
+  padding: 24px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
 .modal-footer-custom {
   padding: 16px 24px 24px;
   display: flex; justify-content: flex-end; gap: 10px;
