@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../environments/environment';
+import { HorarioNegocioDia } from './negocio.service';
 
 const BASE = environment.apiBase.replace('/api/v1', '') + '/api/superadmin';
 const BASE_V1 = environment.apiBase.replace('/api/v1', '') + '/api/v1';
@@ -222,5 +223,13 @@ export class SuperAdminService {
 
   updateDemoConfig(datos: Partial<DemoConfig>): Observable<DemoConfig> {
     return this.http.put<DemoConfig>(`${BASE}/tenants/barberia-demo/config`, datos);
+  }
+
+  getDemoHorarioNegocio(): Observable<HorarioNegocioDia[]> {
+    return this.http.get<HorarioNegocioDia[]>(`${BASE_V1}/config/barberia-demo/horario-negocio`);
+  }
+
+  setDemoHorarioNegocio(dias: HorarioNegocioDia[]): Observable<HorarioNegocioDia[]> {
+    return this.http.put<HorarioNegocioDia[]>(`${BASE_V1}/config/barberia-demo/horario-negocio`, dias);
   }
 }

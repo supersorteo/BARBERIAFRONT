@@ -1299,7 +1299,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     };
     this._syncDemoWaLocal();
     // Cargar horarios estructurados de la demo para precargar el scheduleBuilder
-    this.negocio.getHorarioNegocio().subscribe({ next: dias => {
+    this.sa.getDemoHorarioNegocio().subscribe({ next: dias => {
       if (dias.length) {
         this.demoScheduleBuilder.forEach(row => {
           const hn = dias.find(d => d.diaSemana === row.dia);
@@ -1371,7 +1371,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
       const diasAbiertos: HorarioNegocioDia[] = this.demoScheduleBuilder
         .filter(d => d.abierto)
         .map(d => ({ diaSemana: d.dia, horaInicio: d.inicio, horaFin: d.fin }));
-      this.negocio.setHorarioNegocio(diasAbiertos).subscribe();
+      this.sa.setDemoHorarioNegocio(diasAbiertos).subscribe({ error: () => this.alert.error('Error al guardar horarios del negocio') });
       this.sa.updateDemoConfig(this.demoConfigForm!).subscribe({
         next: (cfg) => {
           this.demoConfig = cfg;
