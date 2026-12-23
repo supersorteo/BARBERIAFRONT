@@ -1448,29 +1448,14 @@
 }
 .panel-fab--sobre-banner { bottom: 96px; }
 
-/* En móvil el FAB base se reposiciona a la derecha (junto al chat) */
+/* En móvil el FAB se mantiene centrado; solo ajustamos bottom, padding y max-width */
 @media (max-width: 768px) {
   .panel-fab {
-    left: auto;
-    right: 92px;
     bottom: 28px;
-    transform: none;
-    padding: 10px 14px;
+    padding: 10px 16px;
+    max-width: calc(100vw - 40px);
   }
-  .panel-fab:hover { transform: translateY(-2px); }
-  .panel-fab--sobre-banner {
-    bottom: 92px;
-    right: 28px;
-    left: auto;
-    transform: none;
-  }
-  .panel-fab--sobre-banner:hover { transform: translateY(-2px); }
-}
-@media (max-width: 420px) {
-  .panel-fab { right: 88px; }
-  .panel-fab--sobre-banner { bottom: 92px; right: 28px; }
-}
-@media (max-width: 768px) {
+  .panel-fab--sobre-banner { bottom: 92px; }
   .footer-bottom { padding-bottom: 80px; }
 }
 .panel-fab-icon { font-size: 15px; }
@@ -1479,12 +1464,6 @@
 @keyframes fabIn {
   from { opacity: 0; transform: translateX(-50%) translateY(16px) scale(0.9); }
   to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
-}
-@media (max-width: 768px) {
-  @keyframes fabIn {
-    from { opacity: 0; transform: translateY(16px) scale(0.9); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-  }
 }
 
 /* FAB sutil para login (sin sesión activa del tenant) */
