@@ -1447,22 +1447,41 @@
   box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,160,58,0.3);
 }
 .panel-fab--sobre-banner { bottom: 96px; }
+
+/* En móvil el FAB base se reposiciona a la derecha (junto al chat) */
 @media (max-width: 768px) {
-  .panel-fab--sobre-banner {
-    bottom: 112px;
+  .panel-fab {
     left: auto;
-    right: 104px;
+    right: 92px;
+    bottom: 28px;
+    transform: none;
+    padding: 10px 14px;
+  }
+  .panel-fab:hover { transform: translateY(-2px); }
+  .panel-fab--sobre-banner {
+    bottom: 92px;
+    right: 28px;
+    left: auto;
     transform: none;
   }
   .panel-fab--sobre-banner:hover { transform: translateY(-2px); }
 }
-@media (max-width: 420px) { .panel-fab--sobre-banner { bottom: 172px; } }
+@media (max-width: 420px) {
+  .panel-fab { right: 88px; }
+  .panel-fab--sobre-banner { bottom: 92px; right: 28px; }
+}
 .panel-fab-icon { font-size: 15px; }
 .panel-fab-label { font-family: var(--font-display, inherit); }
 
 @keyframes fabIn {
   from { opacity: 0; transform: translateX(-50%) translateY(16px) scale(0.9); }
   to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+@media (max-width: 768px) {
+  @keyframes fabIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.9); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
 }
 
 /* FAB sutil para login (sin sesión activa del tenant) */

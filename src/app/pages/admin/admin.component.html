@@ -1665,7 +1665,11 @@
           <!-- STEP 3: Horarios -->
           @if (configWizardStep === 3) {
             <div class="cfg-step-content">
-              <p class="cfg-step-desc">Activá los días que abre el negocio y configurá el horario de cada uno.</p>
+              <p class="cfg-step-desc">Activá los días y horarios que se mostrarán en el sitio web del negocio.</p>
+              <div class="cfg-info-banner">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>Esto es solo visual. Para que haya turnos disponibles, configurá los días en el perfil de cada profesional (sección <strong>Equipo → Horarios</strong>).</span>
+              </div>
               <div class="schedule-builder">
                 @for (row of scheduleBuilder; track row.dia) {
                   <div class="schedule-row" [class.schedule-row--closed]="!row.abierto">
