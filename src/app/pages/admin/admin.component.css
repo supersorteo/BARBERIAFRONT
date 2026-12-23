@@ -136,6 +136,7 @@
 /* Footer */
 .sb-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   padding: 14px 12px;
@@ -177,9 +178,9 @@
   color: var(--text-muted);
 }
 .sb-logout-btn {
-  background: none;
+  background: rgba(255, 158, 69, .12);
   border: none;
-  color: var(--text-muted);
+  color: #ffab61;
   cursor: pointer;
   padding: 6px;
   border-radius: 6px;
@@ -189,7 +190,16 @@
   flex-shrink: 0;
   transition: color .15s, background .15s;
 }
-.sb-logout-btn:hover { color: #e74c3c; background: rgba(231,76,60,.1); }
+.sb-logout-btn:hover { color: #ffd1a6; background: rgba(255, 158, 69, .22); }
+
+.sb-admin-terms {
+  flex-basis: 100%;
+  text-align: right;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.admin-sidebar.collapsed .sb-admin-terms { text-align: center; }
 
 /* ── MAIN ── */
 .admin-main {
@@ -289,8 +299,16 @@
 }
 .atp-btn:hover { border-color: var(--gold); color: var(--gold); }
 .atp-btn:disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
-.atp-btn--danger { border-color: rgba(220,60,60,.35); color: #e05555; }
-.atp-btn--danger:hover { border-color: #e05555; color: #fff; background: rgba(220,60,60,.18); }
+.atp-btn--logout {
+  border-color: rgba(255, 158, 69, .45);
+  color: #ffab61;
+  background: rgba(255, 158, 69, .12);
+}
+.atp-btn--logout:hover {
+  border-color: #ffab61;
+  color: #ffd1a6;
+  background: rgba(255, 158, 69, .22);
+}
 
 /* ── DEMO BARBERO BANNER ── */
 .demo-barbero-banner {
