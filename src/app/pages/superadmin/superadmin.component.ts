@@ -426,7 +426,7 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
   eliminandoDemoBarberoId: number | null = null;
   toggleandoBarberoId: number | null = null;
   horariosBarberoModal: DemoBarbero | null = null;
-  readonly DIAS_SEMANA = [2, 3, 4, 5, 6, 7];
+  readonly DIAS_SEMANA = [1, 2, 3, 4, 5, 6, 7];
   guardandoHorarioDia: number | null = null;
   resetPasswordBarberoModal: DemoBarbero | null = null;
   resetPasswordBarberoInput = '';
@@ -1308,8 +1308,47 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     this.cdr.detectChanges();
   }
 
+  demoScheduleBuilder = [
+    { dia: 1, nombre: 'Lunes',     abierto: false, inicio: '09:00', fin: '18:00' },
+    { dia: 2, nombre: 'Martes',    abierto: true,  inicio: '09:00', fin: '20:00' },
+    { dia: 3, nombre: 'Miércoles', abierto: true,  inicio: '09:00', fin: '20:00' },
+    { dia: 4, nombre: 'Jueves',    abierto: true,  inicio: '09:00', fin: '20:00' },
+    { dia: 5, nombre: 'Viernes',   abierto: true,  inicio: '09:00', fin: '20:00' },
+    { dia: 6, nombre: 'Sábado',    abierto: true,  inicio: '10:00', fin: '15:00' },
+    { dia: 7, nombre: 'Domingo',   abierto: false,  inicio: '10:00', fin: '15:00' },
+  ];
+
+  buildDemoHorarioStrings(): void {
+    if (!this.demoConfigForm) return;
+    const abiertos = this.demoScheduleBuilder.filter(d => d.abierto);
+    if (!abiertos.length) {
+      this.demoConfigForm.horario1 = 'Lunes a Domingo: Cerrado';
+      this.demoConfigForm.horario2 = '';
+      this.demoConfigForm.horario3 = '';
+      return;
+    }
+    const grupos: string[] = [];
+    let i = 0;
+    while (i < abiertos.length) {
+      let j = i;
+      while (
+        j + 1 < abiertos.length &&
+        abiertos[j + 1].dia === abiertos[j].dia + 1 &&
+        abiertos[j + 1].inicio === abiertos[i].inicio &&
+        abiertos[j + 1].fin === abiertos[i].fin
+      ) { j++; }
+      const rango = i === j ? abiertos[i].nombre : `${abiertos[i].nombre} a ${abiertos[j].nombre}`;
+      grupos.push(`${rango}: ${abiertos[i].inicio} – ${abiertos[i].fin}`);
+      i = j + 1;
+    }
+    this.demoConfigForm.horario1 = grupos[0] ?? '';
+    this.demoConfigForm.horario2 = grupos[1] ?? '';
+    this.demoConfigForm.horario3 = grupos[2] ?? '';
+  }
+
   guardarDemoConfig(): void {
     if (!this.demoConfigForm) return;
+    this.buildDemoHorarioStrings();
     this.alert.confirm({
       title: '¿Guardar configuración?',
       html: `Los cambios del landing de la barbería demo se publicarán inmediatamente.`,

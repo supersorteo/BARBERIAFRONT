@@ -1127,26 +1127,35 @@
             <div class="modal-body-custom">
               <div class="horario-list">
                 @for (dia of diasSemana; track dia) {
-                  <div class="horario-row-card">
-                    <span class="horario-dia-label">{{ nombreDia(dia) }}</span>
-                    <div class="horario-inputs">
-                      <input type="time" class="form-control form-dark horario-time-input"
-                        [value]="horarioDelDia(dia)?.horaInicio || '09:00'" #inputInicio>
-                      <span class="horario-sep">—</span>
-                      <input type="time" class="form-control form-dark horario-time-input"
-                        [value]="horarioDelDia(dia)?.horaFin || '18:00'" #inputFin>
+                  <div class="horario-row-card" [class.horario-row-card--closed]="!horarioDelDia(dia)">
+                    <div class="horario-dia-info">
+                      <span class="horario-status-dot" [class.horario-status-dot--open]="!!horarioDelDia(dia)"></span>
+                      <span class="horario-dia-label">{{ nombreDia(dia) }}</span>
                     </div>
-                    <div class="horario-row-actions">
-                      <button class="btn-action btn-action-success"
-                        (click)="guardarHorarioDia(dia, inputInicio.value, inputFin.value)" title="Guardar">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
-                      </button>
-                      @if (horarioDelDia(dia)) {
-                        <button class="btn-action btn-action-danger" (click)="eliminarHorarioDia(dia)" title="Limpiar">
+                    @if (horarioDelDia(dia)) {
+                      <div class="horario-inputs">
+                        <input type="time" class="form-control form-dark horario-time-input"
+                          [value]="horarioDelDia(dia)!.horaInicio" #inputInicio>
+                        <span class="horario-sep">—</span>
+                        <input type="time" class="form-control form-dark horario-time-input"
+                          [value]="horarioDelDia(dia)!.horaFin" #inputFin>
+                      </div>
+                      <div class="horario-row-actions">
+                        <button class="btn-action btn-action-success"
+                          (click)="guardarHorarioDia(dia, inputInicio.value, inputFin.value)" title="Guardar">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+                        <button class="btn-action btn-action-danger" (click)="eliminarHorarioDia(dia)" title="Marcar cerrado">
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                         </button>
-                      }
-                    </div>
+                      </div>
+                    } @else {
+                      <span class="horario-cerrado-label">Cerrado</span>
+                      <button class="btn-action btn-action-add"
+                        (click)="guardarHorarioDia(dia, '09:00', '18:00')" title="Agregar horario">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      </button>
+                    }
                   </div>
                 }
               </div>
@@ -1656,21 +1665,27 @@
           <!-- STEP 3: Horarios -->
           @if (configWizardStep === 3) {
             <div class="cfg-step-content">
-              <p class="cfg-step-desc">Tres líneas de horario que se muestran en el footer. Escribilas en formato libre.</p>
-              <div class="row g-3">
-                <div class="col-12">
-                  <label class="form-label">Horario 1</label>
-                  <input type="text" class="form-control form-dark" [(ngModel)]="configForm.horario1" placeholder="Martes — Sábado: 9:00 — 20:00">
-                </div>
-                <div class="col-12">
-                  <label class="form-label">Horario 2</label>
-                  <input type="text" class="form-control form-dark" [(ngModel)]="configForm.horario2" placeholder="Domingo: 10:00 — 15:00">
-                </div>
-                <div class="col-12">
-                  <label class="form-label">Horario 3</label>
-                  <input type="text" class="form-control form-dark" [(ngModel)]="configForm.horario3" placeholder="Lunes: Cerrado">
-                </div>
+              <p class="cfg-step-desc">Activá los días que abre el negocio y configurá el horario de cada uno.</p>
+              <div class="schedule-builder">
+                @for (row of scheduleBuilder; track row.dia) {
+                  <div class="schedule-row" [class.schedule-row--closed]="!row.abierto">
+                    <label class="schedule-toggle">
+                      <input type="checkbox" [(ngModel)]="row.abierto">
+                      <span class="schedule-dia-name">{{ row.nombre }}</span>
+                    </label>
+                    @if (row.abierto) {
+                      <div class="schedule-times">
+                        <input type="time" class="form-control form-dark schedule-time-input" [(ngModel)]="row.inicio">
+                        <span class="schedule-sep">–</span>
+                        <input type="time" class="form-control form-dark schedule-time-input" [(ngModel)]="row.fin">
+                      </div>
+                    } @else {
+                      <span class="schedule-cerrado-badge">Cerrado</span>
+                    }
+                  </div>
+                }
               </div>
+              <p class="cfg-hint mt-2">El horario se mostrará agrupado en el footer del sitio web del negocio.</p>
             </div>
           }
 

@@ -1048,21 +1048,27 @@
         <!-- Paso 3: Horarios -->
         @if (configDemoWizardStep === 3) {
           <div class="cfg-step-content">
-            <p class="cfg-step-desc">Tres líneas de horario que se muestran en el footer. Escribilas en formato libre.</p>
-            <div class="row g-3">
-              <div class="col-12">
-                <label class="form-label">Horario 1</label>
-                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.horario1" placeholder="Martes — Sábado: 9:00 — 20:00">
-              </div>
-              <div class="col-12">
-                <label class="form-label">Horario 2</label>
-                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.horario2" placeholder="Domingo: 10:00 — 15:00">
-              </div>
-              <div class="col-12">
-                <label class="form-label">Horario 3</label>
-                <input type="text" class="form-control form-dark" [(ngModel)]="demoConfigForm.horario3" placeholder="Lunes: Cerrado">
-              </div>
+            <p class="cfg-step-desc">Activá los días que abre el negocio y configurá el horario de cada uno.</p>
+            <div class="schedule-builder">
+              @for (row of demoScheduleBuilder; track row.dia) {
+                <div class="schedule-row" [class.schedule-row--closed]="!row.abierto">
+                  <label class="schedule-toggle">
+                    <input type="checkbox" [(ngModel)]="row.abierto">
+                    <span class="schedule-dia-name">{{ row.nombre }}</span>
+                  </label>
+                  @if (row.abierto) {
+                    <div class="schedule-times">
+                      <input type="time" class="form-control form-dark schedule-time-input" [(ngModel)]="row.inicio">
+                      <span class="schedule-sep">–</span>
+                      <input type="time" class="form-control form-dark schedule-time-input" [(ngModel)]="row.fin">
+                    </div>
+                  } @else {
+                    <span class="schedule-cerrado-badge">Cerrado</span>
+                  }
+                </div>
+              }
             </div>
+            <p class="cfg-hint mt-2">El horario se mostrará agrupado en el footer del sitio web del negocio.</p>
           </div>
         }
 
@@ -1203,34 +1209,44 @@
       <div class="sa-modal-body">
         <div class="sa-hor-list">
           @for (dia of DIAS_SEMANA; track dia) {
-            <div class="sa-hor-row">
-              <span class="sa-hor-dia-label">{{ labelDia(dia) }}</span>
-              <div class="sa-hor-inputs">
-                <input type="time" class="sa-hor-time-input"
-                  [value]="horarioDia(dia)?.horaInicio || '09:00'" #inputInicio>
-                <span class="sa-hor-sep">—</span>
-                <input type="time" class="sa-hor-time-input"
-                  [value]="horarioDia(dia)?.horaFin || '18:00'" #inputFin>
+            <div class="sa-hor-row" [class.sa-hor-row--closed]="!horarioDia(dia)">
+              <div class="sa-hor-dia-info">
+                <span class="sa-hor-status-dot" [class.sa-hor-status-dot--open]="!!horarioDia(dia)"></span>
+                <span class="sa-hor-dia-label">{{ labelDia(dia) }}</span>
               </div>
-              <div class="sa-hor-row-actions">
-                <button class="sa-hor-btn sa-hor-btn--save"
-                  [disabled]="guardandoHorarioDia === dia"
-                  (click)="guardarHorarioDia(dia, inputInicio.value, inputFin.value)"
-                  title="Guardar">
-                  @if (guardandoHorarioDia === dia) {
-                    <span class="sa-spinner sa-spinner--sm"></span>
-                  } @else {
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  }
-                </button>
-                @if (horarioDia(dia)) {
+              @if (horarioDia(dia)) {
+                <div class="sa-hor-inputs">
+                  <input type="time" class="sa-hor-time-input"
+                    [value]="horarioDia(dia)!.horaInicio" #inputInicio>
+                  <span class="sa-hor-sep">—</span>
+                  <input type="time" class="sa-hor-time-input"
+                    [value]="horarioDia(dia)!.horaFin" #inputFin>
+                </div>
+                <div class="sa-hor-row-actions">
+                  <button class="sa-hor-btn sa-hor-btn--save"
+                    [disabled]="guardandoHorarioDia === dia"
+                    (click)="guardarHorarioDia(dia, inputInicio.value, inputFin.value)"
+                    title="Guardar">
+                    @if (guardandoHorarioDia === dia) {
+                      <span class="sa-spinner sa-spinner--sm"></span>
+                    } @else {
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    }
+                  </button>
                   <button class="sa-hor-btn sa-hor-btn--del"
                     (click)="eliminarHorarioDia(dia)"
-                    title="Quitar día">
+                    title="Marcar cerrado">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                   </button>
-                }
-              </div>
+                </div>
+              } @else {
+                <span class="sa-hor-cerrado-label">Cerrado</span>
+                <button class="sa-hor-btn sa-hor-btn--add"
+                  (click)="guardarHorarioDia(dia, '09:00', '18:00')"
+                  title="Agregar horario">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+              }
             </div>
           }
         </div>

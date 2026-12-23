@@ -1814,10 +1814,23 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 10px 14px;
+  transition: opacity .15s;
 }
+.horario-row-card--closed {
+  opacity: 0.6;
+  background: var(--bg-card);
+}
+.horario-dia-info { display: flex; align-items: center; gap: 7px; width: 100px; flex-shrink: 0; }
+.horario-status-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+  background: var(--text-muted);
+}
+.horario-status-dot--open { background: #3ecf8e; }
 .horario-dia-label {
-  width: 80px; flex-shrink: 0;
   font-size: 13px; font-weight: 500; color: var(--text-secondary);
+}
+.horario-cerrado-label {
+  flex: 1; font-size: 12px; color: var(--text-muted); font-style: italic;
 }
 .horario-inputs {
   display: flex; align-items: center; gap: 8px; flex: 1; min-width: 200px;
@@ -1827,12 +1840,52 @@
   padding: 6px 10px !important; font-size: 13px !important;
 }
 .horario-sep { color: var(--text-muted); font-size: 13px; flex-shrink: 0; }
-.horario-row-actions { display: flex; gap: 5px; flex-shrink: 0; }
+.horario-row-actions { display: flex; gap: 5px; flex-shrink: 0; margin-left: auto; }
+.btn-action-add { background: rgba(201,168,76,0.12); color: var(--gold); }
+.btn-action-add:hover { background: rgba(201,168,76,0.28); }
 @media (max-width: 480px) {
   .horario-row-card { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .horario-dia-label { width: auto; }
+  .horario-dia-info { width: auto; }
   .horario-inputs { min-width: 0; width: 100%; }
   .horario-time-input { width: 100% !important; flex: 1; }
+}
+
+/* ─── SCHEDULE BUILDER (wizard step 3) ──────────────────────────── */
+.schedule-builder { display: flex; flex-direction: column; gap: 6px; }
+.schedule-row {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  transition: opacity .15s;
+}
+.schedule-row--closed { opacity: 0.6; background: var(--bg-card); }
+.schedule-toggle {
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer; user-select: none;
+  width: 110px; flex-shrink: 0;
+}
+.schedule-toggle input[type="checkbox"] {
+  width: 15px; height: 15px; accent-color: var(--gold); cursor: pointer; flex-shrink: 0;
+}
+.schedule-dia-name { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+.schedule-times {
+  display: flex; align-items: center; gap: 8px; flex: 1; min-width: 200px;
+}
+.schedule-time-input {
+  width: 120px !important; flex-shrink: 0;
+  padding: 6px 10px !important; font-size: 13px !important;
+}
+.schedule-sep { color: var(--text-muted); font-size: 13px; flex-shrink: 0; }
+.schedule-cerrado-badge {
+  font-size: 12px; color: var(--text-muted); font-style: italic;
+}
+@media (max-width: 480px) {
+  .schedule-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .schedule-toggle { width: auto; }
+  .schedule-times { min-width: 0; width: 100%; }
+  .schedule-time-input { width: 100% !important; flex: 1; }
 }
 
 /* ─── MODAL BODY / FOOTER STANDARD ────────────────────────────── */
