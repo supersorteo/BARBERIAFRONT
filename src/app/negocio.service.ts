@@ -52,6 +52,12 @@ export interface HorarioBarbero {
   horaFin: string;
 }
 
+export interface HorarioNegocioDia {
+  diaSemana: number;
+  horaInicio: string;
+  horaFin: string;
+}
+
 export interface BloqueoHorario {
   id?: number;
   barberoId: number;
@@ -363,6 +369,12 @@ export class NegocioService {
   }
   eliminarHorario(barberoId: number, diaSemana: number): Observable<void> {
     return this.http.delete<void>(`${this.base}/barberos/${this.tenantId}/${barberoId}/horario/${diaSemana}`);
+  }
+  getHorarioNegocio(): Observable<HorarioNegocioDia[]> {
+    return this.http.get<HorarioNegocioDia[]>(`${this.base}/config/${this.tenantId}/horario-negocio`);
+  }
+  setHorarioNegocio(dias: HorarioNegocioDia[]): Observable<HorarioNegocioDia[]> {
+    return this.http.put<HorarioNegocioDia[]>(`${this.base}/config/${this.tenantId}/horario-negocio`, dias);
   }
 
   // Bloqueos

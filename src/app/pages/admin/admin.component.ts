@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, OnDestroy, ChangeDetectorRef, NgZone } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, ChangeDetectorRef, NgZone, signal, computed } from '@angular/core';
 import { gsap } from 'gsap';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +7,7 @@ import { GoogleCalendarComponent } from '../../components/google-calendar/google
 import { IntegracionesComponent } from '../../components/integraciones/integraciones.component';
 import { forkJoin, tap } from 'rxjs';
 import {
-  NegocioService, Servicio, Turno, Barbero, HorarioBarbero, BloqueoHorario, Galeria, DashboardHoy, DashboardRango, ClienteResumen, SlotDisponible, UsuarioAdmin, NegocioConfig, Categoria
+  NegocioService, Servicio, Turno, Barbero, HorarioBarbero, HorarioNegocioDia, BloqueoHorario, Galeria, DashboardHoy, DashboardRango, ClienteResumen, SlotDisponible, UsuarioAdmin, NegocioConfig, Categoria
 } from '../../negocio.service';
 import { enlaceWhatsapp, textoRecordatorio } from '../../shared/whatsapp';
 import { UrlSeguraPipe } from '../../shared/url-segura.pipe';
@@ -287,6 +287,11 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   horariosActivos: HorarioBarbero[] = [];
   diasSemana = [1, 2, 3, 4, 5, 6, 7];
   nombreDia = (d: number) => DIAS[d];
+  horarioNegocioMap = signal<Map<number, HorarioNegocioDia>>(new Map());
+  diasPermitidos = computed(() => {
+    const m = this.horarioNegocioMap();
+    return m.size > 0 ? Array.from(m.keys()) : this.diasSemana;
+  });
 
   // Usuarios de barberos
   usuariosBarbero: UsuarioAdmin[] = [];
@@ -519,6 +524,17 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
       },
       error: () => { this.cargandoConfig = false; }
     });
+    // Cargar horario estructurado del negocio y poblar scheduleBuilder
+    this.negocio.getHorarioNegocio().subscribe({ next: dias => {
+      if (dias.length) {
+        this.scheduleBuilder.forEach(row => {
+          const hn = dias.find(d => d.diaSemana === row.dia);
+          row.abierto = !!hn;
+          if (hn) { row.inicio = hn.horaInicio; row.fin = hn.horaFin; }
+        });
+        this.cdr.detectChanges();
+      }
+    }});
   }
 
   onLogoSeleccionado(event: Event) {
@@ -562,6 +578,17 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     }).then(confirmed => {
       if (!confirmed) return;
       this.guardandoConfig = true;
+      // Guardar horarios estructurados del negocio en paralelo con la config general
+      const diasAbiertos: HorarioNegocioDia[] = this.scheduleBuilder
+        .filter(d => d.abierto)
+        .map(d => ({ diaSemana: d.dia, horaInicio: d.inicio, horaFin: d.fin }));
+      this.negocio.setHorarioNegocio(diasAbiertos).subscribe({
+        next: dias => {
+          const m = new Map<number, HorarioNegocioDia>();
+          dias.forEach(d => m.set(d.diaSemana, d));
+          this.horarioNegocioMap.set(m);
+        }
+      });
       this.negocio.updateConfig(this.configForm).subscribe({
         next: c => {
           this.configForm = { ...c };
@@ -1656,6 +1683,14 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     this.barberoHorariosId = b.id!;
     this.mostrarModalHorarios = true;
     this.negocio.getHorarios(b.id!).subscribe({ next: h => { this.horariosActivos = h; this.cdr.detectChanges(); } });
+    if (this.horarioNegocioMap().size === 0) {
+      this.negocio.getHorarioNegocio().subscribe({ next: dias => {
+        const m = new Map<number, HorarioNegocioDia>();
+        dias.forEach(d => m.set(d.diaSemana, d));
+        this.horarioNegocioMap.set(m);
+        this.cdr.detectChanges();
+      }});
+    }
   }
   cerrarHorarios() { this.barberoHorariosId = null; this.mostrarModalHorarios = false; this.horariosActivos = []; }
   horarioDelDia(dia: number): HorarioBarbero | undefined {
@@ -1664,6 +1699,15 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   guardarHorarioDia(dia: number, inicio: string, fin: string) {
     if (this.esDemo) { this.alertDemo(); return; }
     if (!this.barberoHorariosId || !inicio || !fin) return;
+    const negMap = this.horarioNegocioMap();
+    if (negMap.size > 0) {
+      const hn = negMap.get(dia);
+      if (!hn) { this.alert.error('El negocio está cerrado ese día'); return; }
+      if (inicio < hn.horaInicio || fin > hn.horaFin) {
+        this.alert.error(`El horario debe estar dentro del rango del negocio (${hn.horaInicio}–${hn.horaFin})`);
+        return;
+      }
+    }
     this.negocio.guardarHorario(this.barberoHorariosId, { diaSemana: dia, horaInicio: inicio, horaFin: fin }).subscribe({
       next: () => this.negocio.getHorarios(this.barberoHorariosId!).subscribe({
         next: h => { this.horariosActivos = h; this.cdr.detectChanges(); }

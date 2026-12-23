@@ -7,7 +7,7 @@ import { SuperAdminService, TenantResumen, Resumen, CodigoItem, PlanPrecio, Tipo
 import { AuthService } from '../../auth.service';
 import { AlertService } from '../../shared/alert.service';
 import { SuperAdminDeactivatable } from '../../guards/superadmin-deactivate.guard';
-import { NegocioService } from '../../negocio.service';
+import { NegocioService, HorarioNegocioDia } from '../../negocio.service';
 import { PagosAdminComponent } from '../../components/pagos-admin/pagos-admin.component';
 import { PhoneValidatorService } from '../../services/phone-validator.service';
 
@@ -1298,6 +1298,17 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
       horario1: null, horario2: null, horario3: null,
     };
     this._syncDemoWaLocal();
+    // Cargar horarios estructurados de la demo para precargar el scheduleBuilder
+    this.negocio.getHorarioNegocio().subscribe({ next: dias => {
+      if (dias.length) {
+        this.demoScheduleBuilder.forEach(row => {
+          const hn = dias.find(d => d.diaSemana === row.dia);
+          row.abierto = !!hn;
+          if (hn) { row.inicio = hn.horaInicio; row.fin = hn.horaFin; }
+        });
+      }
+      this.cdr.detectChanges();
+    }});
     this.mostrarModalDemoConfig = true;
     this.cdr.detectChanges();
   }
@@ -1356,6 +1367,11 @@ export class SuperAdminComponent implements OnInit, OnDestroy, SuperAdminDeactiv
     }).then(confirmed => {
       if (!confirmed) return;
       this.guardandoDemoConfig = true;
+      // Persistir horarios estructurados de la demo
+      const diasAbiertos: HorarioNegocioDia[] = this.demoScheduleBuilder
+        .filter(d => d.abierto)
+        .map(d => ({ diaSemana: d.dia, horaInicio: d.inicio, horaFin: d.fin }));
+      this.negocio.setHorarioNegocio(diasAbiertos).subscribe();
       this.sa.updateDemoConfig(this.demoConfigForm!).subscribe({
         next: (cfg) => {
           this.demoConfig = cfg;

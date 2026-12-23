@@ -1125,38 +1125,57 @@
               </button>
             </div>
             <div class="modal-body-custom">
+              @if (horarioNegocioMap().size > 0) {
+                <div class="horario-negocio-info">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  Los horarios deben estar dentro del horario del negocio
+                </div>
+              }
               <div class="horario-list">
                 @for (dia of diasSemana; track dia) {
-                  <div class="horario-row-card" [class.horario-row-card--closed]="!horarioDelDia(dia)">
-                    <div class="horario-dia-info">
-                      <span class="horario-status-dot" [class.horario-status-dot--open]="!!horarioDelDia(dia)"></span>
-                      <span class="horario-dia-label">{{ nombreDia(dia) }}</span>
+                  @if (diasPermitidos().includes(dia)) {
+                    <div class="horario-row-card" [class.horario-row-card--closed]="!horarioDelDia(dia)">
+                      <div class="horario-dia-info">
+                        <span class="horario-status-dot" [class.horario-status-dot--open]="!!horarioDelDia(dia)"></span>
+                        <span class="horario-dia-label">{{ nombreDia(dia) }}</span>
+                        @if (horarioNegocioMap().get(dia); as hn) {
+                          <span class="horario-negocio-rango">{{ hn.horaInicio }}–{{ hn.horaFin }}</span>
+                        }
+                      </div>
+                      @if (horarioDelDia(dia)) {
+                        <div class="horario-inputs">
+                          <input type="time" class="form-control form-dark horario-time-input"
+                            [value]="horarioDelDia(dia)!.horaInicio" #inputInicio>
+                          <span class="horario-sep">—</span>
+                          <input type="time" class="form-control form-dark horario-time-input"
+                            [value]="horarioDelDia(dia)!.horaFin" #inputFin>
+                        </div>
+                        <div class="horario-row-actions">
+                          <button class="btn-action btn-action-success"
+                            (click)="guardarHorarioDia(dia, inputInicio.value, inputFin.value)" title="Guardar">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                          </button>
+                          <button class="btn-action btn-action-danger" (click)="eliminarHorarioDia(dia)" title="Marcar cerrado">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                          </button>
+                        </div>
+                      } @else {
+                        <span class="horario-cerrado-label">Cerrado</span>
+                        <button class="btn-action btn-action-add"
+                          (click)="guardarHorarioDia(dia, horarioNegocioMap().get(dia)?.horaInicio || '09:00', horarioNegocioMap().get(dia)?.horaFin || '18:00')" title="Agregar horario">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                      }
                     </div>
-                    @if (horarioDelDia(dia)) {
-                      <div class="horario-inputs">
-                        <input type="time" class="form-control form-dark horario-time-input"
-                          [value]="horarioDelDia(dia)!.horaInicio" #inputInicio>
-                        <span class="horario-sep">—</span>
-                        <input type="time" class="form-control form-dark horario-time-input"
-                          [value]="horarioDelDia(dia)!.horaFin" #inputFin>
+                  } @else {
+                    <div class="horario-row-card horario-row-card--negocio-cerrado">
+                      <div class="horario-dia-info">
+                        <span class="horario-status-dot"></span>
+                        <span class="horario-dia-label">{{ nombreDia(dia) }}</span>
                       </div>
-                      <div class="horario-row-actions">
-                        <button class="btn-action btn-action-success"
-                          (click)="guardarHorarioDia(dia, inputInicio.value, inputFin.value)" title="Guardar">
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-                        <button class="btn-action btn-action-danger" (click)="eliminarHorarioDia(dia)" title="Marcar cerrado">
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                        </button>
-                      </div>
-                    } @else {
-                      <span class="horario-cerrado-label">Cerrado</span>
-                      <button class="btn-action btn-action-add"
-                        (click)="guardarHorarioDia(dia, '09:00', '18:00')" title="Agregar horario">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                      </button>
-                    }
-                  </div>
+                      <span class="horario-negocio-cerrado-badge">Negocio cerrado</span>
+                    </div>
+                  }
                 }
               </div>
             </div>
