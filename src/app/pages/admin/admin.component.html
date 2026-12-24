@@ -1168,12 +1168,21 @@
                       }
                     </div>
                   } @else {
-                    <div class="horario-row-card horario-row-card--negocio-cerrado">
+                    <div class="horario-row-card" [class.horario-row-card--conflicto]="!!horarioDelDia(dia)">
                       <div class="horario-dia-info">
                         <span class="horario-status-dot"></span>
                         <span class="horario-dia-label">{{ nombreDia(dia) }}</span>
                       </div>
-                      <span class="horario-negocio-cerrado-badge">Negocio cerrado</span>
+                      @if (horarioDelDia(dia)) {
+                        <span class="horario-conflicto-label">
+                          Negocio cerrado · {{ horarioDelDia(dia)!.horaInicio }}–{{ horarioDelDia(dia)!.horaFin }}
+                        </span>
+                        <button class="btn-action btn-action-danger" (click)="eliminarHorarioDia(dia)" title="Quitar horario conflictivo">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                      } @else {
+                        <span class="horario-negocio-cerrado-badge">Negocio cerrado</span>
+                      }
                     </div>
                   }
                 }
