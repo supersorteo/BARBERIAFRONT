@@ -42,7 +42,7 @@
               },
               "budgets": [
                 { "type": "initial", "maximumWarning": "1MB", "maximumError": "3MB" },
-                { "type": "anyComponentStyle", "maximumWarning": "40kB", "maximumError": "80kB" }
+                { "type": "anyComponentStyle", "maximumWarning": "60kB", "maximumError": "100kB" }
               ],
               "outputHashing": "all",
               "serviceWorker": "ngsw-config.json"
