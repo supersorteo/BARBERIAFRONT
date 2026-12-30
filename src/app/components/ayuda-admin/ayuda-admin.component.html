@@ -1,0 +1,32 @@
+@if (abierto()) {
+  <section class="ayuda-panel" role="dialog" aria-label="Don Fígaro, ayuda de Corteo" (keydown.escape)="abierto.set(false)">
+    <header>
+      <strong>Don Fígaro · Ayuda de Corteo</strong>
+      <button type="button" class="cerrar" (click)="abierto.set(false)" aria-label="Cerrar ayuda">×</button>
+    </header>
+
+    <div class="mensajes" aria-live="polite">
+      @for (m of mensajes(); track $index) {
+        <p class="pregunta">{{ m.pregunta }}</p>
+        @if (m.respuesta) {
+          <p class="respuesta" [class.error]="m.error">{{ m.respuesta }}</p>
+          @if (m.fuentes.length) {
+            <p class="fuentes">Según: {{ m.fuentes[0] }}</p>
+          }
+        } @else {
+          <p class="respuesta">Don Fígaro está revisando el manual…</p>
+        }
+      } @empty {
+        <p class="fuentes">¡Buenas! Soy Don Fígaro. Preguntame cómo usar tu panel, por ejemplo: ¿cómo bloqueo un feriado?</p>
+      }
+    </div>
+
+    <form (ngSubmit)="preguntar()">
+      <input name="pregunta" [ngModel]="texto()" (ngModelChange)="texto.set($event)" maxlength="500"
+             placeholder="Escribí tu pregunta" aria-label="Tu pregunta" autocomplete="off">
+      <button type="submit" [disabled]="buscando() || !texto().trim()">Enviar</button>
+    </form>
+  </section>
+} @else {
+  <button type="button" class="ayuda-boton" (click)="abierto.set(true)">? Don Fígaro</button>
+}

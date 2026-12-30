@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { GoogleCalendarComponent } from '../../components/google-calendar/google-calendar.component';
 import { IntegracionesComponent } from '../../components/integraciones/integraciones.component';
+import { AyudaAdminComponent } from '../../components/ayuda-admin/ayuda-admin.component';
 import { forkJoin, tap } from 'rxjs';
 import {
   NegocioService, Servicio, Turno, Barbero, HorarioBarbero, HorarioNegocioDia, BloqueoHorario, Galeria, DashboardHoy, DashboardRango, ClienteResumen, SlotDisponible, UsuarioAdmin, NegocioConfig, Categoria
@@ -30,7 +31,7 @@ type PeriodoDashboard = 'hoy' | 'semana' | 'mes';
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, FormsModule, AdminAgendaComponent, GoogleCalendarComponent, IntegracionesComponent, UrlSeguraPipe],
+  imports: [CommonModule, FormsModule, AdminAgendaComponent, GoogleCalendarComponent, IntegracionesComponent, AyudaAdminComponent, UrlSeguraPipe],
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.css', './admin-premium.css']
 })
