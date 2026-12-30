@@ -1,20 +1,19 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { AlertService } from '../../shared/alert.service';
+import { AyudaAdminComponent } from '../ayuda-admin/ayuda-admin.component';
 
 const BASE = environment.apiBase.replace('/api/v1', '') + '/api/superadmin/ayuda';
 const MAX_BYTES = 5 * 1024 * 1024;
 
 interface Documento { id: number; nombre: string; trozos: number; actualizadoEn: string; }
-interface Respuesta { respuesta: string; fuentes: string[]; }
 
 @Component({
   selector: 'app-conocimiento-admin',
   standalone: true,
-  imports: [DatePipe, FormsModule],
+  imports: [DatePipe, AyudaAdminComponent],
   templateUrl: './conocimiento-admin.component.html',
   styleUrls: ['./conocimiento-admin.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -28,9 +27,7 @@ export class ConocimientoAdminComponent {
   readonly subiendo = signal(false);
   readonly error = signal('');
   readonly aviso = signal('');
-  readonly pregunta = signal('');
-  readonly preguntando = signal(false);
-  readonly respuesta = signal<Respuesta | null>(null);
+  readonly version = signal(0);
 
   constructor() {
     this.cargar();
@@ -67,8 +64,8 @@ export class ConocimientoAdminComponent {
     this.http.post<Documento>(`${BASE}/documentos`, datos).subscribe({
       next: d => {
         this.subiendo.set(false);
-        this.aviso.set(`Listo: Don Fígaro ya conoce "${d.nombre}".`);
-        this.cargar();
+        this.aviso.set(`Listo: se guardó "${d.nombre}".`);
+        this.cambio();
       },
       error: (e: HttpErrorResponse) => { this.subiendo.set(false); this.fallo(e); }
     });
@@ -84,21 +81,14 @@ export class ConocimientoAdminComponent {
     this.error.set('');
     this.aviso.set('');
     this.http.delete(`${BASE}/documentos/${documento.id}`).subscribe({
-      next: () => this.cargar(),
+      next: () => this.cambio(),
       error: (e: HttpErrorResponse) => this.fallo(e)
     });
   }
 
-  preguntar() {
-    const texto = this.pregunta().trim();
-    if (!texto || this.preguntando()) return;
-    this.preguntando.set(true);
-    this.respuesta.set(null);
-    this.error.set('');
-    this.http.post<Respuesta>(`${BASE}/preguntar`, { texto }).subscribe({
-      next: r => { this.preguntando.set(false); this.respuesta.set(r); },
-      error: (e: HttpErrorResponse) => { this.preguntando.set(false); this.fallo(e); }
-    });
+  private cambio() {
+    this.version.update(v => v + 1);
+    this.cargar();
   }
 
   private fallo(e: HttpErrorResponse) {
