@@ -1,0 +1,53 @@
+<p class="ca-nota">
+  Sumá documentos para que Don Fígaro sepa más. Los usa para todas las barberías y su texto se envía a Google:
+  no subas datos de clientes ni claves.
+</p>
+
+<label class="ca-btn ca-subir" [class.ocupado]="subiendo()">
+  {{ subiendo() ? 'Procesando documento…' : 'Subir PDF, .md o .txt' }}
+  <input #archivo type="file" accept=".pdf,.md,.txt" [disabled]="subiendo()" (change)="subir(archivo)">
+</label>
+
+@if (error()) {
+  <p class="ca-error" role="alert">{{ error() }}</p>
+}
+@if (aviso()) {
+  <p class="ca-ok" role="status">{{ aviso() }}</p>
+}
+
+@if (cargando()) {
+  <p class="ca-nota">Cargando…</p>
+} @else {
+  <ul class="ca-lista">
+    @for (d of documentos(); track d.id) {
+      <li>
+        <div>
+          <strong>{{ d.nombre }}</strong>
+          <span>{{ d.trozos }} {{ d.trozos === 1 ? 'parte' : 'partes' }} · {{ d.actualizadoEn | date:'dd/MM/yy HH:mm' }}</span>
+        </div>
+        <button type="button" class="ca-btn" (click)="borrar(d)">Borrar</button>
+      </li>
+    } @empty {
+      <li class="ca-nota">Todavía no subiste documentos. Don Fígaro responde solo con el manual del panel.</li>
+    }
+  </ul>
+  <p class="ca-nota">Para actualizar un documento, subí otro con el mismo nombre.</p>
+}
+
+<h3>Probar a Don Fígaro</h3>
+<form class="ca-prueba" (ngSubmit)="preguntar()">
+  <input name="pregunta" [ngModel]="pregunta()" (ngModelChange)="pregunta.set($event)" maxlength="500"
+         placeholder="Hacé una pregunta sobre lo que subiste" aria-label="Pregunta de prueba" autocomplete="off">
+  <button type="submit" class="ca-btn" [disabled]="preguntando() || !pregunta().trim()">
+    {{ preguntando() ? 'Buscando…' : 'Preguntar' }}
+  </button>
+</form>
+
+@if (respuesta(); as r) {
+  <div class="ca-respuesta" aria-live="polite">
+    <p>{{ r.respuesta }}</p>
+    @if (r.fuentes.length) {
+      <span>Según: {{ r.fuentes.join(' · ') }}</span>
+    }
+  </div>
+}

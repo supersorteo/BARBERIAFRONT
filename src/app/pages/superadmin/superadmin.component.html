@@ -40,6 +40,11 @@
         <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         <span class="sa-nav-label">Precios</span>
       </button>
+      <button class="sa-nav-btn" [class.active]="tabActiva==='conocimiento'"
+              (click)="tabActiva='conocimiento'; sidebarOpen=false">
+        <svg class="sa-nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="sa-nav-label">Don Fígaro</span>
+      </button>
       <!-- Demo group -->
       <button class="sa-nav-btn sa-nav-group-btn" [class.active]="tabActiva==='demo'"
               (click)="toggleDemo()">
@@ -111,6 +116,7 @@
           @case ('codigos') { Códigos de invitación }
           @case ('pagos') { Pagos online }
           @case ('precios') { Precios de planes }
+          @case ('conocimiento') { Conocimiento de Don Fígaro }
           @case ('demo') {
             @if (demoSubTab === null) { Demo — Barbería }
             @else if (demoSubTab === 'barberos') { Demo — Profesionales }
@@ -276,6 +282,14 @@
       <div class="sa-tab-content">
         <section class="sa-card">
           <app-pagos-admin />
+        </section>
+      </div>
+    }
+
+    @if (tabActiva === 'conocimiento') {
+      <div class="sa-tab-content">
+        <section class="sa-card">
+          <app-conocimiento-admin />
         </section>
       </div>
     }
