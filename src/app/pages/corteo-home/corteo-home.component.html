@@ -180,7 +180,7 @@
             <img class="ch-feat-img" src="/icons/feature-multi-barbero-sprite.webp" alt="Múltiples barberos conectados">
           </div>
           <h3 class="ch-feat-title">Multi-profesional</h3>
-          <p class="ch-feat-desc">Hasta 15 profesionales, cada uno con su horario, sus bloqueos y sus turnos separados.</p>
+          <p class="ch-feat-desc">Hasta 15 profesionales según tu plan, cada uno con su horario, sus bloqueos y sus turnos separados.</p>
         </div>
       </div>
     </div>
@@ -279,7 +279,7 @@
       <div class="container">
         <div class="ch-section-header">
           <h2 class="ch-section-title">Planes simples, sin sorpresas</h2>
-          <p class="ch-section-sub">Elegí tu plan. Registrate gratis y empezá tu prueba de 14 días hoy.</p>
+          <p class="ch-section-sub">Elegí tu plan. Registrate gratis y probá 14 días. La prueba incluye lo mismo que el plan Emprendedor.</p>
         </div>
         <div class="ch-planes-grid">
           @for (plan of precios(); track plan.tipo) {
@@ -358,7 +358,7 @@
       <div class="ch-faq-item" [class.open]="faqAbierto === 1" (click)="toggleFaq(1)">
         <div class="ch-faq-q"><span>¿Cómo funciona el período de prueba?</span><span class="ch-faq-arrow">▾</span></div>
         @if (faqAbierto === 1) {
-          <div class="ch-faq-a">No necesitás código para empezar. Al registrarte se activan automáticamente tus 14 días de prueba. Si querés continuar después del trial, elegís un plan y coordinás el pago por Instagram o WhatsApp.</div>
+          <div class="ch-faq-a">No necesitás código para empezar. Al registrarte se activan automáticamente tus 14 días de prueba. Durante la prueba tenés los límites del plan Emprendedor: hasta 6 profesionales, 12 servicios y 10 fotos. Las fotos ilimitadas son del plan Profesional pago. Si querés continuar después del trial, elegís un plan y coordinás el pago por Instagram o WhatsApp.</div>
         }
       </div>
 
@@ -367,13 +367,13 @@
         @if (faqAbierto === 2) {
           <div class="ch-faq-a">
             <table class="ch-faq-table">
-              <thead><tr><th>Característica</th><th>Básico</th><th>Profesional</th></tr></thead>
+              <thead><tr><th>Característica</th><th>Emprendedor</th><th>Profesional</th></tr></thead>
               <tbody>
                 <tr><td>Profesionales</td><td>Hasta 6</td><td>Hasta 15</td></tr>
-                <tr><td>Servicios</td><td>Hasta 10</td><td>Ilimitados</td></tr>
+                <tr><td>Servicios</td><td>Hasta 12</td><td>Hasta 25</td></tr>
                 <tr><td>Asistente IA (Pelusín)</td><td>✓</td><td>✓</td></tr>
                 <tr><td>Dashboard de rendimiento</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Galería de fotos</td><td>✓</td><td>✓</td></tr>
+                <tr><td>Fotos en galería</td><td>Hasta 10</td><td>Ilimitadas</td></tr>
               </tbody>
             </table>
           </div>

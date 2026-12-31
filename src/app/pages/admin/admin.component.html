@@ -1364,9 +1364,9 @@
       <div class="action-bar mb-4">
         <div>
           <h3 class="section-title">Galería de fotos</h3>
-          <span class="count-badge">{{ galeria.length }}/10 imagen(es)</span>
+          <span class="count-badge">{{ galeria.length }}{{ maxFotos >= 0 ? '/' + maxFotos : '' }} imagen(es)</span>
         </div>
-        <button class="btn-primary-admin" (click)="abrirModalNuevaGaleria()" [disabled]="galeria.length >= 10" [title]="galeria.length >= 10 ? 'Límite de 10 imágenes alcanzado' : ''">
+        <button class="btn-primary-admin" (click)="abrirModalNuevaGaleria()" [disabled]="galeriaLlena" [title]="galeriaLlena ? 'Límite de ' + maxFotos + ' imágenes alcanzado' : ''">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Agregar imagen
         </button>
@@ -1698,7 +1698,7 @@
               <p class="cfg-step-desc">Activá los días y horarios que se mostrarán en el sitio web del negocio.</p>
               <div class="cfg-info-banner">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>Esto es solo visual. Para que haya turnos disponibles, configurá los días en el perfil de cada profesional (sección <strong>Equipo → Horarios</strong>).</span>
+                <span>Esto es solo visual. Para que haya turnos disponibles, configurá los días en el perfil de cada profesional (sección <strong>Profesionales → Horarios</strong>).</span>
               </div>
               <div class="schedule-builder">
                 @for (row of scheduleBuilder; track row.dia) {

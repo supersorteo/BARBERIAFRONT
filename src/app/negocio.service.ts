@@ -130,6 +130,7 @@ export interface NegocioConfig {
   diasTotalesPeriodo?: number;
   esTrial?: boolean;
   planNombre?: string;
+  maxFotos?: number;
   planObjetivo?: string;
   modoLectura?: boolean;
 }

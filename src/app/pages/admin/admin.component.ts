@@ -81,6 +81,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
   diasTotalesPeriodo: number = 14;
   esTrial: boolean = false;
   planNombre: string = '';
+  maxFotos = 10;
   modoLectura: boolean = false;
   stripDismissed = false;
 
@@ -91,6 +92,10 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
     if (d > 3) return 'amarillo';
     if (d > 0) return 'naranja';
     return 'rojo'; // 0 = vence hoy
+  }
+
+  get galeriaLlena(): boolean {
+    return this.maxFotos >= 0 && this.galeria.length >= this.maxFotos;
   }
 
   get mostrarLinkReactivacion(): boolean {
@@ -519,6 +524,7 @@ export class AdminComponent implements OnInit, AfterViewInit, OnDestroy {
           this.esTrial = c.esTrial ?? false;
           this.planNombre = c.planNombre ?? '';
         }
+        this.maxFotos = c.maxFotos ?? 10;
         this.modoLectura = !!(c.modoLectura);
         this.cargandoConfig = false;
         this.cdr.detectChanges();
