@@ -9,4 +9,4 @@ Disallow: /*/admin
 Disallow: /*/login
 Disallow: /*/mi-agenda
 
-Sitemap: https://corteo-app.vercel.app/sitemap.xml
+Sitemap: https://corteo-app.pages.dev/sitemap.xml
