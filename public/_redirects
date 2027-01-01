@@ -1,5 +1,2 @@
-# Sitemap: proxy al backend
-/sitemap.xml  https://agenteatencionback-production.up.railway.app/api/v1/public/sitemap.xml  302
-
 # SPA fallback — Angular Router maneja el resto
 /*  /index.html  200
