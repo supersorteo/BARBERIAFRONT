@@ -1,0 +1,12 @@
+@if (confirmando()) {
+  <div class="confirmar" role="alertdialog" aria-label="Confirmar salida de la demo">
+    <p>Vas a salir de la demo para crear tu cuenta.</p>
+    <div class="acciones">
+      <button type="button" class="cta" (click)="irAlRegistro()">Ir al registro</button>
+      <button type="button" class="seguir" (click)="confirmando.set(false)">Seguir mirando</button>
+    </div>
+  </div>
+} @else {
+  <button type="button" class="cta cta--ancho" (click)="confirmando.set(true)">Crear mi barbería</button>
+  <small>{{ aclaracion() }}</small>
+}

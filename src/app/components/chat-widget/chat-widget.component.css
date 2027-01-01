@@ -310,3 +310,17 @@
 }
 .chat-send-btn:hover { transform: scale(1.12); box-shadow: 0 4px 14px var(--gold-glow-strong); }
 .chat-send-btn:disabled { background: var(--bg-card-2); color: var(--text-muted); cursor: not-allowed; transform: none; box-shadow: none; }
+
+.chat-prueba { margin: 0 12px 8px; padding: 10px 12px; text-align: center; font-size: 13px; color: var(--text-primary);
+  border: 1.5px solid var(--gold); border-radius: 14px; background: linear-gradient(135deg, rgba(201,160,58,.28), rgba(201,160,58,.1));
+  box-shadow: 0 0 18px var(--gold-glow); }
+.chat-prueba p { margin: 2px 0 10px; font-size: 14px; font-weight: 700; color: var(--gold); }
+.prueba-etiqueta { display: inline-block; background: var(--grad-gold); color: #14141f; border-radius: 20px; padding: 1px 9px;
+  font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-right: 8px; }
+.prueba-texto strong { font-size: 18px; color: var(--gold); }
+.prueba-puntos { display: flex; gap: 5px; justify-content: center; margin-top: 7px; }
+.prueba-puntos i { height: 6px; flex: 1; border-radius: 4px; background: var(--grad-gold); }
+.prueba-puntos i.usado { background: rgba(255,255,255,.14); }
+.chat-prueba--ultimo { animation: pruebaPulso 1.4s ease-in-out infinite; }
+@keyframes pruebaPulso { 50% { box-shadow: 0 0 28px var(--gold-glow-strong); } }
+@media (prefers-reduced-motion: reduce) { .chat-prueba--ultimo { animation: none; } }

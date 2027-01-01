@@ -1,82 +1,92 @@
-<div class="chat-widget" [class.chat-widget--embebido]="embebido()">
-  @if (visible()) {
+<div class="chat-widget">
+  @if (abierto()) {
     <div class="chat-window" role="dialog" [attr.aria-label]="asistente().nombre + ', ayuda de Corteo'"
          (keydown.escape)="abierto.set(false)">
       <div class="chat-header">
         <div class="chat-header-info">
           <div class="chat-avatar">
-            <img src="/icons/figaro-avatar.svg" class="pelusin-avatar-img" alt="">
+            <img [src]="icono()" class="pelusin-avatar-img" alt="">
           </div>
           <div class="chat-header-text">
             <div class="chat-header-row">
               <span class="chat-header-name">{{ asistente().nombre }}</span>
               <span class="chat-header-badge">IA</span>
             </div>
-            <span class="chat-header-status">En línea · Ayuda de Corteo</span>
+            <span class="chat-header-status">{{ vidriera() ? 'Así te ayuda en tu negocio' : 'En línea · Ayuda de Corteo' }}</span>
           </div>
         </div>
-        @if (!embebido()) {
-          <button type="button" class="btn-close-chat" (click)="abierto.set(false)" aria-label="Cerrar ayuda">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="14" height="14">
-              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-            </svg>
-          </button>
-        }
-      </div>
-
-      <div class="chat-messages" #lista aria-live="polite">
-        <div class="msg bot">
-          <div class="bot-msg-icon"><img src="/icons/figaro-avatar.svg" class="pelusin-mini-img" alt=""></div>
-          <p>{{ asistente().saludo }}</p>
-        </div>
-        @for (m of mensajes(); track $index) {
-          <div class="msg" [class.user]="m.rol === 'user'" [class.bot]="m.rol === 'bot'">
-            @if (m.rol === 'bot') {
-              <div class="bot-msg-icon"><img src="/icons/figaro-avatar.svg" class="pelusin-mini-img" alt=""></div>
-            }
-            <p [innerHTML]="formato(m.texto)"></p>
-            @if (m.fuente) {
-              <span class="fuente">Según: {{ m.fuente }}</span>
-            }
-            <span class="hora">{{ m.hora }}</span>
-          </div>
-        }
-        @if (buscando()) {
-          <div class="typing" [attr.aria-label]="asistente().nombre + ' está buscando'">
-            <span></span><span></span><span></span>
-          </div>
-        }
-      </div>
-
-      <div class="chat-input">
-        <textarea name="pregunta" rows="1" maxlength="500" placeholder="Escribí tu consulta..." aria-label="Tu pregunta"
-                  [ngModel]="texto()" (ngModelChange)="texto.set($event)" (keydown)="alTeclear($event)"></textarea>
-        <button type="button" class="chat-send-btn" (click)="preguntar()" [disabled]="buscando() || !texto().trim()"
-                aria-label="Enviar">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
-        </button>
-      </div>
-    </div>
-  }
-
-  @if (!embebido()) {
-    <div class="chat-fab">
-      @if (!abierto()) {
-        <div class="fab-label">
-          <span>¿Ayuda?</span>
-          <div class="fab-label-tip"></div>
-        </div>
-      }
-      <button type="button" class="chat-btn" [class.active]="abierto()" (click)="abierto.set(!abierto())"
-              [attr.aria-label]="'Hablar con ' + asistente().nombre">
-        @if (!abierto()) {
-          <img src="/icons/figaro-avatar.svg" class="pelusin-fab-img" alt="">
-        } @else {
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="20" height="20">
+        <button type="button" class="btn-close-chat" (click)="abierto.set(false)" aria-label="Cerrar ayuda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="14" height="14">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
-        }
-      </button>
+        </button>
+      </div>
+
+      @if (vidriera()) {
+        <div class="vidriera">
+          <p class="globo">¡Buenas! En tu propia barbería te explico todo el panel.</p>
+          <img [src]="personaje()" class="personaje" [class.personaje--propio]="asistente().icono" [alt]="asistente().nombre">
+          <p class="titulo">Preguntas que te respondo al instante</p>
+          <ul>
+            @for (e of ejemplos; track e) {
+              <li>{{ e }}</li>
+            }
+          </ul>
+          <app-invitacion-registro aclaracion="Disponible para negocios reales, incluida la prueba de 14 días." />
+        </div>
+      } @else {
+        <div class="chat-messages" #lista aria-live="polite">
+          <div class="msg bot">
+            <div class="bot-msg-icon"><img [src]="icono()" class="pelusin-mini-img" alt=""></div>
+            <p>{{ asistente().saludo }}</p>
+          </div>
+          @for (m of mensajes(); track $index) {
+            <div class="msg" [class.user]="m.rol === 'user'" [class.bot]="m.rol === 'bot'">
+              @if (m.rol === 'bot') {
+                <div class="bot-msg-icon"><img [src]="icono()" class="pelusin-mini-img" alt=""></div>
+              }
+              <p [innerHTML]="formato(m.texto)"></p>
+              @if (m.fuente) {
+                <span class="fuente">Según: {{ m.fuente }}</span>
+              }
+              <span class="hora">{{ m.hora }}</span>
+            </div>
+          }
+          @if (buscando()) {
+            <div class="typing" [attr.aria-label]="asistente().nombre + ' está buscando'">
+              <span></span><span></span><span></span>
+            </div>
+          }
+        </div>
+
+        <div class="chat-input">
+          <textarea name="pregunta" rows="1" maxlength="500" placeholder="Escribí tu consulta..." aria-label="Tu pregunta"
+                    [ngModel]="texto()" (ngModelChange)="texto.set($event)" (keydown)="alTeclear($event)"></textarea>
+          <button type="button" class="chat-send-btn" (click)="preguntar()" [disabled]="buscando() || !texto().trim()"
+                  aria-label="Enviar">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      }
     </div>
   }
+
+  <div class="chat-fab">
+    @if (!abierto()) {
+      <div class="fab-label">
+        <span>¿Ayuda?</span>
+        <div class="fab-label-tip"></div>
+      </div>
+    }
+    <button type="button" class="chat-btn" [class.active]="abierto()" (click)="abierto.set(!abierto())"
+            [attr.aria-label]="'Hablar con ' + asistente().nombre">
+      @if (!abierto()) {
+        <img [src]="icono()" class="pelusin-fab-img" alt="">
+      } @else {
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="20" height="20">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      }
+    </button>
+  </div>
 </div>

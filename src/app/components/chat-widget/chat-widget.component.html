@@ -43,16 +43,35 @@
         }
       </div>
 
-      <!-- ── INPUT ── -->
-      <div class="chat-input">
-        <textarea [(ngModel)]="inputTexto" (keydown)="onKey($event)"
-                  placeholder="Escribí tu consulta..." rows="1"></textarea>
-        <button class="chat-send-btn" (click)="enviar()" [disabled]="escribiendo" title="Enviar">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
-            <path d="M2 21l21-9L2 3v7l15 2-15 2z"/>
-          </svg>
-        </button>
-      </div>
+      @if (prueba(); as p) {
+        <div class="chat-prueba" [class.chat-prueba--ultimo]="p.restantes === 1" role="status">
+          @if (p.restantes > 0) {
+            <span class="prueba-etiqueta">Modo demo</span>
+            <span class="prueba-texto">Te {{ p.restantes === 1 ? 'queda' : 'quedan' }} <strong>{{ p.restantes }}</strong> de {{ p.limite }} mensajes</span>
+            <span class="prueba-puntos" aria-hidden="true">
+              @for (i of puntos(p.limite); track i) {
+                <i [class.usado]="i >= p.restantes"></i>
+              }
+            </span>
+          } @else {
+            <p>¿Te gustó? Tené a Pelusín atendiendo a tus clientes.</p>
+            <app-invitacion-registro />
+          }
+        </div>
+      }
+
+      @if (prueba()?.restantes !== 0) {
+        <!-- ── INPUT ── -->
+        <div class="chat-input">
+          <textarea [(ngModel)]="inputTexto" (keydown)="onKey($event)"
+                    placeholder="Escribí tu consulta..." rows="1"></textarea>
+          <button class="chat-send-btn" (click)="enviar()" [disabled]="escribiendo" title="Enviar">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+              <path d="M2 21l21-9L2 3v7l15 2-15 2z"/>
+            </svg>
+          </button>
+        </div>
+      }
 
     </div>
   }

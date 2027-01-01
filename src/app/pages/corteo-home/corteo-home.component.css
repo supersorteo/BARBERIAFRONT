@@ -61,6 +61,14 @@
 }
 .ch-nav-cta:hover { background: var(--gold-light); box-shadow: 0 4px 20px var(--gold-glow-strong); }
 
+@media (max-width: 480px) {
+  .ch-nav-link--demo { display: none; }
+  .ch-nav-link { padding: 7px 6px; white-space: nowrap; }
+  .ch-nav-right { gap: 6px; }
+  .ch-nav-cta { padding: 8px 10px; font-size: 12px; }
+  .ch-logo-img { height: 34px; }
+}
+
 /* ─── HERO ─────────────────────────────────────────────────────── */
 .ch-hero {
   min-height: 100vh;

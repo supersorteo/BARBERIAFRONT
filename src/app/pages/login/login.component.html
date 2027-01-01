@@ -61,7 +61,7 @@
 
       </div>
 
-      <p class="gateway-footer">¿Ya registraste tu negocio? La URL de tu panel llegó con tu código de activación.</p>
+      <p class="gateway-footer">¿Ya registraste tu negocio? <a routerLink="/entrar" class="login-link">Entrá a tu negocio →</a></p>
     </div>
   </div>
 
@@ -72,7 +72,12 @@
     <div class="login-card">
 
       <div class="login-top">
-        @if (esDemo) {
+        @if (modoEntrar) {
+          <a routerLink="/" class="btn-volver">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Volver al inicio
+          </a>
+        } @else if (esDemo) {
           <button class="btn-volver" type="button" (click)="volverDesdeLogin()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
             Volver
@@ -99,27 +104,32 @@
         </div>
       }
 
-      @if (!esDemo) {
+      @if (!esDemo && !modoEntrar) {
         <p class="login-negocio">{{ nombreNegocio }}</p>
       }
       <div class="login-title-row">
         <h1 class="login-title">
-          @if (esDemo) { ACCEDE A TU PANEL DE ADMINISTRACIÓN }
+          @if (modoEntrar) { Entrá a tu negocio }
+          @else if (esDemo) { ACCEDE A TU PANEL DE ADMINISTRACIÓN }
           @else { Iniciar sesión }
         </h1>
         <img class="login-corteo-logo" src="/logos/logo-white.webp" alt="Corteo">
       </div>
 
-      <div class="login-tabs" role="tablist">
-        <button class="login-tab" [class.active]="tab === 'dueno'" (click)="setTab('dueno')" role="tab" [attr.aria-selected]="tab === 'dueno'">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Soy dueño
-        </button>
-        <button class="login-tab" [class.active]="tab === 'barbero'" (click)="setTab('barbero')" role="tab" [attr.aria-selected]="tab === 'barbero'">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><line x1="20" y1="4" x2="8.5" y2="15.5"/><line x1="14" y1="14" x2="20" y2="20"/><line x1="8.5" y1="8.5" x2="11.5" y2="11.5"/></svg>
-          Soy barbero
-        </button>
-      </div>
+      @if (!modoEntrar) {
+        <div class="login-tabs" role="tablist">
+          <button class="login-tab" [class.active]="tab === 'dueno'" (click)="setTab('dueno')" role="tab" [attr.aria-selected]="tab === 'dueno'">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Soy dueño
+          </button>
+          <button class="login-tab" [class.active]="tab === 'barbero'" (click)="setTab('barbero')" role="tab" [attr.aria-selected]="tab === 'barbero'">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><line x1="20" y1="4" x2="8.5" y2="15.5"/><line x1="14" y1="14" x2="20" y2="20"/><line x1="8.5" y1="8.5" x2="11.5" y2="11.5"/></svg>
+            Soy barbero
+          </button>
+        </div>
+      } @else {
+        <p class="demo-hint">Usá el usuario y la contraseña que creaste al registrarte.</p>
+      }
 
       <div class="login-form">
 
@@ -137,7 +147,7 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </span>
             <input id="username" type="text" [(ngModel)]="form.username" (keydown)="onKey($event)"
-              [placeholder]="tab === 'dueno' ? 'Tu usuario de administrador' : 'Tu usuario de barbero'"
+              [placeholder]="modoEntrar ? 'Tu usuario' : tab === 'dueno' ? 'Tu usuario de administrador' : 'Tu usuario de barbero'"
               autocomplete="username">
           </div>
         </div>
@@ -170,7 +180,7 @@
         }
 
         <button class="btn-submit" type="button" (click)="submit()" [disabled]="loading">
-          @if (!loading) { <span>Ingresar al panel</span> }
+          @if (!loading) { <span>{{ modoEntrar ? 'Ingresar' : 'Ingresar al panel' }}</span> }
           @if (loading) { <span class="spinner" aria-label="Cargando"></span> }
         </button>
 

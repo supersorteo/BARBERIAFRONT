@@ -1,5 +1,21 @@
 .chat-widget { z-index: 900; }
 .msg p { margin: 0; }
 .fuente { display: block; font-size: 11px; margin-top: 6px; opacity: .6; }
-.chat-widget--embebido { align-items: stretch; position: static; }
-.chat-widget--embebido .chat-window { animation: none; box-shadow: none; height: 460px; width: 100%; }
+.vidriera { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 7px;
+  text-align: center; background: radial-gradient(circle at 50% 20%, var(--gold-glow), transparent 65%); }
+.vidriera app-invitacion-registro { width: 100%; }
+.globo { position: relative; margin: 0 0 2px; padding: 8px 14px; border: 1px solid var(--border-gold); border-radius: 16px;
+  font-size: 14px; font-weight: 600; background: var(--bg-card-2); }
+.globo::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; background: var(--bg-card-2);
+  border: solid var(--border-gold); border-width: 0 1px 1px 0; transform: translateX(-50%) rotate(45deg); }
+/* Se encoge cuando la confirmación no entra en la ventana */
+.personaje { flex: 0 1 150px; min-height: 90px; max-width: 100%; object-fit: contain; animation: asomar .45s var(--ease-bounce); }
+.personaje--propio { flex: none; width: 104px; height: 104px; object-fit: cover; border-radius: 50%; }
+@keyframes asomar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .personaje { animation: none; } }
+.titulo { margin: 0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.vidriera ul { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 5px; }
+.vidriera li { padding: 5px 12px; border: 1px dashed var(--border-md); border-radius: 12px; font-size: 12.5px; color: var(--text-muted); }
+/* Las imágenes tienen fondo transparente */
+.pelusin-avatar-img, .pelusin-fab-img, .pelusin-mini-img { background: radial-gradient(circle at 50% 30%, #4a3f22, #14141f 75%); }
+.pelusin-mini-img { width: 24px; height: 24px; }

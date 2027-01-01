@@ -27,6 +27,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
   readonly sitioDisponible = signal(false);
   readonly paises = PAISES;
   vista: 'gateway' | 'form' = 'gateway';
+  /** true en /entrar: el negocio se deduce del usuario */
+  modoEntrar = false;
 
   @ViewChild('registroOption') private registroOption?: ElementRef<HTMLAnchorElement>;
 
@@ -68,7 +70,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
   }
 
   get esDemo(): boolean {
-    return !this.tenantSlug || this.tenantSlug === 'barberia-demo';
+    return !this.modoEntrar && (!this.tenantSlug || this.tenantSlug === 'barberia-demo');
   }
 
   constructor(
@@ -84,6 +86,11 @@ export class LoginComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
+    if (this.route.snapshot.data['entrar']) {
+      this.modoEntrar = true;
+      this.vista = 'form';
+      return;
+    }
     const slug = this.route.snapshot.paramMap.get('slug');
     if (slug) {
       this.tenantSlug = slug;
@@ -209,7 +216,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
         // Tab vs rol mismatch: informar al usuario y limpiar la sesión
         const tabEsBarbero = this.tab === 'barbero';
         const rolEsBarbero = u.rol === 'BARBERO';
-        if (tabEsBarbero !== rolEsBarbero) {
+        if (!this.modoEntrar && tabEsBarbero !== rolEsBarbero) {
           this.auth.logout();
           this.error = rolEsBarbero
             ? 'Estas credenciales son de un barbero. Usá el tab "Soy barbero".'
@@ -219,6 +226,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
           return;
         }
         const slug = u.tenantId;
+        if (slug) this.tenantCtx.setSlug(slug);
         if (u.rol === 'BARBERO') {
           this.router.navigate(slug ? ['/', slug, 'mi-agenda'] : ['/mi-agenda']);
         } else {

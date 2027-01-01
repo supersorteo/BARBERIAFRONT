@@ -1,11 +1,12 @@
-import { Component, ChangeDetectorRef, Input, Output, EventEmitter } from '@angular/core';
+import { Component, ChangeDetectorRef, Input, Output, EventEmitter, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { ChatService } from '../../chat.service';
+import { ChatService, ChatResponse } from '../../chat.service';
 import { AuthService } from '../../auth.service';
 import { TenantContextService } from '../../tenant-context.service';
+import { InvitacionRegistroComponent } from '../invitacion-registro/invitacion-registro.component';
 
 interface Mensaje { rol: 'user' | 'bot'; texto: string; hora: string; }
 
@@ -14,7 +15,7 @@ const MARKER = '[ABRIR_MODAL_RESERVA]';
 @Component({
   selector: 'app-chat-widget',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, InvitacionRegistroComponent],
   templateUrl: './chat-widget.component.html',
   styleUrl: './chat-widget.component.css'
 })
@@ -22,6 +23,7 @@ export class ChatWidgetComponent {
   @Input() nombreNegocio = '';
   @Input() elevarFab = false;
 
+  readonly prueba = signal<{ restantes: number; limite: number } | null>(null);
   abierto = false;
   mensajes: Mensaje[] = [];
   inputTexto = '';
@@ -57,6 +59,7 @@ export class ChatWidgetComponent {
 
   toggle() {
     this.abierto = !this.abierto;
+    if (this.abierto) this.chatService.prueba(this.tenantId).subscribe({ next: p => this.prueba.set(p), error: () => {} });
     if (this.abierto && this.mensajes.length === 0) {
       const nombre = this.nombreNegocio || 'la barbería';
       this.agregar('bot', `¡Hola! Soy el asistente de ${nombre} ✂️ ¿En qué te puedo ayudar?`);
@@ -65,7 +68,7 @@ export class ChatWidgetComponent {
 
   enviar() {
     const texto = this.inputTexto.trim();
-    if (!texto || this.escribiendo) return;
+    if (!texto || this.escribiendo || this.prueba()?.restantes === 0) return;
     this.agregar('user', texto);
     this.inputTexto = '';
     this.escribiendo = true;
@@ -73,6 +76,7 @@ export class ChatWidgetComponent {
       .subscribe({
         next: (res) => {
           this.escribiendo = false;
+          this.anotarPrueba(res);
           const tieneMarker = res.respuesta.includes(MARKER);
           const textoLimpio = res.respuesta.replace(MARKER, '').trim();
           this.agregar('bot', textoLimpio || '¡Te abro el formulario para reservar!');
@@ -81,10 +85,21 @@ export class ChatWidgetComponent {
         },
         error: (e: HttpErrorResponse) => {
           this.escribiendo = false;
+          this.anotarPrueba(e.error);
           this.agregar('bot', this.motivoDelRechazo(e));
           this.cdr.detectChanges();
         }
       });
+  }
+
+  puntos(limite: number): number[] {
+    return Array.from({ length: limite }, (_, i) => i);
+  }
+
+  private anotarPrueba(res: Partial<ChatResponse> | null) {
+    if (typeof res?.restantes === 'number' && typeof res.limite === 'number') {
+      this.prueba.set({ restantes: res.restantes, limite: res.limite });
+    }
   }
 
   private motivoDelRechazo(e: HttpErrorResponse): string {

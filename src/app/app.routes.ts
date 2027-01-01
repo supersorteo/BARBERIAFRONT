@@ -9,6 +9,7 @@ export const routes: Routes = [
   { path: 'pago/resultado', data: { noindex: true }, loadComponent: () => import('./pages/pago-resultado/pago-resultado.component').then(m => m.PagoResultadoComponent) },
   { path: 'pago/renovar', data: { noindex: true }, loadComponent: () => import('./pages/pago-renovar/pago-renovar.component').then(m => m.PagoRenovarComponent) },
   { path: 'login', data: { noindex: true }, loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent), canActivate: [alreadyLoggedInGuard] },
+  { path: 'entrar', data: { noindex: true, entrar: true }, loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent), canActivate: [alreadyLoggedInGuard] },
   { path: 'admin', data: { noindex: true }, loadComponent: () => import('./pages/admin/admin.component').then(m => m.AdminComponent), canActivate: [adminGuard] },
   { path: 'mi-agenda', data: { noindex: true }, loadComponent: () => import('./pages/mi-agenda/mi-agenda.component').then(m => m.MiAgendaComponent), canActivate: [barberoGuard] },
   { path: 'superadmin', data: { noindex: true }, loadComponent: () => import('./pages/superadmin/superadmin.component').then(m => m.SuperAdminComponent), canActivate: [superAdminGuard], canDeactivate: [superAdminDeactivateGuard] },

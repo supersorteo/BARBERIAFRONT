@@ -2,6 +2,8 @@ import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivateFn, Router } from '@angular/router';
 import { map, of } from 'rxjs';
 import { AuthService } from './auth.service';
+import { TenantContextService } from './tenant-context.service';
+import { DEMO_SLUG } from './demo-credenciales';
 
 export const authGuard: CanActivateFn = () => {
   const auth   = inject(AuthService);
@@ -79,6 +81,12 @@ export const alreadyLoggedInGuard: CanActivateFn = (route: ActivatedRouteSnapsho
   const auth = inject(AuthService);
   if (!auth.isLoggedIn()) return true;
   const router = inject(Router);
+  if (route.data['entrar'] && !auth.isSuperAdmin()) {
+    const propio = auth.getUser()?.tenantId;
+    // La sesión de la demo no es "mi negocio"
+    if (!propio || propio === DEMO_SLUG) return true;
+    inject(TenantContextService).setSlug(propio);
+  }
   // SUPER_ADMIN solo se redirige si intenta entrar al /login global (sin slug).
   // En /:slug/login su sesión es transparente y no interfiere con la del tenant.
   if (auth.isSuperAdmin()) {

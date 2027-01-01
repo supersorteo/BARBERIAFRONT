@@ -1,0 +1,10 @@
+:host { display: block; text-align: center; }
+p { margin: 0 0 10px; font-size: 13px; }
+small { display: block; margin-top: 8px; font-size: 11px; opacity: .65; }
+.confirmar { border: 1px solid var(--border-gold); border-radius: 14px; padding: 12px; }
+.acciones { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+button { cursor: pointer; border-radius: 20px; padding: 9px 18px; font-size: 13px; font-weight: 700; }
+.cta { background: var(--grad-gold); border: none; color: #14141f; box-shadow: 0 4px 18px var(--gold-glow); }
+.cta--ancho { width: 100%; }
+.cta:hover { filter: brightness(1.08); }
+.seguir { background: transparent; border: 1px solid var(--border-md); color: var(--text-muted); }
