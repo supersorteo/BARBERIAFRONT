@@ -6,5 +6,8 @@
     } @else {
       <button type="button" class="btn btn-sm btn-primary" [disabled]="ocupado" (click)="autorizar()">Conectar</button>
     }
+    @if (!conectado) {
+      <p class="gcal-aviso">Google mostrará un aviso de seguridad porque Corteo está en proceso de verificación. Es normal: pulsá <strong>Configuración avanzada</strong> y luego <strong>Ir a agenteatencion… (no seguro)</strong> para continuar.</p>
+    }
   </div>
 }

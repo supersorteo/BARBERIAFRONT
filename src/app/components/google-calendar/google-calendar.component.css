@@ -9,3 +9,5 @@
   border: 1px solid rgba(128, 128, 128, 0.3);
   border-radius: 0.5rem;
 }
+
+.gcal-aviso { flex-basis: 100%; margin: 0; font-size: 12px; line-height: 1.4; color: var(--text-muted, #8a8f98); }
